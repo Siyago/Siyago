@@ -4,6 +4,7 @@ const MODEL = "@cf/google/embeddinggemma-2";
 const EMBEDDING_DIMENSIONS = 512;
 const BATCH_SIZE = 32;
 const SHARD_SIZE = 256;
+const R2_PREFIX = "embeddings/";
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
@@ -37,6 +38,9 @@ export async function onRequestPost({ request, env }) {
   if (!env.SETUP_KEY || secret !== env.SETUP_KEY) {
     return Response.json({ error: "غير مصرح." }, { status: 401 });
   }
+  if (!env.DICTIONARY) {
+    return Response.json({ error: "تخزين القاموس R2 غير مربوط بعد. أضف binding باسم DICTIONARY." }, { status: 503 });
+  }
 
   let body = {};
   try { body = await request.json(); } catch {}
@@ -52,16 +56,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    if (offset === 0) {
-      await env.DB.prepare("DROP TABLE IF EXISTS words_gemma2_shards").run();
-      await env.DB.prepare(
-        "CREATE TABLE words_gemma2_shards (shard_id INTEGER PRIMARY KEY, start_offset INTEGER NOT NULL, word_count INTEGER NOT NULL, payload TEXT NOT NULL)"
-      ).run();
-    }
-
     const selected = WORDS.slice(offset, offset + limit);
     const packed = [];
-
     for (let i = 0; i < selected.length; i += BATCH_SIZE) {
       const batch = selected.slice(i, i + BATCH_SIZE);
       const output = await env.AI.run(MODEL, {
@@ -72,15 +68,14 @@ export async function onRequestPost({ request, env }) {
           output.data.some(item => !Array.isArray(item?.embedding) || item.embedding.length !== EMBEDDING_DIMENSIONS)) {
         throw new Error("استجابة نموذج الكلمات غير مكتملة. أعد المحاولة من نفس موضع البداية.");
       }
-      for (let j = 0; j < batch.length; j++) {
-        packed.push([batch[j], encodeVector(output.data[j].embedding)]);
-      }
+      for (let j = 0; j < batch.length; j++) packed.push([batch[j], encodeVector(output.data[j].embedding)]);
     }
 
     const shardId = Math.floor(offset / SHARD_SIZE);
-    await env.DB.prepare(
-      "INSERT OR REPLACE INTO words_gemma2_shards(shard_id, start_offset, word_count, payload) VALUES(?, ?, ?, ?)"
-    ).bind(shardId, offset, packed.length, JSON.stringify(packed)).run();
+    const key = R2_PREFIX + String(shardId).padStart(6, "0") + ".json";
+    await env.DICTIONARY.put(key, JSON.stringify(packed), {
+      httpMetadata: { contentType: "application/json" }
+    });
 
     const nextOffset = offset + packed.length;
     return Response.json({
@@ -92,7 +87,7 @@ export async function onRequestPost({ request, env }) {
       done: nextOffset >= WORDS.length,
       message: nextOffset >= WORDS.length
         ? "اكتمل تجهيز القاموس العربي."
-        : "تم تجهيز هذه الدفعة. أرسل nextOffset في الطلب التالي لإكمال القاموس."
+        : "تم حفظ هذه الدفعة في R2. نكمل تلقائيًا."
     });
   } catch (error) {
     return Response.json({ error: error.message || "فشل تجهيز القاموس." }, { status: 500 });
