@@ -8,7 +8,7 @@ let loadingPuzzle = null;
 function normalize(value) {
   return String(value || "").normalize("NFKC")
     .replace(/[ًٌٍَُِّْـٰ]/g, "")
-    .replace(/[أإآ]/g, "ا").replace(/[ؤئ]/g, "ء").replace(/[ة]/g, "ه")
+    .replace(/[أإآ]/g, "ا").replace(/[ة]/g, "ه")
     .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
@@ -96,15 +96,17 @@ async function buildPuzzle(env, date) {
   }
 
   ranked.sort((a, b) => {
-    if (normalize(a.word) === normalize(targetRow.word)) return -1;
-    if (normalize(b.word) === normalize(targetRow.word)) return 1;
+    if (a.word === targetRow.word) return -1;
+    if (b.word === targetRow.word) return 1;
     return b.score - a.score || a.word.localeCompare(b.word);
   });
 
   const rankByWord = new Map();
+  const rankByExactWord = new Map();
   ranked.forEach((item, index) => {
-    const key = normalize(item.word);
     const rank = index + 1;
+    rankByExactWord.set(item.word, rank);
+    const key = normalize(item.word);
     if (!rankByWord.has(key) || rank < rankByWord.get(key)) rankByWord.set(key, rank);
   });
   return {
@@ -150,22 +152,26 @@ export async function onRequestPost({ request, env }) {
   if (typeof body?.word !== "string") {
     return Response.json({ error: "اكتب كلمة صحيحة." }, { status: 400 });
   }
-  const word = normalize(body.word);
-  if (!word || [...word].length > 40 || !/[\u0621-\u064A]/.test(word)) {
+  const rawWord = String(body.word || "").normalize("NFKC")
+    .replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\s+/g, " ").trim();
+  const normalizedWord = normalize(rawWord);
+  if (!rawWord || [...rawWord].length > 40 || !/[\u0621-\u064A]/.test(rawWord)) {
     return Response.json({ error: "اكتب كلمة عربية صحيحة." }, { status: 400 });
   }
 
   try {
     const puzzle = await getPuzzle(env, getRiyadhDate());
-    const embedded = await env.AI.run(MODEL, { text: [word] });
+    const exactRank = puzzle.rankByExactWord.get(rawWord);
+    const embeddingWord = exactRank ? rawWord : normalizedWord;
+    const embedded = await env.AI.run(MODEL, { text: [embeddingWord] });
     const vector = embedded.data?.[0];
     if (!vector) throw new Error("لم نتمكن من تحليل الكلمة.");
 
     const similarity = cosine(vector, puzzle.targetVector);
-    const won = word === normalize(puzzle.targetWord);
-    const rank = won ? 1 : (puzzle.rankByWord.get(word) || findUnknownRank(puzzle.ranked, similarity));
+    const won = rawWord === puzzle.targetWord || (!exactRank && normalizedWord === normalize(puzzle.targetWord));
+    const rank = won ? 1 : (exactRank || puzzle.rankByWord.get(normalizedWord) || findUnknownRank(puzzle.ranked, similarity));
     const score = won ? 100 : Math.max(0, Math.min(99, Math.round((similarity + 1) * 49.5)));
-    return Response.json({ word, rank, score, won });
+    return Response.json({ word: rawWord, rank, score, won });
   } catch (error) {
     return Response.json({ error: error.message || "حدث خطأ أثناء حساب التخمين." }, { status: 500 });
   }
