@@ -9,7 +9,7 @@ def normalize(value):
     value = re.sub(r"[ًٌٍَُِّْـٰ]", "", value)
     value = re.sub(r"[أإآ]", "ا", value)
     value = value.replace("ة", "ه")
-    return re.sub(r"\\s+", " ", value).strip().lower()
+    return re.sub(r"\s+", " ", value).strip().lower()
 
 def main():
     parser = argparse.ArgumentParser()
