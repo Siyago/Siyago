@@ -1,0 +1,11048 @@
+{
+  "schema": "siyago-curated-lexicon-v1",
+  "language": "ar",
+  "authored_method": "مجمّع من الترابطات السياقية التحريرية المكتوبة يدوياً في curated-context-seeds-v1؛ لم تُستورد قائمة معجمية خارجية.",
+  "status": "stage-1-seed-lexicon; expansion toward 5000 unique usable Arabic guess terms remains in progress",
+  "unique_word_count": 1150,
+  "source_association_count": 1500,
+  "target_count": 50,
+  "relation_note": "related_targets تعني أن الكلمة وردت ضمن بذور ذلك الهدف؛ seed_positions يحفظ موضعها التحريري الأصلي ولا يدّعي أنه ترتيب دلالي مقاس.",
+  "words": [
+    {
+      "word": "آلة",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 6
+      }
+    },
+    {
+      "word": "أب",
+      "related_targets": [
+        "عائلة",
+        "طفل"
+      ],
+      "seed_positions": {
+        "عائلة": 2,
+        "طفل": 11
+      }
+    },
+    {
+      "word": "إبرة",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 26
+      }
+    },
+    {
+      "word": "إبريق",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 1
+      }
+    },
+    {
+      "word": "ابن",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 14
+      }
+    },
+    {
+      "word": "ابنة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 15
+      }
+    },
+    {
+      "word": "اتصال",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 1
+      }
+    },
+    {
+      "word": "أثر",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 26
+      }
+    },
+    {
+      "word": "إجابة",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 26
+      }
+    },
+    {
+      "word": "إجازة",
+      "related_targets": [
+        "سفر",
+        "وقت"
+      ],
+      "seed_positions": {
+        "سفر": 29,
+        "وقت": 23
+      }
+    },
+    {
+      "word": "اجتماع",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 22
+      }
+    },
+    {
+      "word": "أجر",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 6
+      }
+    },
+    {
+      "word": "احتراق",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 9
+      }
+    },
+    {
+      "word": "أحمر",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 12
+      }
+    },
+    {
+      "word": "أخ",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 6
+      }
+    },
+    {
+      "word": "أخت",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 7
+      }
+    },
+    {
+      "word": "اختبار",
+      "related_targets": [
+        "مدرسة",
+        "قلم",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 18,
+        "قلم": 25,
+        "معلم": 11
+      }
+    },
+    {
+      "word": "اختصار",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 27
+      }
+    },
+    {
+      "word": "أخضر",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 13
+      }
+    },
+    {
+      "word": "ادخار",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 10
+      }
+    },
+    {
+      "word": "إذاعة مدرسية",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 26
+      }
+    },
+    {
+      "word": "ارتفاع",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 11
+      }
+    },
+    {
+      "word": "أرز",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 21
+      }
+    },
+    {
+      "word": "أرضية",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 15
+      }
+    },
+    {
+      "word": "أرقام",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 6
+      }
+    },
+    {
+      "word": "ازدحام",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 15
+      }
+    },
+    {
+      "word": "إسبريسو",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 15
+      }
+    },
+    {
+      "word": "أسبوع",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 5
+      }
+    },
+    {
+      "word": "استثمار",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 11
+      }
+    },
+    {
+      "word": "استراتيجية",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 30
+      }
+    },
+    {
+      "word": "استراحة",
+      "related_targets": [
+        "شاي",
+        "وقت"
+      ],
+      "seed_positions": {
+        "شاي": 26,
+        "وقت": 21
+      }
+    },
+    {
+      "word": "استسقاء",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 30
+      }
+    },
+    {
+      "word": "استشارة",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 22
+      }
+    },
+    {
+      "word": "استعارة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 24
+      }
+    },
+    {
+      "word": "استقبال",
+      "related_targets": [
+        "مستشفى",
+        "سفر"
+      ],
+      "seed_positions": {
+        "مستشفى": 28,
+        "سفر": 16
+      }
+    },
+    {
+      "word": "استكانة",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 14
+      }
+    },
+    {
+      "word": "استوديو",
+      "related_targets": [
+        "موسيقى",
+        "فيلم"
+      ],
+      "seed_positions": {
+        "موسيقى": 29,
+        "فيلم": 17
+      }
+    },
+    {
+      "word": "استيقاظ",
+      "related_targets": [
+        "صباح",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "صباح": 5,
+        "ساعة": 28
+      }
+    },
+    {
+      "word": "أسرة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 1
+      }
+    },
+    {
+      "word": "إسطبل",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 3
+      }
+    },
+    {
+      "word": "إسعاف",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 9
+      }
+    },
+    {
+      "word": "اسكتش",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 18
+      }
+    },
+    {
+      "word": "أسنان",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 5
+      }
+    },
+    {
+      "word": "إشارة",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 14
+      }
+    },
+    {
+      "word": "اشتعال",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 10
+      }
+    },
+    {
+      "word": "إشعار",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 20
+      }
+    },
+    {
+      "word": "إشعال",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 25
+      }
+    },
+    {
+      "word": "أشعة",
+      "related_targets": [
+        "مستشفى",
+        "طبيب",
+        "شمس"
+      ],
+      "seed_positions": {
+        "مستشفى": 22,
+        "طبيب": 14,
+        "شمس": 6
+      }
+    },
+    {
+      "word": "أصدقاء",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 29
+      }
+    },
+    {
+      "word": "أصفر",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 14
+      }
+    },
+    {
+      "word": "إطار",
+      "related_targets": [
+        "سيارة",
+        "رسم",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "سيارة": 3,
+        "رسم": 21,
+        "مرآة": 5
+      }
+    },
+    {
+      "word": "إطفاء",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 17
+      }
+    },
+    {
+      "word": "أطفال",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 19
+      }
+    },
+    {
+      "word": "إعارة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 25
+      }
+    },
+    {
+      "word": "اعتذار",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 27
+      }
+    },
+    {
+      "word": "أعراض",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 29
+      }
+    },
+    {
+      "word": "إعلان",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 22
+      }
+    },
+    {
+      "word": "إغلاق",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 4
+      }
+    },
+    {
+      "word": "أغنية",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 4
+      }
+    },
+    {
+      "word": "أكسجين",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 22
+      }
+    },
+    {
+      "word": "أكشن",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 27
+      }
+    },
+    {
+      "word": "ألواح",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 26
+      }
+    },
+    {
+      "word": "ألوان",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 5
+      }
+    },
+    {
+      "word": "ألوان مائية",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 11
+      }
+    },
+    {
+      "word": "أليف",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 30,
+        "قط": 19
+      }
+    },
+    {
+      "word": "أم",
+      "related_targets": [
+        "عائلة",
+        "طفل"
+      ],
+      "seed_positions": {
+        "عائلة": 3,
+        "طفل": 10
+      }
+    },
+    {
+      "word": "امتحان",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 19,
+        "معلم": 12
+      }
+    },
+    {
+      "word": "إملاء",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 26
+      }
+    },
+    {
+      "word": "أمواج",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 21
+      }
+    },
+    {
+      "word": "إنارة",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 10
+      }
+    },
+    {
+      "word": "إنترنت",
+      "related_targets": [
+        "هاتف",
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "هاتف": 14,
+        "حاسوب": 14
+      }
+    },
+    {
+      "word": "انتظار",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 14
+      }
+    },
+    {
+      "word": "انتعاش",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 19
+      }
+    },
+    {
+      "word": "إنذار",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 20
+      }
+    },
+    {
+      "word": "انزلاق",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 30
+      }
+    },
+    {
+      "word": "انعكاس",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 1
+      }
+    },
+    {
+      "word": "أنغام",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 30
+      }
+    },
+    {
+      "word": "إيداع",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 16
+      }
+    },
+    {
+      "word": "إيقاع",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 3
+      }
+    },
+    {
+      "word": "بائع",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 1
+      }
+    },
+    {
+      "word": "باب",
+      "related_targets": [
+        "غرفة",
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "غرفة": 10,
+        "مفتاح": 21
+      }
+    },
+    {
+      "word": "بئر",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 22
+      }
+    },
+    {
+      "word": "بارستا",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 19
+      }
+    },
+    {
+      "word": "ببغاء",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 18
+      }
+    },
+    {
+      "word": "بحث",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 30
+      }
+    },
+    {
+      "word": "بحر",
+      "related_targets": [
+        "سباحة",
+        "سمك"
+      ],
+      "seed_positions": {
+        "سباحة": 25,
+        "سمك": 3
+      }
+    },
+    {
+      "word": "بخار",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 15
+      }
+    },
+    {
+      "word": "بداية",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 25
+      }
+    },
+    {
+      "word": "بدر",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 2
+      }
+    },
+    {
+      "word": "بدلة سباحة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 28
+      }
+    },
+    {
+      "word": "بدوي",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 12
+      }
+    },
+    {
+      "word": "بذرة",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 10
+      }
+    },
+    {
+      "word": "بذور",
+      "related_targets": [
+        "تفاح",
+        "طائر"
+      ],
+      "seed_positions": {
+        "تفاح": 5,
+        "طائر": 26
+      }
+    },
+    {
+      "word": "براية",
+      "related_targets": [
+        "قلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 12,
+        "رسم": 26
+      }
+    },
+    {
+      "word": "برد",
+      "related_targets": [
+        "مطر",
+        "ليل",
+        "ثلج",
+        "جبل"
+      ],
+      "seed_positions": {
+        "مطر": 25,
+        "ليل": 28,
+        "ثلج": 1,
+        "جبل": 22
+      }
+    },
+    {
+      "word": "برق",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 6
+      }
+    },
+    {
+      "word": "بركان",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 28
+      }
+    },
+    {
+      "word": "بركة",
+      "related_targets": [
+        "مطر",
+        "حديقة"
+      ],
+      "seed_positions": {
+        "مطر": 11,
+        "حديقة": 18
+      }
+    },
+    {
+      "word": "برنامج",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 8
+      }
+    },
+    {
+      "word": "برودة",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 18
+      }
+    },
+    {
+      "word": "بستان",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 3
+      }
+    },
+    {
+      "word": "بستاني",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 16
+      }
+    },
+    {
+      "word": "بسكويت",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 12
+      }
+    },
+    {
+      "word": "بصمة",
+      "related_targets": [
+        "هاتف",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "هاتف": 22,
+        "مرآة": 16
+      }
+    },
+    {
+      "word": "بضاعة",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 24
+      }
+    },
+    {
+      "word": "بطارية",
+      "related_targets": [
+        "سيارة",
+        "هاتف",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "سيارة": 21,
+        "هاتف": 7,
+        "ساعة": 11
+      }
+    },
+    {
+      "word": "بطاقة",
+      "related_targets": [
+        "حاسوب",
+        "سوق"
+      ],
+      "seed_positions": {
+        "حاسوب": 18,
+        "سوق": 14
+      }
+    },
+    {
+      "word": "بطاقة ائتمان",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 14
+      }
+    },
+    {
+      "word": "بطانية",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 5
+      }
+    },
+    {
+      "word": "بطولة",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 14
+      }
+    },
+    {
+      "word": "بكاء",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 16
+      }
+    },
+    {
+      "word": "بن",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 1
+      }
+    },
+    {
+      "word": "بنزين",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 6
+      }
+    },
+    {
+      "word": "بنطال",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 2
+      }
+    },
+    {
+      "word": "بنك",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 12
+      }
+    },
+    {
+      "word": "بهارات",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 23,
+        "طباخ": 13
+      }
+    },
+    {
+      "word": "بوابة",
+      "related_targets": [
+        "سفر",
+        "حديقة"
+      ],
+      "seed_positions": {
+        "سفر": 7,
+        "حديقة": 28
+      }
+    },
+    {
+      "word": "بوت",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 14
+      }
+    },
+    {
+      "word": "بورتريه",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 30
+      }
+    },
+    {
+      "word": "بوق",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 15
+      }
+    },
+    {
+      "word": "بومة",
+      "related_targets": [
+        "ليل",
+        "طائر"
+      ],
+      "seed_positions": {
+        "ليل": 24,
+        "طائر": 16
+      }
+    },
+    {
+      "word": "بيانو",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 10
+      }
+    },
+    {
+      "word": "بيت",
+      "related_targets": [
+        "عائلة",
+        "كلب"
+      ],
+      "seed_positions": {
+        "عائلة": 21,
+        "كلب": 9
+      }
+    },
+    {
+      "word": "بيت الكلب",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 24
+      }
+    },
+    {
+      "word": "بيض",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 5
+      }
+    },
+    {
+      "word": "بيطري",
+      "related_targets": [
+        "كلب",
+        "قط",
+        "حصان"
+      ],
+      "seed_positions": {
+        "كلب": 19,
+        "قط": 20,
+        "حصان": 25
+      }
+    },
+    {
+      "word": "بيع",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 17
+      }
+    },
+    {
+      "word": "تاجر",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 26
+      }
+    },
+    {
+      "word": "تأخير",
+      "related_targets": [
+        "وقت",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "وقت": 15,
+        "ساعة": 25
+      }
+    },
+    {
+      "word": "تاريخ",
+      "related_targets": [
+        "وقت",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "وقت": 25,
+        "ساعة": 23
+      }
+    },
+    {
+      "word": "تأشيرة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 4
+      }
+    },
+    {
+      "word": "تأليف",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 23
+      }
+    },
+    {
+      "word": "تبن",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 15
+      }
+    },
+    {
+      "word": "تثبيت",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 23
+      }
+    },
+    {
+      "word": "تجزئة",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 29
+      }
+    },
+    {
+      "word": "تجمد",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 4
+      }
+    },
+    {
+      "word": "تحد",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 6
+      }
+    },
+    {
+      "word": "تحديث",
+      "related_targets": [
+        "هاتف",
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "هاتف": 30,
+        "حاسوب": 24
+      }
+    },
+    {
+      "word": "تحضير",
+      "related_targets": [
+        "صباح",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "صباح": 30,
+        "طباخ": 30
+      }
+    },
+    {
+      "word": "تحكم",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 17
+      }
+    },
+    {
+      "word": "تحليق",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 6
+      }
+    },
+    {
+      "word": "تحليل",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 23,
+        "طبيب": 15
+      }
+    },
+    {
+      "word": "تحمير",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 23
+      }
+    },
+    {
+      "word": "تحميص",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 5
+      }
+    },
+    {
+      "word": "تحويل",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 15
+      }
+    },
+    {
+      "word": "تخدير",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 14
+      }
+    },
+    {
+      "word": "تخزين",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 20
+      }
+    },
+    {
+      "word": "تخصص",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 20
+      }
+    },
+    {
+      "word": "تخفيض",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 10
+      }
+    },
+    {
+      "word": "تخمير",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 8
+      }
+    },
+    {
+      "word": "تخييم",
+      "related_targets": [
+        "سفر",
+        "صحراء"
+      ],
+      "seed_positions": {
+        "سفر": 28,
+        "صحراء": 28
+      }
+    },
+    {
+      "word": "تدريب",
+      "related_targets": [
+        "سباحة",
+        "كلب"
+      ],
+      "seed_positions": {
+        "سباحة": 22,
+        "كلب": 17
+      }
+    },
+    {
+      "word": "تدريس",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 23
+      }
+    },
+    {
+      "word": "تدوين",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 23
+      }
+    },
+    {
+      "word": "تذكار",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 30
+      }
+    },
+    {
+      "word": "تذكرة",
+      "related_targets": [
+        "سفر",
+        "فيلم"
+      ],
+      "seed_positions": {
+        "سفر": 2,
+        "فيلم": 19
+      }
+    },
+    {
+      "word": "تذوق",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 29
+      }
+    },
+    {
+      "word": "تراب",
+      "related_targets": [
+        "حديقة",
+        "قمر"
+      ],
+      "seed_positions": {
+        "حديقة": 8,
+        "قمر": 17
+      }
+    },
+    {
+      "word": "ترانزيت",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 21
+      }
+    },
+    {
+      "word": "تربة",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 7
+      }
+    },
+    {
+      "word": "تربية",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 22
+      }
+    },
+    {
+      "word": "ترتيب",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 30
+      }
+    },
+    {
+      "word": "ترجمة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 27
+      }
+    },
+    {
+      "word": "ترمس",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 28
+      }
+    },
+    {
+      "word": "ترويض",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 17
+      }
+    },
+    {
+      "word": "تزلج",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 13
+      }
+    },
+    {
+      "word": "تسجيل",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 28
+      }
+    },
+    {
+      "word": "تسديد",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 16
+      }
+    },
+    {
+      "word": "تسريحة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 10
+      }
+    },
+    {
+      "word": "تسلق",
+      "related_targets": [
+        "جبل",
+        "قط"
+      ],
+      "seed_positions": {
+        "جبل": 7,
+        "قط": 24
+      }
+    },
+    {
+      "word": "تسلل",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 19
+      }
+    },
+    {
+      "word": "تسلية",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 8
+      }
+    },
+    {
+      "word": "تشخيص",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 16,
+        "طبيب": 5
+      }
+    },
+    {
+      "word": "تشغيل",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 24
+      }
+    },
+    {
+      "word": "تصحيح",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 14
+      }
+    },
+    {
+      "word": "تصميم",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 28
+      }
+    },
+    {
+      "word": "تصوير",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 15
+      }
+    },
+    {
+      "word": "تطبيق",
+      "related_targets": [
+        "هاتف",
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "هاتف": 12,
+        "حاسوب": 9
+      }
+    },
+    {
+      "word": "تطعيم",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 25
+      }
+    },
+    {
+      "word": "تعادل",
+      "related_targets": [
+        "كرة",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "كرة": 24,
+        "لعبة": 4
+      }
+    },
+    {
+      "word": "تعاف",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 30,
+        "طبيب": 28
+      }
+    },
+    {
+      "word": "تعاون",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 25
+      }
+    },
+    {
+      "word": "تعلم",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 19
+      }
+    },
+    {
+      "word": "تعليم",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 21
+      }
+    },
+    {
+      "word": "تغريد",
+      "related_targets": [
+        "صباح",
+        "طائر"
+      ],
+      "seed_positions": {
+        "صباح": 22,
+        "طائر": 10
+      }
+    },
+    {
+      "word": "تفاح أحمر",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 27
+      }
+    },
+    {
+      "word": "تفاح أخضر",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 26
+      }
+    },
+    {
+      "word": "تقديم",
+      "related_targets": [
+        "طباخ",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "طباخ": 25,
+        "ساعة": 26
+      }
+    },
+    {
+      "word": "تقويم",
+      "related_targets": [
+        "وقت",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "وقت": 8,
+        "ساعة": 22
+      }
+    },
+    {
+      "word": "تقويم قمري",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 24
+      }
+    },
+    {
+      "word": "تكلفة",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 22
+      }
+    },
+    {
+      "word": "تلخيص",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 26
+      }
+    },
+    {
+      "word": "تلسكوب",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 11
+      }
+    },
+    {
+      "word": "تلقيح",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 20
+      }
+    },
+    {
+      "word": "تلميع",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 25
+      }
+    },
+    {
+      "word": "تلوين",
+      "related_targets": [
+        "طفل",
+        "رسم"
+      ],
+      "seed_positions": {
+        "طفل": 21,
+        "رسم": 19
+      }
+    },
+    {
+      "word": "تمثيل ضوئي",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 25
+      }
+    },
+    {
+      "word": "تمر",
+      "related_targets": [
+        "قهوة",
+        "صحراء"
+      ],
+      "seed_positions": {
+        "قهوة": 21,
+        "صحراء": 23
+      }
+    },
+    {
+      "word": "تمرير",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 15
+      }
+    },
+    {
+      "word": "تمويل",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 30
+      }
+    },
+    {
+      "word": "تنبيه",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 19
+      }
+    },
+    {
+      "word": "تنزه",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 30
+      }
+    },
+    {
+      "word": "تنزيل",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 22
+      }
+    },
+    {
+      "word": "تنظيف",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 14
+      }
+    },
+    {
+      "word": "تنفس",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 19
+      }
+    },
+    {
+      "word": "تنورة",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 6
+      }
+    },
+    {
+      "word": "توزيع",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 24
+      }
+    },
+    {
+      "word": "توست",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 15
+      }
+    },
+    {
+      "word": "توقعات",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 16
+      }
+    },
+    {
+      "word": "توقيت",
+      "related_targets": [
+        "وقت",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "وقت": 10,
+        "ساعة": 12
+      }
+    },
+    {
+      "word": "توقيع",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 7
+      }
+    },
+    {
+      "word": "تونة",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 17
+      }
+    },
+    {
+      "word": "ثانية",
+      "related_targets": [
+        "وقت",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "وقت": 3,
+        "ساعة": 3
+      }
+    },
+    {
+      "word": "ثروة",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 29
+      }
+    },
+    {
+      "word": "ثعبان",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 16
+      }
+    },
+    {
+      "word": "ثقة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 6
+      }
+    },
+    {
+      "word": "ثلاجة",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 4
+      }
+    },
+    {
+      "word": "ثلج",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 13
+      }
+    },
+    {
+      "word": "ثلج مجروش",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 28
+      }
+    },
+    {
+      "word": "ثلوج",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 9
+      }
+    },
+    {
+      "word": "ثمن",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 8
+      }
+    },
+    {
+      "word": "ثوب",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 3
+      }
+    },
+    {
+      "word": "جائزة",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 14
+      }
+    },
+    {
+      "word": "جاكيت",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 9
+      }
+    },
+    {
+      "word": "جبل",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 11
+      }
+    },
+    {
+      "word": "جبن",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 26
+      }
+    },
+    {
+      "word": "جد",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 8
+      }
+    },
+    {
+      "word": "جدار",
+      "related_targets": [
+        "غرفة",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "غرفة": 14,
+        "مرآة": 27
+      }
+    },
+    {
+      "word": "جدة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 9
+      }
+    },
+    {
+      "word": "جدول",
+      "related_targets": [
+        "مدرسة",
+        "وقت",
+        "صباح",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 22,
+        "وقت": 13,
+        "صباح": 26,
+        "معلم": 18
+      }
+    },
+    {
+      "word": "جراب",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 24
+      }
+    },
+    {
+      "word": "جراحة",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 13,
+        "طبيب": 18
+      }
+    },
+    {
+      "word": "جرادة",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 19
+      }
+    },
+    {
+      "word": "جرس",
+      "related_targets": [
+        "مدرسة",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "مدرسة": 15,
+        "ساعة": 8
+      }
+    },
+    {
+      "word": "جرو",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 1
+      }
+    },
+    {
+      "word": "جزر",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 5
+      }
+    },
+    {
+      "word": "جزيرة",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 24
+      }
+    },
+    {
+      "word": "جسم القلم",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 4
+      }
+    },
+    {
+      "word": "جفاف",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 7
+      }
+    },
+    {
+      "word": "جلد",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 7
+      }
+    },
+    {
+      "word": "جلسة",
+      "related_targets": [
+        "شاي",
+        "صديق"
+      ],
+      "seed_positions": {
+        "شاي": 11,
+        "صديق": 22
+      }
+    },
+    {
+      "word": "جليد",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 3
+      }
+    },
+    {
+      "word": "جليدي",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 21
+      }
+    },
+    {
+      "word": "جمارك",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 12
+      }
+    },
+    {
+      "word": "جمر",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 23
+      }
+    },
+    {
+      "word": "جمل",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 3
+      }
+    },
+    {
+      "word": "جملة",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 28
+      }
+    },
+    {
+      "word": "جمهور",
+      "related_targets": [
+        "كرة",
+        "موسيقى",
+        "فيلم"
+      ],
+      "seed_positions": {
+        "كرة": 11,
+        "موسيقى": 20,
+        "فيلم": 21
+      }
+    },
+    {
+      "word": "جناح",
+      "related_targets": [
+        "مستشفى",
+        "طائر"
+      ],
+      "seed_positions": {
+        "مستشفى": 11,
+        "طائر": 1
+      }
+    },
+    {
+      "word": "جهات اتصال",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 18
+      }
+    },
+    {
+      "word": "جهاز",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 19
+      }
+    },
+    {
+      "word": "جواد",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 18
+      }
+    },
+    {
+      "word": "جواز سفر",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 3
+      }
+    },
+    {
+      "word": "جوازات",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 13
+      }
+    },
+    {
+      "word": "جورب",
+      "related_targets": [
+        "ملابس",
+        "حذاء"
+      ],
+      "seed_positions": {
+        "ملابس": 11,
+        "حذاء": 2
+      }
+    },
+    {
+      "word": "جيب",
+      "related_targets": [
+        "ملابس",
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "ملابس": 29,
+        "مفتاح": 9
+      }
+    },
+    {
+      "word": "جيتار",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 11
+      }
+    },
+    {
+      "word": "جير",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 11
+      }
+    },
+    {
+      "word": "جيرة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 29
+      }
+    },
+    {
+      "word": "حائط",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 30
+      }
+    },
+    {
+      "word": "حارة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 16
+      }
+    },
+    {
+      "word": "حارس",
+      "related_targets": [
+        "كرة",
+        "ليل"
+      ],
+      "seed_positions": {
+        "كرة": 4,
+        "ليل": 22
+      }
+    },
+    {
+      "word": "حاسوب محمول",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 30
+      }
+    },
+    {
+      "word": "حاضر",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 27
+      }
+    },
+    {
+      "word": "حافر",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 10
+      }
+    },
+    {
+      "word": "حافظة",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 25
+      }
+    },
+    {
+      "word": "حافلة",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 17
+      }
+    },
+    {
+      "word": "حامض",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 16
+      }
+    },
+    {
+      "word": "حامل",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 10
+      }
+    },
+    {
+      "word": "حبة",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 25
+      }
+    },
+    {
+      "word": "حبر",
+      "related_targets": [
+        "كتاب",
+        "قلم"
+      ],
+      "seed_positions": {
+        "كتاب": 22,
+        "قلم": 1
+      }
+    },
+    {
+      "word": "حبر أزرق",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 29
+      }
+    },
+    {
+      "word": "حبر أسود",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 30
+      }
+    },
+    {
+      "word": "حبكة",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 12
+      }
+    },
+    {
+      "word": "حبل",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 9
+      }
+    },
+    {
+      "word": "حجاب",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 15
+      }
+    },
+    {
+      "word": "حجر",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 5
+      }
+    },
+    {
+      "word": "حجز",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 15
+      }
+    },
+    {
+      "word": "حدوة",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 11
+      }
+    },
+    {
+      "word": "حديث",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 13
+      }
+    },
+    {
+      "word": "حديد",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 19
+      }
+    },
+    {
+      "word": "حديقة",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 10
+      }
+    },
+    {
+      "word": "حذاء",
+      "related_targets": [
+        "طفل",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "طفل": 26,
+        "ملابس": 12
+      }
+    },
+    {
+      "word": "حذاء أطفال",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 16
+      }
+    },
+    {
+      "word": "حذاء جلدي",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 24
+      }
+    },
+    {
+      "word": "حذاء رسمي",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 11
+      }
+    },
+    {
+      "word": "حذاء رياضي",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 10
+      }
+    },
+    {
+      "word": "حذاء عمل",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 15
+      }
+    },
+    {
+      "word": "حرارة",
+      "related_targets": [
+        "شاي",
+        "مستشفى",
+        "خبز",
+        "طبيب",
+        "نار",
+        "شمس",
+        "صحراء"
+      ],
+      "seed_positions": {
+        "شاي": 29,
+        "مستشفى": 26,
+        "خبز": 10,
+        "طبيب": 13,
+        "نار": 8,
+        "شمس": 2,
+        "صحراء": 8
+      }
+    },
+    {
+      "word": "حرارة الجو",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 27
+      }
+    },
+    {
+      "word": "حراسة",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 6
+      }
+    },
+    {
+      "word": "حروق",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 16
+      }
+    },
+    {
+      "word": "حرير",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 19
+      }
+    },
+    {
+      "word": "حريق",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 16
+      }
+    },
+    {
+      "word": "حزام أمان",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 17
+      }
+    },
+    {
+      "word": "حساب",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 13
+      }
+    },
+    {
+      "word": "حصاد",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 25
+      }
+    },
+    {
+      "word": "حصان عربي",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 26
+      }
+    },
+    {
+      "word": "حصة",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 23,
+        "معلم": 17
+      }
+    },
+    {
+      "word": "حضانة",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 9
+      }
+    },
+    {
+      "word": "حطب",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 4
+      }
+    },
+    {
+      "word": "حفاض",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 14
+      }
+    },
+    {
+      "word": "حفلة",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 18
+      }
+    },
+    {
+      "word": "حقائب",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 10
+      }
+    },
+    {
+      "word": "حقنة",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 25
+      }
+    },
+    {
+      "word": "حقيبة",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 13
+      }
+    },
+    {
+      "word": "حقيبة سفر",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 11
+      }
+    },
+    {
+      "word": "حكم",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 8
+      }
+    },
+    {
+      "word": "حلاقة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 22
+      }
+    },
+    {
+      "word": "حلاقة ذقن",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 23
+      }
+    },
+    {
+      "word": "حلبة",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 29
+      }
+    },
+    {
+      "word": "حلقة",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 6
+      }
+    },
+    {
+      "word": "حلم",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 7
+      }
+    },
+    {
+      "word": "حلو",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 15
+      }
+    },
+    {
+      "word": "حلوى",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 27
+      }
+    },
+    {
+      "word": "حليب",
+      "related_targets": [
+        "شاي",
+        "صباح",
+        "طفل",
+        "قط"
+      ],
+      "seed_positions": {
+        "شاي": 7,
+        "صباح": 12,
+        "طفل": 13,
+        "قط": 16
+      }
+    },
+    {
+      "word": "حمام",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 8
+      }
+    },
+    {
+      "word": "حمامة",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 12
+      }
+    },
+    {
+      "word": "حوار",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 10
+      }
+    },
+    {
+      "word": "حوت",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 28
+      }
+    },
+    {
+      "word": "حوض",
+      "related_targets": [
+        "مطبخ",
+        "سمك"
+      ],
+      "seed_positions": {
+        "مطبخ": 8,
+        "سمك": 5
+      }
+    },
+    {
+      "word": "حوض أسماك",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 25
+      }
+    },
+    {
+      "word": "خاتمة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 11
+      }
+    },
+    {
+      "word": "خادم",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 15
+      }
+    },
+    {
+      "word": "خال",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 12
+      }
+    },
+    {
+      "word": "خالة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 13
+      }
+    },
+    {
+      "word": "خباز",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 12
+      }
+    },
+    {
+      "word": "خبز",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 11
+      }
+    },
+    {
+      "word": "خبز بر",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 20
+      }
+    },
+    {
+      "word": "خبز عربي",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 19
+      }
+    },
+    {
+      "word": "خدش",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 12
+      }
+    },
+    {
+      "word": "خرخرة",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 23
+      }
+    },
+    {
+      "word": "خرطوم",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 13
+      }
+    },
+    {
+      "word": "خريطة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 19
+      }
+    },
+    {
+      "word": "خزانة",
+      "related_targets": [
+        "مطبخ",
+        "غرفة",
+        "ملابس",
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مطبخ": 21,
+        "غرفة": 6,
+        "ملابس": 20,
+        "مفتاح": 23
+      }
+    },
+    {
+      "word": "خسارة",
+      "related_targets": [
+        "كرة",
+        "مال",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "كرة": 26,
+        "مال": 24,
+        "لعبة": 3
+      }
+    },
+    {
+      "word": "خسوف",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 14
+      }
+    },
+    {
+      "word": "خشب",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 5
+      }
+    },
+    {
+      "word": "خصم",
+      "related_targets": [
+        "سوق",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "سوق": 9,
+        "لعبة": 29
+      }
+    },
+    {
+      "word": "خضار",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 17
+      }
+    },
+    {
+      "word": "خط",
+      "related_targets": [
+        "قلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 6,
+        "رسم": 15
+      }
+    },
+    {
+      "word": "خطاط",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 27
+      }
+    },
+    {
+      "word": "خفاش",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 23
+      }
+    },
+    {
+      "word": "خل",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 8
+      }
+    },
+    {
+      "word": "خلاط",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 18
+      }
+    },
+    {
+      "word": "خليج",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 25
+      }
+    },
+    {
+      "word": "خميرة",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 4
+      }
+    },
+    {
+      "word": "خياشيم",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 7
+      }
+    },
+    {
+      "word": "خيالة",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 20
+      }
+    },
+    {
+      "word": "خيمة",
+      "related_targets": [
+        "ليل",
+        "جبل",
+        "صحراء"
+      ],
+      "seed_positions": {
+        "ليل": 21,
+        "جبل": 24,
+        "صحراء": 13
+      }
+    },
+    {
+      "word": "دجاج",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 19
+      }
+    },
+    {
+      "word": "دخان",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 2
+      }
+    },
+    {
+      "word": "دخان كثيف",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 26
+      }
+    },
+    {
+      "word": "دخل",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 7
+      }
+    },
+    {
+      "word": "دراما",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 26
+      }
+    },
+    {
+      "word": "درب",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 30
+      }
+    },
+    {
+      "word": "درج",
+      "related_targets": [
+        "غرفة",
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "غرفة": 25,
+        "مفتاح": 22
+      }
+    },
+    {
+      "word": "درجة",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 20,
+        "معلم": 13
+      }
+    },
+    {
+      "word": "درجة حرارة",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 19
+      }
+    },
+    {
+      "word": "درس",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 3
+      }
+    },
+    {
+      "word": "دعم",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 17
+      }
+    },
+    {
+      "word": "دف",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 14
+      }
+    },
+    {
+      "word": "دفء",
+      "related_targets": [
+        "نار",
+        "شمس"
+      ],
+      "seed_positions": {
+        "نار": 28,
+        "شمس": 15
+      }
+    },
+    {
+      "word": "دفاع",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 20
+      }
+    },
+    {
+      "word": "دفاع مدني",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 19
+      }
+    },
+    {
+      "word": "دفتر",
+      "related_targets": [
+        "مدرسة",
+        "قلم",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 11,
+        "قلم": 9,
+        "معلم": 15
+      }
+    },
+    {
+      "word": "دفع",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 15
+      }
+    },
+    {
+      "word": "دقة",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 24
+      }
+    },
+    {
+      "word": "دقيق",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 1
+      }
+    },
+    {
+      "word": "دقيقة",
+      "related_targets": [
+        "وقت",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "وقت": 2,
+        "ساعة": 2
+      }
+    },
+    {
+      "word": "دكان",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 5
+      }
+    },
+    {
+      "word": "دلة",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 3
+      }
+    },
+    {
+      "word": "دليل",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 29
+      }
+    },
+    {
+      "word": "دمية",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 5
+      }
+    },
+    {
+      "word": "دواء",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 18,
+        "طبيب": 7
+      }
+    },
+    {
+      "word": "دوام",
+      "related_targets": [
+        "وقت",
+        "صباح"
+      ],
+      "seed_positions": {
+        "وقت": 22,
+        "صباح": 14
+      }
+    },
+    {
+      "word": "دولاب",
+      "related_targets": [
+        "غرفة",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "غرفة": 7,
+        "ملابس": 21
+      }
+    },
+    {
+      "word": "ديزل",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 7
+      }
+    },
+    {
+      "word": "دين",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 19
+      }
+    },
+    {
+      "word": "ذاكرة",
+      "related_targets": [
+        "هاتف",
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "هاتف": 29,
+        "حاسوب": 2
+      }
+    },
+    {
+      "word": "ذاكرة عشوائية",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 19
+      }
+    },
+    {
+      "word": "ذكرى",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 20
+      }
+    },
+    {
+      "word": "ذوبان",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 5
+      }
+    },
+    {
+      "word": "ذيل",
+      "related_targets": [
+        "كلب",
+        "قط",
+        "حصان",
+        "سمك"
+      ],
+      "seed_positions": {
+        "كلب": 3,
+        "قط": 5,
+        "حصان": 13,
+        "سمك": 9
+      }
+    },
+    {
+      "word": "رائحة",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 25
+      }
+    },
+    {
+      "word": "رائحة التراب",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 18
+      }
+    },
+    {
+      "word": "راتب",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 5
+      }
+    },
+    {
+      "word": "راديتر",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 22
+      }
+    },
+    {
+      "word": "رؤية الهلال",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 27
+      }
+    },
+    {
+      "word": "رباط",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 4
+      }
+    },
+    {
+      "word": "رباط الحذاء",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 21
+      }
+    },
+    {
+      "word": "ربح",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 23
+      }
+    },
+    {
+      "word": "ربع خالي",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 26
+      }
+    },
+    {
+      "word": "رجل الثلج",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 16
+      }
+    },
+    {
+      "word": "رحالة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 27
+      }
+    },
+    {
+      "word": "رحلة",
+      "related_targets": [
+        "سفر",
+        "صديق",
+        "صحراء"
+      ],
+      "seed_positions": {
+        "سفر": 1,
+        "صديق": 21,
+        "صحراء": 27
+      }
+    },
+    {
+      "word": "رحلة مدرسية",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 30
+      }
+    },
+    {
+      "word": "رخام",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 30
+      }
+    },
+    {
+      "word": "رذاذ",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 3
+      }
+    },
+    {
+      "word": "رسالة",
+      "related_targets": [
+        "هاتف",
+        "صديق"
+      ],
+      "seed_positions": {
+        "هاتف": 3,
+        "صديق": 12
+      }
+    },
+    {
+      "word": "رسام",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 1
+      }
+    },
+    {
+      "word": "رسم",
+      "related_targets": [
+        "قلم",
+        "طفل"
+      ],
+      "seed_positions": {
+        "قلم": 8,
+        "طفل": 20
+      }
+    },
+    {
+      "word": "رسم بياني",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 23
+      }
+    },
+    {
+      "word": "رشفة",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 21
+      }
+    },
+    {
+      "word": "رصاص",
+      "related_targets": [
+        "قلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 13,
+        "رسم": 7
+      }
+    },
+    {
+      "word": "رصد",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 12
+      }
+    },
+    {
+      "word": "رضاعة",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 12
+      }
+    },
+    {
+      "word": "رضيع",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 1
+      }
+    },
+    {
+      "word": "رطوبة",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 27
+      }
+    },
+    {
+      "word": "رعب",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 28
+      }
+    },
+    {
+      "word": "رعد",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 7
+      }
+    },
+    {
+      "word": "رغوة",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 12
+      }
+    },
+    {
+      "word": "رغيف",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 13
+      }
+    },
+    {
+      "word": "رف",
+      "related_targets": [
+        "كتاب",
+        "مطبخ",
+        "غرفة",
+        "سوق"
+      ],
+      "seed_positions": {
+        "كتاب": 23,
+        "مطبخ": 22,
+        "غرفة": 24,
+        "سوق": 23
+      }
+    },
+    {
+      "word": "رفقة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 30
+      }
+    },
+    {
+      "word": "رفيق",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 1
+      }
+    },
+    {
+      "word": "رقم",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 17
+      }
+    },
+    {
+      "word": "ركض",
+      "related_targets": [
+        "حصان",
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حصان": 28,
+        "حذاء": 18
+      }
+    },
+    {
+      "word": "ركلة",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 17
+      }
+    },
+    {
+      "word": "ركنية",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 18
+      }
+    },
+    {
+      "word": "ركوب",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 6
+      }
+    },
+    {
+      "word": "رماد",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 7
+      }
+    },
+    {
+      "word": "رماد ساخن",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 27
+      }
+    },
+    {
+      "word": "رمال متحركة",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 17
+      }
+    },
+    {
+      "word": "رمز",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 23
+      }
+    },
+    {
+      "word": "رمضان",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 26
+      }
+    },
+    {
+      "word": "رمل",
+      "related_targets": [
+        "بحر",
+        "صحراء",
+        "قط"
+      ],
+      "seed_positions": {
+        "بحر": 3,
+        "صحراء": 1,
+        "قط": 10
+      }
+    },
+    {
+      "word": "رواد فضاء",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 18
+      }
+    },
+    {
+      "word": "رواية",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 15
+      }
+    },
+    {
+      "word": "روبيان",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 19
+      }
+    },
+    {
+      "word": "روضة",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 8
+      }
+    },
+    {
+      "word": "ري",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 14
+      }
+    },
+    {
+      "word": "ريال",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 3
+      }
+    },
+    {
+      "word": "ريش",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 2
+      }
+    },
+    {
+      "word": "ريشة",
+      "related_targets": [
+        "قلم",
+        "طائر",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 28,
+        "طائر": 28,
+        "رسم": 27
+      }
+    },
+    {
+      "word": "زبدة",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 28
+      }
+    },
+    {
+      "word": "زبون",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 3
+      }
+    },
+    {
+      "word": "زجاج",
+      "related_targets": [
+        "سيارة",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "سيارة": 19,
+        "مرآة": 2
+      }
+    },
+    {
+      "word": "زخات",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 4
+      }
+    },
+    {
+      "word": "زر",
+      "related_targets": [
+        "لعبة",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "لعبة": 16,
+        "ملابس": 27
+      }
+    },
+    {
+      "word": "زعانف",
+      "related_targets": [
+        "سباحة",
+        "سمك"
+      ],
+      "seed_positions": {
+        "سباحة": 18,
+        "سمك": 6
+      }
+    },
+    {
+      "word": "زعتر",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 27
+      }
+    },
+    {
+      "word": "زعفران",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 8
+      }
+    },
+    {
+      "word": "زقزقة",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 9
+      }
+    },
+    {
+      "word": "زلاجة",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 14
+      }
+    },
+    {
+      "word": "زلزال",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 27
+      }
+    },
+    {
+      "word": "زميل",
+      "related_targets": [
+        "صديق",
+        "معلم"
+      ],
+      "seed_positions": {
+        "صديق": 3,
+        "معلم": 20
+      }
+    },
+    {
+      "word": "زنجبيل",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 24
+      }
+    },
+    {
+      "word": "زهرة",
+      "related_targets": [
+        "تفاح",
+        "حديقة"
+      ],
+      "seed_positions": {
+        "تفاح": 24,
+        "حديقة": 3
+      }
+    },
+    {
+      "word": "زواج",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 27
+      }
+    },
+    {
+      "word": "زوج",
+      "related_targets": [
+        "عائلة",
+        "حذاء"
+      ],
+      "seed_positions": {
+        "عائلة": 16,
+        "حذاء": 30
+      }
+    },
+    {
+      "word": "زوجة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 17
+      }
+    },
+    {
+      "word": "زي مدرسي",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 28
+      }
+    },
+    {
+      "word": "زيارة",
+      "related_targets": [
+        "صديق",
+        "عائلة"
+      ],
+      "seed_positions": {
+        "صديق": 10,
+        "عائلة": 23
+      }
+    },
+    {
+      "word": "زيت",
+      "related_targets": [
+        "سيارة",
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "سيارة": 23,
+        "مطبخ": 24,
+        "طباخ": 16
+      }
+    },
+    {
+      "word": "زيتية",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 12
+      }
+    },
+    {
+      "word": "زينة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 28
+      }
+    },
+    {
+      "word": "سائس",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 24
+      }
+    },
+    {
+      "word": "سؤال",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 25
+      }
+    },
+    {
+      "word": "ساحل",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 6
+      }
+    },
+    {
+      "word": "ساعة",
+      "related_targets": [
+        "غرفة",
+        "وقت"
+      ],
+      "seed_positions": {
+        "غرفة": 22,
+        "وقت": 1
+      }
+    },
+    {
+      "word": "ساعة إيقاف",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 19
+      }
+    },
+    {
+      "word": "ساعة حائط",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 14
+      }
+    },
+    {
+      "word": "ساعة ذكية",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 17
+      }
+    },
+    {
+      "word": "ساعة رقمية",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 16
+      }
+    },
+    {
+      "word": "ساعة رملية",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 18
+      }
+    },
+    {
+      "word": "ساعة يد",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 15
+      }
+    },
+    {
+      "word": "ساقية",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 12
+      }
+    },
+    {
+      "word": "ساندويتش",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 25
+      }
+    },
+    {
+      "word": "ساهر",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 30
+      }
+    },
+    {
+      "word": "سباح",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 3
+      }
+    },
+    {
+      "word": "سباحة",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 17
+      }
+    },
+    {
+      "word": "سباحة حرة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 4
+      }
+    },
+    {
+      "word": "سباق",
+      "related_targets": [
+        "سباحة",
+        "حصان",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "سباحة": 21,
+        "حصان": 8,
+        "لعبة": 26
+      }
+    },
+    {
+      "word": "سبخة",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 24
+      }
+    },
+    {
+      "word": "سبورة",
+      "related_targets": [
+        "مدرسة",
+        "قلم",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 8,
+        "قلم": 22,
+        "معلم": 5
+      }
+    },
+    {
+      "word": "ستار",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 25
+      }
+    },
+    {
+      "word": "ستارة",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 9
+      }
+    },
+    {
+      "word": "سترة",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 7
+      }
+    },
+    {
+      "word": "سجادة",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 16
+      }
+    },
+    {
+      "word": "سحاب",
+      "related_targets": [
+        "مطر",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "مطر": 1,
+        "ملابس": 28
+      }
+    },
+    {
+      "word": "سحابة",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 29
+      }
+    },
+    {
+      "word": "سحب",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 17
+      }
+    },
+    {
+      "word": "سر",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 19
+      }
+    },
+    {
+      "word": "سراب",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 4
+      }
+    },
+    {
+      "word": "سرب",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 8
+      }
+    },
+    {
+      "word": "سرج",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 4
+      }
+    },
+    {
+      "word": "سردين",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 16
+      }
+    },
+    {
+      "word": "سرعة",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 29
+      }
+    },
+    {
+      "word": "سرير",
+      "related_targets": [
+        "مستشفى",
+        "غرفة",
+        "طفل",
+        "قط"
+      ],
+      "seed_positions": {
+        "مستشفى": 10,
+        "غرفة": 1,
+        "طفل": 24,
+        "قط": 27
+      }
+    },
+    {
+      "word": "سطح",
+      "related_targets": [
+        "قمر",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "قمر": 15,
+        "مرآة": 7
+      }
+    },
+    {
+      "word": "سطوع",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 19
+      }
+    },
+    {
+      "word": "سعر",
+      "related_targets": [
+        "سوق",
+        "مال"
+      ],
+      "seed_positions": {
+        "سوق": 7,
+        "مال": 21
+      }
+    },
+    {
+      "word": "سفح",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 2
+      }
+    },
+    {
+      "word": "سفينة",
+      "related_targets": [
+        "بحر",
+        "سفر"
+      ],
+      "seed_positions": {
+        "بحر": 9,
+        "سفر": 26
+      }
+    },
+    {
+      "word": "سقف",
+      "related_targets": [
+        "مطر",
+        "غرفة"
+      ],
+      "seed_positions": {
+        "مطر": 21,
+        "غرفة": 13
+      }
+    },
+    {
+      "word": "سكر",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 4
+      }
+    },
+    {
+      "word": "سكون",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 15
+      }
+    },
+    {
+      "word": "سكين",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 10,
+        "طباخ": 8
+      }
+    },
+    {
+      "word": "سلالة",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 16
+      }
+    },
+    {
+      "word": "سلة",
+      "related_targets": [
+        "تفاح",
+        "سوق",
+        "قط"
+      ],
+      "seed_positions": {
+        "تفاح": 19,
+        "سوق": 21,
+        "قط": 26
+      }
+    },
+    {
+      "word": "سلة خبز",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 30
+      }
+    },
+    {
+      "word": "سلسلة",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 7
+      }
+    },
+    {
+      "word": "سلسلة جبلية",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 12
+      }
+    },
+    {
+      "word": "سلطة فواكه",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 11
+      }
+    },
+    {
+      "word": "سلمون",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 18
+      }
+    },
+    {
+      "word": "سماء",
+      "related_targets": [
+        "ليل",
+        "شمس",
+        "قمر"
+      ],
+      "seed_positions": {
+        "ليل": 16,
+        "شمس": 10,
+        "قمر": 5
+      }
+    },
+    {
+      "word": "سماد",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 9
+      }
+    },
+    {
+      "word": "سماعة",
+      "related_targets": [
+        "هاتف",
+        "طبيب",
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "هاتف": 8,
+        "طبيب": 9,
+        "موسيقى": 17
+      }
+    },
+    {
+      "word": "سمك",
+      "related_targets": [
+        "بحر",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "بحر": 12,
+        "طباخ": 20
+      }
+    },
+    {
+      "word": "سمك مشوي",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 20
+      }
+    },
+    {
+      "word": "سمكة",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 1
+      }
+    },
+    {
+      "word": "سن",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 2
+      }
+    },
+    {
+      "word": "سنارة",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 12
+      }
+    },
+    {
+      "word": "سنة",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 7
+      }
+    },
+    {
+      "word": "سهر",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 5
+      }
+    },
+    {
+      "word": "سوار",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 10
+      }
+    },
+    {
+      "word": "سوق",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 20
+      }
+    },
+    {
+      "word": "سوق السمك",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 21
+      }
+    },
+    {
+      "word": "سياج",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 27
+      }
+    },
+    {
+      "word": "سياحة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 17
+      }
+    },
+    {
+      "word": "سيروب",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 29
+      }
+    },
+    {
+      "word": "سينما",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 1
+      }
+    },
+    {
+      "word": "سيول",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 12
+      }
+    },
+    {
+      "word": "شاحن",
+      "related_targets": [
+        "هاتف",
+        "غرفة"
+      ],
+      "seed_positions": {
+        "هاتف": 6,
+        "غرفة": 28
+      }
+    },
+    {
+      "word": "شارع",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 11
+      }
+    },
+    {
+      "word": "شارع مبلل",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 10
+      }
+    },
+    {
+      "word": "شاشة",
+      "related_targets": [
+        "هاتف",
+        "حاسوب",
+        "فيلم",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "هاتف": 4,
+        "حاسوب": 6,
+        "فيلم": 2,
+        "لعبة": 18
+      }
+    },
+    {
+      "word": "شاطئ",
+      "related_targets": [
+        "بحر",
+        "سباحة"
+      ],
+      "seed_positions": {
+        "بحر": 1,
+        "سباحة": 24
+      }
+    },
+    {
+      "word": "شاطئ رملي",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 19
+      }
+    },
+    {
+      "word": "شاي",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 10
+      }
+    },
+    {
+      "word": "شاي أحمر",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 15
+      }
+    },
+    {
+      "word": "شاي أخضر",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 16
+      }
+    },
+    {
+      "word": "شبشب",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 13
+      }
+    },
+    {
+      "word": "شبكة",
+      "related_targets": [
+        "بحر",
+        "هاتف",
+        "حاسوب",
+        "كرة",
+        "سمك"
+      ],
+      "seed_positions": {
+        "بحر": 11,
+        "هاتف": 15,
+        "حاسوب": 16,
+        "كرة": 7,
+        "سمك": 11
+      }
+    },
+    {
+      "word": "شتاء",
+      "related_targets": [
+        "مطر",
+        "ثلج"
+      ],
+      "seed_positions": {
+        "مطر": 14,
+        "ثلج": 8
+      }
+    },
+    {
+      "word": "شتلة",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 11
+      }
+    },
+    {
+      "word": "شجرة",
+      "related_targets": [
+        "تفاح",
+        "حديقة",
+        "قط",
+        "طائر"
+      ],
+      "seed_positions": {
+        "تفاح": 2,
+        "حديقة": 1,
+        "قط": 25,
+        "طائر": 24
+      }
+    },
+    {
+      "word": "شراء",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 16
+      }
+    },
+    {
+      "word": "شرارة",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 3
+      }
+    },
+    {
+      "word": "شراع",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 27
+      }
+    },
+    {
+      "word": "شرح",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 4
+      }
+    },
+    {
+      "word": "شروق",
+      "related_targets": [
+        "صباح",
+        "شمس"
+      ],
+      "seed_positions": {
+        "صباح": 1,
+        "شمس": 4
+      }
+    },
+    {
+      "word": "شريحة",
+      "related_targets": [
+        "خبز",
+        "هاتف"
+      ],
+      "seed_positions": {
+        "خبز": 24,
+        "هاتف": 16
+      }
+    },
+    {
+      "word": "شطرنج",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 23
+      }
+    },
+    {
+      "word": "شعر",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 17
+      }
+    },
+    {
+      "word": "شفاط",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 7
+      }
+    },
+    {
+      "word": "شكل",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 16
+      }
+    },
+    {
+      "word": "شم",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 25
+      }
+    },
+    {
+      "word": "شماغ",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 13
+      }
+    },
+    {
+      "word": "شمس",
+      "related_targets": [
+        "صباح",
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صباح": 3,
+        "صحراء": 9
+      }
+    },
+    {
+      "word": "شمس الظهيرة",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 21
+      }
+    },
+    {
+      "word": "شمسية",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 14
+      }
+    },
+    {
+      "word": "شمعة",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 13
+      }
+    },
+    {
+      "word": "شهادة",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 21,
+        "معلم": 30
+      }
+    },
+    {
+      "word": "شهر",
+      "related_targets": [
+        "وقت",
+        "قمر"
+      ],
+      "seed_positions": {
+        "وقت": 6,
+        "قمر": 25
+      }
+    },
+    {
+      "word": "شواء",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 24
+      }
+    },
+    {
+      "word": "شوارب",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 3
+      }
+    },
+    {
+      "word": "شوربة",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 23
+      }
+    },
+    {
+      "word": "شوط",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 23
+      }
+    },
+    {
+      "word": "شوكة",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 13
+      }
+    },
+    {
+      "word": "شيف",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 28
+      }
+    },
+    {
+      "word": "صاحب",
+      "related_targets": [
+        "صديق",
+        "كلب"
+      ],
+      "seed_positions": {
+        "صديق": 2,
+        "كلب": 8
+      }
+    },
+    {
+      "word": "صافرة",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 9
+      }
+    },
+    {
+      "word": "صافرة البداية",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 30
+      }
+    },
+    {
+      "word": "صالة",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 20
+      }
+    },
+    {
+      "word": "صامولي",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 16
+      }
+    },
+    {
+      "word": "صانع مفاتيح",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 16
+      }
+    },
+    {
+      "word": "صب",
+      "related_targets": [
+        "شاي",
+        "قهوة"
+      ],
+      "seed_positions": {
+        "شاي": 20,
+        "قهوة": 11
+      }
+    },
+    {
+      "word": "صباح",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 22
+      }
+    },
+    {
+      "word": "صباح الخير",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 24
+      }
+    },
+    {
+      "word": "صحراء",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 29
+      }
+    },
+    {
+      "word": "صحن",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 17
+      }
+    },
+    {
+      "word": "صخر",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 4
+      }
+    },
+    {
+      "word": "صخرة",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 18
+      }
+    },
+    {
+      "word": "صخور",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 29
+      }
+    },
+    {
+      "word": "صداقة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 4
+      }
+    },
+    {
+      "word": "صدر",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 6
+      }
+    },
+    {
+      "word": "صدفة",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 14
+      }
+    },
+    {
+      "word": "صرف",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 27
+      }
+    },
+    {
+      "word": "صعود",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 8
+      }
+    },
+    {
+      "word": "صغير",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 2
+      }
+    },
+    {
+      "word": "صف",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 7
+      }
+    },
+    {
+      "word": "صفحة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 5
+      }
+    },
+    {
+      "word": "صقر",
+      "related_targets": [
+        "صحراء",
+        "طائر"
+      ],
+      "seed_positions": {
+        "صحراء": 14,
+        "طائر": 15
+      }
+    },
+    {
+      "word": "صقيع",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 2
+      }
+    },
+    {
+      "word": "صلة رحم",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 29
+      }
+    },
+    {
+      "word": "صلصة",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 24
+      }
+    },
+    {
+      "word": "صمون",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 14
+      }
+    },
+    {
+      "word": "صنبور",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 9
+      }
+    },
+    {
+      "word": "صندل",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 12
+      }
+    },
+    {
+      "word": "صندوق",
+      "related_targets": [
+        "تفاح",
+        "قط"
+      ],
+      "seed_positions": {
+        "تفاح": 30,
+        "قط": 11
+      }
+    },
+    {
+      "word": "صهيل",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 27
+      }
+    },
+    {
+      "word": "صوت",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 16
+      }
+    },
+    {
+      "word": "صورة",
+      "related_targets": [
+        "هاتف",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "هاتف": 10,
+        "مرآة": 4
+      }
+    },
+    {
+      "word": "صوف",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 18
+      }
+    },
+    {
+      "word": "صياد",
+      "related_targets": [
+        "بحر",
+        "سمك"
+      ],
+      "seed_positions": {
+        "بحر": 10,
+        "سمك": 10
+      }
+    },
+    {
+      "word": "صيانة",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 28
+      }
+    },
+    {
+      "word": "صيد",
+      "related_targets": [
+        "قط",
+        "سمك"
+      ],
+      "seed_positions": {
+        "قط": 30,
+        "سمك": 30
+      }
+    },
+    {
+      "word": "صيدلية",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 20,
+        "طبيب": 23
+      }
+    },
+    {
+      "word": "صيف",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 8
+      }
+    },
+    {
+      "word": "صينية",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 19
+      }
+    },
+    {
+      "word": "ضباب",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 26
+      }
+    },
+    {
+      "word": "ضحك",
+      "related_targets": [
+        "صديق",
+        "طفل"
+      ],
+      "seed_positions": {
+        "صديق": 14,
+        "طفل": 17
+      }
+    },
+    {
+      "word": "ضربة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 20
+      }
+    },
+    {
+      "word": "ضغط",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 12
+      }
+    },
+    {
+      "word": "ضماد",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 24,
+        "طبيب": 27
+      }
+    },
+    {
+      "word": "ضوء",
+      "related_targets": [
+        "صباح",
+        "شمس",
+        "قمر",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "صباح": 4,
+        "شمس": 1,
+        "قمر": 22,
+        "مرآة": 25
+      }
+    },
+    {
+      "word": "ضوء الشمس",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 20
+      }
+    },
+    {
+      "word": "ضياع",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 29
+      }
+    },
+    {
+      "word": "ضيافة",
+      "related_targets": [
+        "شاي",
+        "قهوة"
+      ],
+      "seed_positions": {
+        "شاي": 10,
+        "قهوة": 20
+      }
+    },
+    {
+      "word": "طائرة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 6
+      }
+    },
+    {
+      "word": "طابعة",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 28
+      }
+    },
+    {
+      "word": "طابور",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 27
+      }
+    },
+    {
+      "word": "طاقة شمسية",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 11
+      }
+    },
+    {
+      "word": "طالب",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 1,
+        "معلم": 1
+      }
+    },
+    {
+      "word": "طالبة",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 2
+      }
+    },
+    {
+      "word": "طباشير",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 9,
+        "معلم": 6
+      }
+    },
+    {
+      "word": "طبخ",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 27
+      }
+    },
+    {
+      "word": "طبعة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 28
+      }
+    },
+    {
+      "word": "طبق",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 15,
+        "طباخ": 26
+      }
+    },
+    {
+      "word": "طبلة",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 13
+      }
+    },
+    {
+      "word": "طبيب",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 1
+      }
+    },
+    {
+      "word": "طبيبة",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 2
+      }
+    },
+    {
+      "word": "طحن",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 6
+      }
+    },
+    {
+      "word": "طحين",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 2
+      }
+    },
+    {
+      "word": "طريق",
+      "related_targets": [
+        "سيارة",
+        "صباح"
+      ],
+      "seed_positions": {
+        "سيارة": 30,
+        "صباح": 16
+      }
+    },
+    {
+      "word": "طعام",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 12,
+        "قط": 8
+      }
+    },
+    {
+      "word": "طعم",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 13
+      }
+    },
+    {
+      "word": "طفاية",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 18
+      }
+    },
+    {
+      "word": "طفل",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 18
+      }
+    },
+    {
+      "word": "طقم",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 30
+      }
+    },
+    {
+      "word": "طهي",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 28
+      }
+    },
+    {
+      "word": "طوارئ",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 8
+      }
+    },
+    {
+      "word": "طوق",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 4,
+        "قط": 28
+      }
+    },
+    {
+      "word": "طيران",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 7
+      }
+    },
+    {
+      "word": "طين",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 23
+      }
+    },
+    {
+      "word": "ظل",
+      "related_targets": [
+        "حديقة",
+        "شمس",
+        "رسم"
+      ],
+      "seed_positions": {
+        "حديقة": 22,
+        "شمس": 7,
+        "رسم": 14
+      }
+    },
+    {
+      "word": "ظلال",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 29
+      }
+    },
+    {
+      "word": "ظلام",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 1
+      }
+    },
+    {
+      "word": "ظهر",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 5
+      }
+    },
+    {
+      "word": "عائلة كبيرة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 30
+      }
+    },
+    {
+      "word": "عازف",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 5
+      }
+    },
+    {
+      "word": "عاصفة ثلجية",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 10
+      }
+    },
+    {
+      "word": "عباءة",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 4
+      }
+    },
+    {
+      "word": "عجلة",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 2
+      }
+    },
+    {
+      "word": "عجن",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 7
+      }
+    },
+    {
+      "word": "عجين",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 3
+      }
+    },
+    {
+      "word": "عربة",
+      "related_targets": [
+        "سوق",
+        "طفل",
+        "حصان"
+      ],
+      "seed_positions": {
+        "سوق": 22,
+        "طفل": 15,
+        "حصان": 19
+      }
+    },
+    {
+      "word": "عرض",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 18
+      }
+    },
+    {
+      "word": "عرف",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 12
+      }
+    },
+    {
+      "word": "عريشة",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 21
+      }
+    },
+    {
+      "word": "عش",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 4
+      }
+    },
+    {
+      "word": "عشاء",
+      "related_targets": [
+        "ليل",
+        "عائلة"
+      ],
+      "seed_positions": {
+        "ليل": 14,
+        "عائلة": 25
+      }
+    },
+    {
+      "word": "عشب",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 2
+      }
+    },
+    {
+      "word": "عشب أخضر",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 26
+      }
+    },
+    {
+      "word": "عصفور",
+      "related_targets": [
+        "حديقة",
+        "صباح",
+        "طائر"
+      ],
+      "seed_positions": {
+        "حديقة": 25,
+        "صباح": 21,
+        "طائر": 13
+      }
+    },
+    {
+      "word": "عصير",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 7
+      }
+    },
+    {
+      "word": "عض",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 29
+      }
+    },
+    {
+      "word": "عظم",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 11
+      }
+    },
+    {
+      "word": "عقاب",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 19
+      }
+    },
+    {
+      "word": "عقرب",
+      "related_targets": [
+        "وقت",
+        "صحراء",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "وقت": 12,
+        "صحراء": 15,
+        "ساعة": 4
+      }
+    },
+    {
+      "word": "علاج",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 17,
+        "طبيب": 6
+      }
+    },
+    {
+      "word": "علبة",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 20
+      }
+    },
+    {
+      "word": "علف",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 14
+      }
+    },
+    {
+      "word": "عم",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 10
+      }
+    },
+    {
+      "word": "عمة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 11
+      }
+    },
+    {
+      "word": "عملة",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 2
+      }
+    },
+    {
+      "word": "عملية",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 12,
+        "طبيب": 19
+      }
+    },
+    {
+      "word": "عنوان",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 9
+      }
+    },
+    {
+      "word": "عوامة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 13
+      }
+    },
+    {
+      "word": "عود",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 7
+      }
+    },
+    {
+      "word": "عيادة",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 7,
+        "طبيب": 2
+      }
+    },
+    {
+      "word": "عيد",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 26
+      }
+    },
+    {
+      "word": "عيد ميلاد",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 28
+      }
+    },
+    {
+      "word": "غابة",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 18
+      }
+    },
+    {
+      "word": "غاز",
+      "related_targets": [
+        "مطبخ",
+        "نار"
+      ],
+      "seed_positions": {
+        "مطبخ": 6,
+        "نار": 21
+      }
+    },
+    {
+      "word": "غترة",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 14
+      }
+    },
+    {
+      "word": "غداء",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 24
+      }
+    },
+    {
+      "word": "غرفة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 9
+      }
+    },
+    {
+      "word": "غروب",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 5
+      }
+    },
+    {
+      "word": "غسالة",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 25
+      }
+    },
+    {
+      "word": "غسق",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 23
+      }
+    },
+    {
+      "word": "غسل الوجه",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 28
+      }
+    },
+    {
+      "word": "غسيل",
+      "related_targets": [
+        "مطبخ",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "مطبخ": 29,
+        "ملابس": 22
+      }
+    },
+    {
+      "word": "غصن",
+      "related_targets": [
+        "تفاح",
+        "حديقة",
+        "طائر"
+      ],
+      "seed_positions": {
+        "تفاح": 22,
+        "حديقة": 5,
+        "طائر": 23
+      }
+    },
+    {
+      "word": "غطاء",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 3
+      }
+    },
+    {
+      "word": "غطس",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 9
+      }
+    },
+    {
+      "word": "غلاف",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 6
+      }
+    },
+    {
+      "word": "غلاية",
+      "related_targets": [
+        "شاي",
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "شاي": 9,
+        "مطبخ": 19
+      }
+    },
+    {
+      "word": "غلي",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 10
+      }
+    },
+    {
+      "word": "غناء",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 25
+      }
+    },
+    {
+      "word": "غوص",
+      "related_targets": [
+        "بحر",
+        "سباحة",
+        "سمك"
+      ],
+      "seed_positions": {
+        "بحر": 16,
+        "سباحة": 8,
+        "سمك": 26
+      }
+    },
+    {
+      "word": "غيمة",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 28
+      }
+    },
+    {
+      "word": "غيوم",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 2
+      }
+    },
+    {
+      "word": "فائدة",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 20
+      }
+    },
+    {
+      "word": "فاتورة",
+      "related_targets": [
+        "سوق",
+        "مال"
+      ],
+      "seed_positions": {
+        "سوق": 11,
+        "مال": 25
+      }
+    },
+    {
+      "word": "فأر",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 15
+      }
+    },
+    {
+      "word": "فأرة",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 5
+      }
+    },
+    {
+      "word": "فارس",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 7
+      }
+    },
+    {
+      "word": "فاكهة",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 1
+      }
+    },
+    {
+      "word": "فتح",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 3
+      }
+    },
+    {
+      "word": "فترة",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 19
+      }
+    },
+    {
+      "word": "فجر",
+      "related_targets": [
+        "ليل",
+        "صباح",
+        "شمس"
+      ],
+      "seed_positions": {
+        "ليل": 18,
+        "صباح": 2,
+        "شمس": 22
+      }
+    },
+    {
+      "word": "فحص",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 15,
+        "طبيب": 4
+      }
+    },
+    {
+      "word": "فحم",
+      "related_targets": [
+        "نار",
+        "رسم"
+      ],
+      "seed_positions": {
+        "نار": 6,
+        "رسم": 13
+      }
+    },
+    {
+      "word": "فراشة",
+      "related_targets": [
+        "سباحة",
+        "حديقة"
+      ],
+      "seed_positions": {
+        "سباحة": 7,
+        "حديقة": 23
+      }
+    },
+    {
+      "word": "فرامل",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 8
+      }
+    },
+    {
+      "word": "فرخ",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 21
+      }
+    },
+    {
+      "word": "فرس",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 2
+      }
+    },
+    {
+      "word": "فرشاة",
+      "related_targets": [
+        "رسم",
+        "حذاء",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "رسم": 4,
+        "حذاء": 26,
+        "مرآة": 21
+      }
+    },
+    {
+      "word": "فرقة",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 27
+      }
+    },
+    {
+      "word": "فرن",
+      "related_targets": [
+        "خبز",
+        "مطبخ",
+        "طباخ",
+        "نار"
+      ],
+      "seed_positions": {
+        "خبز": 9,
+        "مطبخ": 3,
+        "طباخ": 10,
+        "نار": 30
+      }
+    },
+    {
+      "word": "فرو",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 14,
+        "قط": 6
+      }
+    },
+    {
+      "word": "فروسية",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 22
+      }
+    },
+    {
+      "word": "فريزر",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 7
+      }
+    },
+    {
+      "word": "فريق",
+      "related_targets": [
+        "كرة",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "كرة": 2,
+        "لعبة": 10
+      }
+    },
+    {
+      "word": "فستان",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 5
+      }
+    },
+    {
+      "word": "فسحة",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 16
+      }
+    },
+    {
+      "word": "فصل",
+      "related_targets": [
+        "مدرسة",
+        "كتاب",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 6,
+        "كتاب": 8,
+        "معلم": 16
+      }
+    },
+    {
+      "word": "فضاء",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 9
+      }
+    },
+    {
+      "word": "فضائي",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 30
+      }
+    },
+    {
+      "word": "فضة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 6
+      }
+    },
+    {
+      "word": "فطور",
+      "related_targets": [
+        "خبز",
+        "صباح"
+      ],
+      "seed_positions": {
+        "خبز": 29,
+        "صباح": 8
+      }
+    },
+    {
+      "word": "فطيرة",
+      "related_targets": [
+        "خبز",
+        "تفاح"
+      ],
+      "seed_positions": {
+        "خبز": 17,
+        "تفاح": 10
+      }
+    },
+    {
+      "word": "فقس",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 22
+      }
+    },
+    {
+      "word": "فلتر",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 27
+      }
+    },
+    {
+      "word": "فلفل",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 15
+      }
+    },
+    {
+      "word": "فلك",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 10
+      }
+    },
+    {
+      "word": "فن",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 29
+      }
+    },
+    {
+      "word": "فنان",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 2
+      }
+    },
+    {
+      "word": "فنجان",
+      "related_targets": [
+        "شاي",
+        "قهوة"
+      ],
+      "seed_positions": {
+        "شاي": 3,
+        "قهوة": 2
+      }
+    },
+    {
+      "word": "فندق",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 14
+      }
+    },
+    {
+      "word": "فهرس",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 7
+      }
+    },
+    {
+      "word": "فوز",
+      "related_targets": [
+        "كرة",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "كرة": 25,
+        "لعبة": 2
+      }
+    },
+    {
+      "word": "فوهة",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 16
+      }
+    },
+    {
+      "word": "فيديو",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 11
+      }
+    },
+    {
+      "word": "قارئ",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 3
+      }
+    },
+    {
+      "word": "قارب",
+      "related_targets": [
+        "بحر",
+        "سمك"
+      ],
+      "seed_positions": {
+        "بحر": 8,
+        "سمك": 14
+      }
+    },
+    {
+      "word": "قافلة",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 11
+      }
+    },
+    {
+      "word": "قانون",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 8
+      }
+    },
+    {
+      "word": "قبعة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 11
+      }
+    },
+    {
+      "word": "قدر",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 1,
+        "طباخ": 6
+      }
+    },
+    {
+      "word": "قدم",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 28
+      }
+    },
+    {
+      "word": "قراءة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 4
+      }
+    },
+    {
+      "word": "قرابة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 28
+      }
+    },
+    {
+      "word": "قرش",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 27
+      }
+    },
+    {
+      "word": "قرص",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 5
+      }
+    },
+    {
+      "word": "قرص صلب",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 3
+      }
+    },
+    {
+      "word": "قرض",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 18
+      }
+    },
+    {
+      "word": "قرفة",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 28
+      }
+    },
+    {
+      "word": "قشرة",
+      "related_targets": [
+        "خبز",
+        "تفاح"
+      ],
+      "seed_positions": {
+        "خبز": 21,
+        "تفاح": 4
+      }
+    },
+    {
+      "word": "قشور",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 8
+      }
+    },
+    {
+      "word": "قصة",
+      "related_targets": [
+        "كتاب",
+        "طفل",
+        "فيلم"
+      ],
+      "seed_positions": {
+        "كتاب": 16,
+        "طفل": 22,
+        "فيلم": 11
+      }
+    },
+    {
+      "word": "قطار",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 24
+      }
+    },
+    {
+      "word": "قطب",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 20
+      }
+    },
+    {
+      "word": "قطة",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 7
+      }
+    },
+    {
+      "word": "قطة صغيرة",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 29
+      }
+    },
+    {
+      "word": "قطرات",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 19
+      }
+    },
+    {
+      "word": "قطف",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 18
+      }
+    },
+    {
+      "word": "قطن",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 17
+      }
+    },
+    {
+      "word": "قفاز",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 24
+      }
+    },
+    {
+      "word": "قفز الحواجز",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 23
+      }
+    },
+    {
+      "word": "قفص",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 11
+      }
+    },
+    {
+      "word": "قفل",
+      "related_targets": [
+        "هاتف",
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "هاتف": 21,
+        "مفتاح": 1
+      }
+    },
+    {
+      "word": "قفل باب",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 12
+      }
+    },
+    {
+      "word": "قلم",
+      "related_targets": [
+        "مدرسة",
+        "معلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "مدرسة": 10,
+        "معلم": 7,
+        "رسم": 6
+      }
+    },
+    {
+      "word": "قلم تلوين",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 17
+      }
+    },
+    {
+      "word": "قلم جاف",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 15
+      }
+    },
+    {
+      "word": "قلم حبر",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 14
+      }
+    },
+    {
+      "word": "قلم رصاص",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 16
+      }
+    },
+    {
+      "word": "قماش",
+      "related_targets": [
+        "رسم",
+        "ملابس",
+        "حذاء",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "رسم": 9,
+        "ملابس": 16,
+        "حذاء": 8,
+        "مرآة": 17
+      }
+    },
+    {
+      "word": "قمة",
+      "related_targets": [
+        "ثلج",
+        "جبل"
+      ],
+      "seed_positions": {
+        "ثلج": 12,
+        "جبل": 1
+      }
+    },
+    {
+      "word": "قمة شاهقة",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 14
+      }
+    },
+    {
+      "word": "قمر",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 3
+      }
+    },
+    {
+      "word": "قمر صناعي",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 20
+      }
+    },
+    {
+      "word": "قمر مكتمل",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 23
+      }
+    },
+    {
+      "word": "قميص",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 1
+      }
+    },
+    {
+      "word": "قنديل البحر",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 29
+      }
+    },
+    {
+      "word": "قهوة",
+      "related_targets": [
+        "صباح",
+        "صديق"
+      ],
+      "seed_positions": {
+        "صباح": 9,
+        "صديق": 23
+      }
+    },
+    {
+      "word": "قهوة تركية",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 14
+      }
+    },
+    {
+      "word": "قهوة عربية",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 13
+      }
+    },
+    {
+      "word": "قواعد",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 5
+      }
+    },
+    {
+      "word": "قيلولة",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 22
+      }
+    },
+    {
+      "word": "كابتشينو",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 17
+      }
+    },
+    {
+      "word": "كاتب",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 2
+      }
+    },
+    {
+      "word": "كاتب سيناريو",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 7
+      }
+    },
+    {
+      "word": "كاشير",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 30
+      }
+    },
+    {
+      "word": "كافيين",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 30
+      }
+    },
+    {
+      "word": "كاميرا",
+      "related_targets": [
+        "هاتف",
+        "فيلم"
+      ],
+      "seed_positions": {
+        "هاتف": 9,
+        "فيلم": 16
+      }
+    },
+    {
+      "word": "كبريت",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 14
+      }
+    },
+    {
+      "word": "كتاب",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 12,
+        "معلم": 8
+      }
+    },
+    {
+      "word": "كتابة",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 5
+      }
+    },
+    {
+      "word": "كثبان",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 2
+      }
+    },
+    {
+      "word": "كراسة",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 24
+      }
+    },
+    {
+      "word": "كرة",
+      "related_targets": [
+        "طفل",
+        "كلب",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "طفل": 6,
+        "كلب": 28,
+        "لعبة": 25
+      }
+    },
+    {
+      "word": "كرة ثلج",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 15
+      }
+    },
+    {
+      "word": "كرة سلة",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 28
+      }
+    },
+    {
+      "word": "كرة صوف",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 14
+      }
+    },
+    {
+      "word": "كرة طائرة",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 29
+      }
+    },
+    {
+      "word": "كرة قدم",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 27
+      }
+    },
+    {
+      "word": "كرسي",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 18
+      }
+    },
+    {
+      "word": "كسوف",
+      "related_targets": [
+        "شمس",
+        "قمر"
+      ],
+      "seed_positions": {
+        "شمس": 13,
+        "قمر": 13
+      }
+    },
+    {
+      "word": "كعب",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 5
+      }
+    },
+    {
+      "word": "كعب عال",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 23
+      }
+    },
+    {
+      "word": "كعك",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 13
+      }
+    },
+    {
+      "word": "كلاب صيد",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 22
+      }
+    },
+    {
+      "word": "كلب حراسة",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 23
+      }
+    },
+    {
+      "word": "كلور",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 29
+      }
+    },
+    {
+      "word": "كمان",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 9
+      }
+    },
+    {
+      "word": "كهف",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 15
+      }
+    },
+    {
+      "word": "كوب",
+      "related_targets": [
+        "شاي",
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "شاي": 2,
+        "مطبخ": 16
+      }
+    },
+    {
+      "word": "كوب بارد",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 26
+      }
+    },
+    {
+      "word": "كوكب",
+      "related_targets": [
+        "ليل",
+        "قمر"
+      ],
+      "seed_positions": {
+        "ليل": 17,
+        "قمر": 7
+      }
+    },
+    {
+      "word": "كوكبة",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 29
+      }
+    },
+    {
+      "word": "كوميدي",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 25
+      }
+    },
+    {
+      "word": "كي",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 23
+      }
+    },
+    {
+      "word": "كيس",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 20
+      }
+    },
+    {
+      "word": "لاتيه",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 16
+      }
+    },
+    {
+      "word": "لاعب",
+      "related_targets": [
+        "كرة",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "كرة": 3,
+        "لعبة": 1
+      }
+    },
+    {
+      "word": "لؤلؤ",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 15
+      }
+    },
+    {
+      "word": "لب",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 6
+      }
+    },
+    {
+      "word": "لبابة",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 22
+      }
+    },
+    {
+      "word": "لجام",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 29
+      }
+    },
+    {
+      "word": "لحاف",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 4
+      }
+    },
+    {
+      "word": "لحظة",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 20
+      }
+    },
+    {
+      "word": "لحم",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 18
+      }
+    },
+    {
+      "word": "لحن",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 1
+      }
+    },
+    {
+      "word": "لسان",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 6
+      }
+    },
+    {
+      "word": "لعب",
+      "related_targets": [
+        "طفل",
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "طفل": 3,
+        "كلب": 27,
+        "قط": 13
+      }
+    },
+    {
+      "word": "لعبة",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 4
+      }
+    },
+    {
+      "word": "لغز",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 27
+      }
+    },
+    {
+      "word": "لقاء",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 9
+      }
+    },
+    {
+      "word": "لقاح",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 21
+      }
+    },
+    {
+      "word": "لقطة",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 9
+      }
+    },
+    {
+      "word": "لقطة شاشة",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 28
+      }
+    },
+    {
+      "word": "لمس",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 5
+      }
+    },
+    {
+      "word": "لهب",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 1
+      }
+    },
+    {
+      "word": "لوح",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 17
+      }
+    },
+    {
+      "word": "لوح تقطيع",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 11,
+        "طباخ": 9
+      }
+    },
+    {
+      "word": "لوح شمسي",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 12
+      }
+    },
+    {
+      "word": "لوحة",
+      "related_targets": [
+        "سيارة",
+        "غرفة",
+        "رسم",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "سيارة": 28,
+        "غرفة": 26,
+        "رسم": 3,
+        "لعبة": 20
+      }
+    },
+    {
+      "word": "لوحة فنية",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 22
+      }
+    },
+    {
+      "word": "لوحة مفاتيح",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 4
+      }
+    },
+    {
+      "word": "لياقة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 27
+      }
+    },
+    {
+      "word": "ليل",
+      "related_targets": [
+        "وقت",
+        "قمر"
+      ],
+      "seed_positions": {
+        "وقت": 30,
+        "قمر": 4
+      }
+    },
+    {
+      "word": "ليل بارد",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 10
+      }
+    },
+    {
+      "word": "ليلية",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 12
+      }
+    },
+    {
+      "word": "ليمون",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 23
+      }
+    },
+    {
+      "word": "ماء",
+      "related_targets": [
+        "قهوة",
+        "خبز",
+        "سباحة",
+        "ثلج",
+        "صحراء",
+        "طائر",
+        "سمك"
+      ],
+      "seed_positions": {
+        "قهوة": 9,
+        "خبز": 5,
+        "سباحة": 2,
+        "ثلج": 17,
+        "صحراء": 21,
+        "طائر": 27,
+        "سمك": 2
+      }
+    },
+    {
+      "word": "ماء ساخن",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 8
+      }
+    },
+    {
+      "word": "ماء مالح",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 20
+      }
+    },
+    {
+      "word": "ماركر",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 18
+      }
+    },
+    {
+      "word": "ماسح ضوئي",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 29
+      }
+    },
+    {
+      "word": "مؤشر",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 26
+      }
+    },
+    {
+      "word": "ماض",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 26
+      }
+    },
+    {
+      "word": "ماعز جبلي",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 20
+      }
+    },
+    {
+      "word": "مؤقت",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 20
+      }
+    },
+    {
+      "word": "مؤلف",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 1
+      }
+    },
+    {
+      "word": "مباراة",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 13
+      }
+    },
+    {
+      "word": "مبكر",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 16
+      }
+    },
+    {
+      "word": "متأخر",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 17
+      }
+    },
+    {
+      "word": "متجر",
+      "related_targets": [
+        "سوق",
+        "حذاء"
+      ],
+      "seed_positions": {
+        "سوق": 4,
+        "حذاء": 19
+      }
+    },
+    {
+      "word": "متسلق",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 8
+      }
+    },
+    {
+      "word": "متصفح",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 13
+      }
+    },
+    {
+      "word": "مجرة",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 28
+      }
+    },
+    {
+      "word": "مجلد",
+      "related_targets": [
+        "حاسوب",
+        "كتاب"
+      ],
+      "seed_positions": {
+        "حاسوب": 11,
+        "كتاب": 20
+      }
+    },
+    {
+      "word": "مجلس",
+      "related_targets": [
+        "شاي",
+        "صديق"
+      ],
+      "seed_positions": {
+        "شاي": 27,
+        "صديق": 24
+      }
+    },
+    {
+      "word": "محاق",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 3
+      }
+    },
+    {
+      "word": "محبة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 8
+      }
+    },
+    {
+      "word": "محرك",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 4
+      }
+    },
+    {
+      "word": "محطة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 25
+      }
+    },
+    {
+      "word": "محفظة",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 26
+      }
+    },
+    {
+      "word": "محل",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 6
+      }
+    },
+    {
+      "word": "محمصة",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 4
+      }
+    },
+    {
+      "word": "محمية",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 29
+      }
+    },
+    {
+      "word": "محيط",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 26
+      }
+    },
+    {
+      "word": "مخبز",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 11
+      }
+    },
+    {
+      "word": "مختبر",
+      "related_targets": [
+        "مدرسة",
+        "مستشفى",
+        "طبيب",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 24,
+        "مستشفى": 21,
+        "طبيب": 16,
+        "معلم": 28
+      }
+    },
+    {
+      "word": "مخرج",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 5
+      }
+    },
+    {
+      "word": "مخزون",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 25
+      }
+    },
+    {
+      "word": "مخطوط",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 30
+      }
+    },
+    {
+      "word": "مخلب",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 15,
+        "قط": 4
+      }
+    },
+    {
+      "word": "مخيم",
+      "related_targets": [
+        "ليل",
+        "جبل"
+      ],
+      "seed_positions": {
+        "ليل": 20,
+        "جبل": 23
+      }
+    },
+    {
+      "word": "مد",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 4
+      }
+    },
+    {
+      "word": "مد وجزر",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 21
+      }
+    },
+    {
+      "word": "مدار",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 8
+      }
+    },
+    {
+      "word": "مدة",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 18
+      }
+    },
+    {
+      "word": "مدرب",
+      "related_targets": [
+        "كرة",
+        "سباحة",
+        "كلب"
+      ],
+      "seed_positions": {
+        "كرة": 10,
+        "سباحة": 23,
+        "كلب": 18
+      }
+    },
+    {
+      "word": "مدرج",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 12
+      }
+    },
+    {
+      "word": "مدرسة",
+      "related_targets": [
+        "صباح",
+        "طفل",
+        "معلم"
+      ],
+      "seed_positions": {
+        "صباح": 13,
+        "طفل": 7,
+        "معلم": 2
+      }
+    },
+    {
+      "word": "مدفأة",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 12
+      }
+    },
+    {
+      "word": "مدير",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 5,
+        "معلم": 19
+      }
+    },
+    {
+      "word": "مرآة",
+      "related_targets": [
+        "سيارة",
+        "غرفة"
+      ],
+      "seed_positions": {
+        "سيارة": 12,
+        "غرفة": 19
+      }
+    },
+    {
+      "word": "مرآة جانبية",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 12
+      }
+    },
+    {
+      "word": "مرآة سيارة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 11
+      }
+    },
+    {
+      "word": "مرآة صغيرة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 30
+      }
+    },
+    {
+      "word": "مرآة كاملة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 29
+      }
+    },
+    {
+      "word": "مرآة مكبرة",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 13
+      }
+    },
+    {
+      "word": "مراجعة",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 23
+      }
+    },
+    {
+      "word": "مرارة",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 24
+      }
+    },
+    {
+      "word": "مربط",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 30
+      }
+    },
+    {
+      "word": "مربى",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 9
+      }
+    },
+    {
+      "word": "مرتبة",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 2
+      }
+    },
+    {
+      "word": "مرتفعات",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 25
+      }
+    },
+    {
+      "word": "مرجان",
+      "related_targets": [
+        "بحر",
+        "سمك"
+      ],
+      "seed_positions": {
+        "بحر": 13,
+        "سمك": 15
+      }
+    },
+    {
+      "word": "مرجع",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 19
+      }
+    },
+    {
+      "word": "مرح",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 7
+      }
+    },
+    {
+      "word": "مرحلة",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 13
+      }
+    },
+    {
+      "word": "مرساة",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 28
+      }
+    },
+    {
+      "word": "مرسى",
+      "related_targets": [
+        "بحر",
+        "سمك"
+      ],
+      "seed_positions": {
+        "بحر": 7,
+        "سمك": 29
+      }
+    },
+    {
+      "word": "مرشد",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 18
+      }
+    },
+    {
+      "word": "مرعى",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 16
+      }
+    },
+    {
+      "word": "مركبة",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 19
+      }
+    },
+    {
+      "word": "مرمى",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 5
+      }
+    },
+    {
+      "word": "مروحة",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 21
+      }
+    },
+    {
+      "word": "مريض",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 5,
+        "طبيب": 1
+      }
+    },
+    {
+      "word": "مريضة",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 6
+      }
+    },
+    {
+      "word": "مزاح",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 15
+      }
+    },
+    {
+      "word": "مزراب",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 22
+      }
+    },
+    {
+      "word": "مزرعة",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 21
+      }
+    },
+    {
+      "word": "مزلجة",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 22
+      }
+    },
+    {
+      "word": "مزمار",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 15
+      }
+    },
+    {
+      "word": "مساء",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 25
+      }
+    },
+    {
+      "word": "مساحات",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 20
+      }
+    },
+    {
+      "word": "مسار",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 15
+      }
+    },
+    {
+      "word": "مساعدة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 16
+      }
+    },
+    {
+      "word": "مساومة",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 18
+      }
+    },
+    {
+      "word": "مسبح",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 1
+      }
+    },
+    {
+      "word": "مسبح أولمبي",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 30
+      }
+    },
+    {
+      "word": "مستشفى",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 3
+      }
+    },
+    {
+      "word": "مستقبل",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 28
+      }
+    },
+    {
+      "word": "مستند",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 12
+      }
+    },
+    {
+      "word": "مستوى",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 12
+      }
+    },
+    {
+      "word": "مسرح",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 19
+      }
+    },
+    {
+      "word": "مسطرة",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 20
+      }
+    },
+    {
+      "word": "مشاركة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 26
+      }
+    },
+    {
+      "word": "مشتري",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 2
+      }
+    },
+    {
+      "word": "مشروب",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 27
+      }
+    },
+    {
+      "word": "مشط",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 20
+      }
+    },
+    {
+      "word": "مشهد",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 8
+      }
+    },
+    {
+      "word": "مشي",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 17
+      }
+    },
+    {
+      "word": "مصابيح",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 27
+      }
+    },
+    {
+      "word": "مصالحه",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 28
+      }
+    },
+    {
+      "word": "مصباح",
+      "related_targets": [
+        "سيارة",
+        "غرفة",
+        "ليل",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "سيارة": 13,
+        "غرفة": 12,
+        "ليل": 9,
+        "مرآة": 26
+      }
+    },
+    {
+      "word": "مصحح",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 19
+      }
+    },
+    {
+      "word": "مصروف",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 8
+      }
+    },
+    {
+      "word": "مصفاة",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 18
+      }
+    },
+    {
+      "word": "مضمار",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 9
+      }
+    },
+    {
+      "word": "مطار",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 5
+      }
+    },
+    {
+      "word": "مطبخ",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 1
+      }
+    },
+    {
+      "word": "مطبعة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 13
+      }
+    },
+    {
+      "word": "مطحنة",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 26
+      }
+    },
+    {
+      "word": "مطرب",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 26
+      }
+    },
+    {
+      "word": "مطعم",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 2
+      }
+    },
+    {
+      "word": "مظلة",
+      "related_targets": [
+        "مطر",
+        "شمس"
+      ],
+      "seed_positions": {
+        "مطر": 8,
+        "شمس": 28
+      }
+    },
+    {
+      "word": "معالج",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 1
+      }
+    },
+    {
+      "word": "معالج رسوميات",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 17
+      }
+    },
+    {
+      "word": "معدن",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 18
+      }
+    },
+    {
+      "word": "معرض",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 20
+      }
+    },
+    {
+      "word": "معصم",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 9
+      }
+    },
+    {
+      "word": "معطف",
+      "related_targets": [
+        "مطر",
+        "ثلج",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "مطر": 9,
+        "ثلج": 23,
+        "ملابس": 8
+      }
+    },
+    {
+      "word": "معطف أبيض",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 10
+      }
+    },
+    {
+      "word": "معكرونة",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 22
+      }
+    },
+    {
+      "word": "معلم",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 3
+      }
+    },
+    {
+      "word": "معلمة",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 4
+      }
+    },
+    {
+      "word": "معلومة",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 24
+      }
+    },
+    {
+      "word": "مغادرة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 22
+      }
+    },
+    {
+      "word": "مغرفة",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 14
+      }
+    },
+    {
+      "word": "مفتاح",
+      "related_targets": [
+        "سيارة",
+        "غرفة"
+      ],
+      "seed_positions": {
+        "سيارة": 27,
+        "غرفة": 11
+      }
+    },
+    {
+      "word": "مفتاح احتياطي",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 11
+      }
+    },
+    {
+      "word": "مفتاح ربط",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 27
+      }
+    },
+    {
+      "word": "مفتاح سيارة",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 13
+      }
+    },
+    {
+      "word": "مفتاح غرفة",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 15
+      }
+    },
+    {
+      "word": "مفتاح كهرباء",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 26
+      }
+    },
+    {
+      "word": "مفتاح منزل",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 14
+      }
+    },
+    {
+      "word": "مفرخ",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 22
+      }
+    },
+    {
+      "word": "مقاس",
+      "related_targets": [
+        "ملابس",
+        "حذاء"
+      ],
+      "seed_positions": {
+        "ملابس": 26,
+        "حذاء": 29
+      }
+    },
+    {
+      "word": "مقال",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 18
+      }
+    },
+    {
+      "word": "مقام",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 21
+      }
+    },
+    {
+      "word": "مقبس",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 27
+      }
+    },
+    {
+      "word": "مقدمة",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 10
+      }
+    },
+    {
+      "word": "مقرمش",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 17
+      }
+    },
+    {
+      "word": "مقص تقليم",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 15
+      }
+    },
+    {
+      "word": "مقصف",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 29
+      }
+    },
+    {
+      "word": "مقعد",
+      "related_targets": [
+        "مدرسة",
+        "سيارة",
+        "حديقة"
+      ],
+      "seed_positions": {
+        "مدرسة": 14,
+        "سيارة": 16,
+        "حديقة": 19
+      }
+    },
+    {
+      "word": "مقلاة",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 2,
+        "طباخ": 7
+      }
+    },
+    {
+      "word": "مقلمة",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 21
+      }
+    },
+    {
+      "word": "مقهى",
+      "related_targets": [
+        "شاي",
+        "قهوة"
+      ],
+      "seed_positions": {
+        "شاي": 30,
+        "قهوة": 18
+      }
+    },
+    {
+      "word": "مقود",
+      "related_targets": [
+        "سيارة",
+        "كلب"
+      ],
+      "seed_positions": {
+        "سيارة": 1,
+        "كلب": 5
+      }
+    },
+    {
+      "word": "مكابح",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 9
+      }
+    },
+    {
+      "word": "مكافأة",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 15
+      }
+    },
+    {
+      "word": "مكالمة",
+      "related_targets": [
+        "هاتف",
+        "صديق"
+      ],
+      "seed_positions": {
+        "هاتف": 2,
+        "صديق": 11
+      }
+    },
+    {
+      "word": "مكبر صوت",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 27
+      }
+    },
+    {
+      "word": "مكبس",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 28
+      }
+    },
+    {
+      "word": "مكتب",
+      "related_targets": [
+        "غرفة",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "غرفة": 17,
+        "ساعة": 29
+      }
+    },
+    {
+      "word": "مكتبة",
+      "related_targets": [
+        "مدرسة",
+        "كتاب",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 25,
+        "كتاب": 14,
+        "معلم": 29
+      }
+    },
+    {
+      "word": "مكعب",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 6
+      }
+    },
+    {
+      "word": "مكواة",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 24
+      }
+    },
+    {
+      "word": "مكونات",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 5
+      }
+    },
+    {
+      "word": "مكياج",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 19
+      }
+    },
+    {
+      "word": "مكيف",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 20
+      }
+    },
+    {
+      "word": "ملابس",
+      "related_targets": [
+        "غرفة",
+        "صباح",
+        "طفل"
+      ],
+      "seed_positions": {
+        "غرفة": 29,
+        "صباح": 29,
+        "طفل": 25
+      }
+    },
+    {
+      "word": "ملابس داخلية",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 10
+      }
+    },
+    {
+      "word": "ملاحظة",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 24
+      }
+    },
+    {
+      "word": "ملح",
+      "related_targets": [
+        "خبز",
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "خبز": 6,
+        "مطبخ": 25,
+        "طباخ": 14
+      }
+    },
+    {
+      "word": "ملعب",
+      "related_targets": [
+        "كرة",
+        "طفل"
+      ],
+      "seed_positions": {
+        "كرة": 1,
+        "طفل": 30
+      }
+    },
+    {
+      "word": "ملعقة",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 12,
+        "طباخ": 12
+      }
+    },
+    {
+      "word": "ملف",
+      "related_targets": [
+        "حاسوب",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "حاسوب": 10,
+        "طبيب": 24
+      }
+    },
+    {
+      "word": "ملف طبي",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 29
+      }
+    },
+    {
+      "word": "ممثل",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 3
+      }
+    },
+    {
+      "word": "ممثلة",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 4
+      }
+    },
+    {
+      "word": "ممحاة",
+      "related_targets": [
+        "قلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 11,
+        "رسم": 25
+      }
+    },
+    {
+      "word": "ممر",
+      "related_targets": [
+        "حديقة",
+        "جبل"
+      ],
+      "seed_positions": {
+        "حديقة": 20,
+        "جبل": 10
+      }
+    },
+    {
+      "word": "ممر حجري",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 29
+      }
+    },
+    {
+      "word": "ممرض",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 3,
+        "طبيب": 17
+      }
+    },
+    {
+      "word": "ممرضة",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 4
+      }
+    },
+    {
+      "word": "منارة",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 23
+      }
+    },
+    {
+      "word": "منافسة",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 9
+      }
+    },
+    {
+      "word": "مناقيش",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 18
+      }
+    },
+    {
+      "word": "منبه",
+      "related_targets": [
+        "قهوة",
+        "غرفة",
+        "وقت",
+        "صباح",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "قهوة": 23,
+        "غرفة": 23,
+        "وقت": 11,
+        "صباح": 6,
+        "ساعة": 27
+      }
+    },
+    {
+      "word": "منتج",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 6
+      }
+    },
+    {
+      "word": "منتصف الليل",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 13
+      }
+    },
+    {
+      "word": "منحدر",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 3
+      }
+    },
+    {
+      "word": "منخفض جوي",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 15
+      }
+    },
+    {
+      "word": "منزل",
+      "related_targets": [
+        "عائلة",
+        "قط"
+      ],
+      "seed_positions": {
+        "عائلة": 20,
+        "قط": 18
+      }
+    },
+    {
+      "word": "منشفة",
+      "related_targets": [
+        "سباحة",
+        "مرآة"
+      ],
+      "seed_positions": {
+        "سباحة": 12,
+        "مرآة": 18
+      }
+    },
+    {
+      "word": "منطقة زمنية",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 21
+      }
+    },
+    {
+      "word": "منظر",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 30
+      }
+    },
+    {
+      "word": "منظور",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 17
+      }
+    },
+    {
+      "word": "منقار",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 30
+      }
+    },
+    {
+      "word": "منقذ",
+      "related_targets": [
+        "بحر",
+        "سباحة"
+      ],
+      "seed_positions": {
+        "بحر": 18,
+        "سباحة": 14
+      }
+    },
+    {
+      "word": "منقوع",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 22
+      }
+    },
+    {
+      "word": "منهج",
+      "related_targets": [
+        "معلم"
+      ],
+      "seed_positions": {
+        "معلم": 9
+      }
+    },
+    {
+      "word": "مهر",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 1
+      }
+    },
+    {
+      "word": "مهرجان",
+      "related_targets": [
+        "حصان",
+        "فيلم"
+      ],
+      "seed_positions": {
+        "حصان": 21,
+        "فيلم": 30
+      }
+    },
+    {
+      "word": "مهمة",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 28
+      }
+    },
+    {
+      "word": "مواء",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 2
+      }
+    },
+    {
+      "word": "موج",
+      "related_targets": [
+        "بحر",
+        "سباحة"
+      ],
+      "seed_positions": {
+        "بحر": 2,
+        "سباحة": 26
+      }
+    },
+    {
+      "word": "مودة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 7
+      }
+    },
+    {
+      "word": "مورد",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 27
+      }
+    },
+    {
+      "word": "موسم",
+      "related_targets": [
+        "وقت",
+        "طائر"
+      ],
+      "seed_positions": {
+        "وقت": 24,
+        "طائر": 20
+      }
+    },
+    {
+      "word": "موسيقى تصويرية",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 13
+      }
+    },
+    {
+      "word": "موعد",
+      "related_targets": [
+        "مستشفى",
+        "وقت",
+        "صباح",
+        "طبيب",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "مستشفى": 27,
+        "وقت": 9,
+        "صباح": 27,
+        "طبيب": 21,
+        "ساعة": 13
+      }
+    },
+    {
+      "word": "موقد",
+      "related_targets": [
+        "مطبخ",
+        "طباخ",
+        "نار"
+      ],
+      "seed_positions": {
+        "مطبخ": 5,
+        "طباخ": 11,
+        "نار": 11
+      }
+    },
+    {
+      "word": "موقد غاز",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 29
+      }
+    },
+    {
+      "word": "موقد نار",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 25
+      }
+    },
+    {
+      "word": "موقف",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 26
+      }
+    },
+    {
+      "word": "مونتاج",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 14
+      }
+    },
+    {
+      "word": "مياه عذبة",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 23
+      }
+    },
+    {
+      "word": "مياه مالحة",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 24
+      }
+    },
+    {
+      "word": "ميدالية",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 8
+      }
+    },
+    {
+      "word": "ميزان",
+      "related_targets": [
+        "سوق",
+        "مال"
+      ],
+      "seed_positions": {
+        "سوق": 19,
+        "مال": 28
+      }
+    },
+    {
+      "word": "ميزانية",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 9
+      }
+    },
+    {
+      "word": "ميكانيكي",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 25
+      }
+    },
+    {
+      "word": "ميكروفون",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 26
+      }
+    },
+    {
+      "word": "ميكروويف",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 20
+      }
+    },
+    {
+      "word": "ميناء",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 22
+      }
+    },
+    {
+      "word": "نادل",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 27
+      }
+    },
+    {
+      "word": "ناشر",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 12
+      }
+    },
+    {
+      "word": "نافذة",
+      "related_targets": [
+        "مطر",
+        "حاسوب",
+        "غرفة",
+        "ليل",
+        "صباح",
+        "قط"
+      ],
+      "seed_positions": {
+        "مطر": 20,
+        "حاسوب": 25,
+        "غرفة": 8,
+        "ليل": 26,
+        "صباح": 23,
+        "قط": 17
+      }
+    },
+    {
+      "word": "نافورة",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 17
+      }
+    },
+    {
+      "word": "ناقل حركة",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 10
+      }
+    },
+    {
+      "word": "ناي",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 12
+      }
+    },
+    {
+      "word": "نبات",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 24
+      }
+    },
+    {
+      "word": "نبات صحراوي",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 20
+      }
+    },
+    {
+      "word": "نباح",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 2
+      }
+    },
+    {
+      "word": "نبض",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 11
+      }
+    },
+    {
+      "word": "نجمة",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 19
+      }
+    },
+    {
+      "word": "نجوم",
+      "related_targets": [
+        "ليل",
+        "قمر"
+      ],
+      "seed_positions": {
+        "ليل": 2,
+        "قمر": 6
+      }
+    },
+    {
+      "word": "نحاس",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 20
+      }
+    },
+    {
+      "word": "نحلة",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 24
+      }
+    },
+    {
+      "word": "نخلة",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 6
+      }
+    },
+    {
+      "word": "ندى",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 20
+      }
+    },
+    {
+      "word": "نرد",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 22
+      }
+    },
+    {
+      "word": "نزهة",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 21
+      }
+    },
+    {
+      "word": "نسخ",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 17
+      }
+    },
+    {
+      "word": "نسخ احتياطي",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 21
+      }
+    },
+    {
+      "word": "نسخة",
+      "related_targets": [
+        "كتاب",
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "كتاب": 29,
+        "مفتاح": 10
+      }
+    },
+    {
+      "word": "نسر",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 14
+      }
+    },
+    {
+      "word": "نشاط",
+      "related_targets": [
+        "صباح",
+        "معلم"
+      ],
+      "seed_positions": {
+        "صباح": 18,
+        "معلم": 27
+      }
+    },
+    {
+      "word": "نشرة جوية",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 17
+      }
+    },
+    {
+      "word": "نصيحة",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 18
+      }
+    },
+    {
+      "word": "نظارة",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 18
+      }
+    },
+    {
+      "word": "نظارة سباحة",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 10
+      }
+    },
+    {
+      "word": "نظام",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 13
+      }
+    },
+    {
+      "word": "نظام تشغيل",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 7
+      }
+    },
+    {
+      "word": "نظر",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 24
+      }
+    },
+    {
+      "word": "نعل",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 3
+      }
+    },
+    {
+      "word": "نعل داخلي",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 22
+      }
+    },
+    {
+      "word": "نعناع",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 5
+      }
+    },
+    {
+      "word": "نغمة",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 2
+      }
+    },
+    {
+      "word": "نفود",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 25
+      }
+    },
+    {
+      "word": "نقاط",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 11
+      }
+    },
+    {
+      "word": "نقد",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 12
+      }
+    },
+    {
+      "word": "نقود",
+      "related_targets": [
+        "سوق",
+        "مال"
+      ],
+      "seed_positions": {
+        "سوق": 13,
+        "مال": 1
+      }
+    },
+    {
+      "word": "نمو",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 18
+      }
+    },
+    {
+      "word": "نهار",
+      "related_targets": [
+        "وقت",
+        "شمس"
+      ],
+      "seed_positions": {
+        "وقت": 29,
+        "شمس": 9
+      }
+    },
+    {
+      "word": "نهار طويل",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 30
+      }
+    },
+    {
+      "word": "نهاية",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 29
+      }
+    },
+    {
+      "word": "نهر",
+      "related_targets": [
+        "جبل",
+        "سمك"
+      ],
+      "seed_positions": {
+        "جبل": 17,
+        "سمك": 4
+      }
+    },
+    {
+      "word": "نهوض",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 7
+      }
+    },
+    {
+      "word": "نوتة",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 22
+      }
+    },
+    {
+      "word": "نورس",
+      "related_targets": [
+        "بحر",
+        "طائر"
+      ],
+      "seed_positions": {
+        "بحر": 30,
+        "طائر": 17
+      }
+    },
+    {
+      "word": "نوم",
+      "related_targets": [
+        "ليل",
+        "طفل"
+      ],
+      "seed_positions": {
+        "ليل": 6,
+        "طفل": 23
+      }
+    },
+    {
+      "word": "هبوط",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 9
+      }
+    },
+    {
+      "word": "هجرة",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 19
+      }
+    },
+    {
+      "word": "هجوم",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 21
+      }
+    },
+    {
+      "word": "هدف",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 6
+      }
+    },
+    {
+      "word": "هدوء",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 8
+      }
+    },
+    {
+      "word": "هريرة",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 1
+      }
+    },
+    {
+      "word": "هضبة",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 26
+      }
+    },
+    {
+      "word": "هطول",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 5
+      }
+    },
+    {
+      "word": "هلال",
+      "related_targets": [
+        "ليل",
+        "قمر"
+      ],
+      "seed_positions": {
+        "ليل": 4,
+        "قمر": 1
+      }
+    },
+    {
+      "word": "هللة",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 4
+      }
+    },
+    {
+      "word": "هواء",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 21
+      }
+    },
+    {
+      "word": "هيل",
+      "related_targets": [
+        "شاي",
+        "قهوة"
+      ],
+      "seed_positions": {
+        "شاي": 6,
+        "قهوة": 7
+      }
+    },
+    {
+      "word": "واجب",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 17,
+        "معلم": 10
+      }
+    },
+    {
+      "word": "واحة",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 5
+      }
+    },
+    {
+      "word": "وادي",
+      "related_targets": [
+        "مطر",
+        "جبل"
+      ],
+      "seed_positions": {
+        "مطر": 13,
+        "جبل": 6
+      }
+    },
+    {
+      "word": "واقي الشمس",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 17
+      }
+    },
+    {
+      "word": "والد",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 4
+      }
+    },
+    {
+      "word": "والدة",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 5
+      }
+    },
+    {
+      "word": "وثائقي",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 24
+      }
+    },
+    {
+      "word": "وجبة",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 3
+      }
+    },
+    {
+      "word": "وجبة خفيفة",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 29
+      }
+    },
+    {
+      "word": "وجه",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 3
+      }
+    },
+    {
+      "word": "وجهة",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 20
+      }
+    },
+    {
+      "word": "وحل",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 24
+      }
+    },
+    {
+      "word": "وردة",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 4
+      }
+    },
+    {
+      "word": "ورشة",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 24
+      }
+    },
+    {
+      "word": "ورق",
+      "related_targets": [
+        "تفاح",
+        "كتاب",
+        "حديقة",
+        "رسم",
+        "لعبة"
+      ],
+      "seed_positions": {
+        "تفاح": 23,
+        "كتاب": 21,
+        "حديقة": 6,
+        "رسم": 8,
+        "لعبة": 21
+      }
+    },
+    {
+      "word": "ورق الشاي",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 17
+      }
+    },
+    {
+      "word": "ورق لعب",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 24
+      }
+    },
+    {
+      "word": "ورقة",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 10
+      }
+    },
+    {
+      "word": "وسادة",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 3
+      }
+    },
+    {
+      "word": "وسادة هوائية",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 18
+      }
+    },
+    {
+      "word": "وسخ",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 27
+      }
+    },
+    {
+      "word": "وسط",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 22
+      }
+    },
+    {
+      "word": "وشاح",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 25
+      }
+    },
+    {
+      "word": "وصفة",
+      "related_targets": [
+        "مستشفى",
+        "مطبخ",
+        "طبيب",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مستشفى": 19,
+        "مطبخ": 26,
+        "طبيب": 8,
+        "طباخ": 4
+      }
+    },
+    {
+      "word": "وصول",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 23
+      }
+    },
+    {
+      "word": "وعاء",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 13,
+        "قط": 9
+      }
+    },
+    {
+      "word": "وفاء",
+      "related_targets": [
+        "صديق",
+        "كلب"
+      ],
+      "seed_positions": {
+        "صديق": 5,
+        "كلب": 7
+      }
+    },
+    {
+      "word": "وقاية",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 30
+      }
+    },
+    {
+      "word": "وقت",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 1
+      }
+    },
+    {
+      "word": "وقود",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 5
+      }
+    },
+    {
+      "word": "ولاعة",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 15
+      }
+    },
+    {
+      "word": "ينبوع",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 16
+      }
+    },
+    {
+      "word": "يوم",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 4
+      }
+    }
+  ]
+}

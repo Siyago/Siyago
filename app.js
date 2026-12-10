@@ -55,7 +55,8 @@ function readStoredJson(key, fallback) {
 function isValidGuess(item) {
   return item && typeof item.word === "string" &&
     Number.isInteger(item.rank) && item.rank > 0 &&
-    Number.isFinite(item.score) && item.score >= 0 && item.score <= 100;
+    Number.isFinite(item.score) && item.score >= 0 && item.score <= 100 &&
+    (item.far === undefined || typeof item.far === "boolean");
 }
 
 function cleanGame(value, date) {
@@ -203,7 +204,9 @@ function render() {
     rankCell.className = "rank-cell";
     const rank = document.createElement("span");
     rank.className = "rank-pill " + rankClass(item.rank);
-    rank.textContent = rankLabel(item.rank);
+    rank.textContent = item.far ? "بعيدة" : rankLabel(item.rank);
+    rankCell.append(rank);
+    if (!item.far) {
     const meter = document.createElement("span");
     meter.className = "meter";
     meter.setAttribute("role", "img");
@@ -215,13 +218,14 @@ function render() {
     scoreLabel.className = "score-label";
     scoreLabel.textContent = Number(item.score).toFixed(4) + "%";
     meter.append(fill);
-    rankCell.append(rank, meter, scoreLabel);
+    rankCell.append(meter, scoreLabel);
     if (Number.isFinite(item.similarity)) {
       const exactSimilarity = document.createElement("span");
       exactSimilarity.className = "score-label";
       exactSimilarity.textContent = "التشابه الدقيق: " + item.similarity.toFixed(10);
       exactSimilarity.style.display = "block";
       rankCell.append(exactSimilarity);
+    }
     }
 
     row.append(wordCell, rankCell);
@@ -231,7 +235,10 @@ function render() {
   const count = game.guesses.length;
   $("#count").textContent = new Intl.NumberFormat("ar-SA").format(count);
   $("#guess-total").textContent = attemptLabel(count);
-  $("#best-rank").textContent = count ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
+  const rankedGuesses = game.guesses.filter(item => !item.far);
+  $("#best-rank").textContent = rankedGuesses.length
+    ? rankLabel(Math.min(...rankedGuesses.map(item => item.rank)))
+    : (count ? "بعيدة" : "—");
   $("#streak").textContent = new Intl.NumberFormat("ar-SA").format(visibleStreak);
   $("#empty-state").hidden = count > 0;
   $("#reset").hidden = count === 0;
@@ -345,6 +352,7 @@ form.addEventListener("submit", async event => {
       score: data.score,
       rank: data.rank,
       similarity: Number.isFinite(data.similarity) ? data.similarity : null,
+      far: data.far === true,
       puzzleId: data.puzzleId || null,
       date: submittedDate
     });
@@ -379,7 +387,10 @@ form.addEventListener("submit", async event => {
 });
 
 $("#share").addEventListener("click", async () => {
-  const best = game.guesses.length ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
+  const rankedGuesses = game.guesses.filter(item => !item.far);
+  const best = rankedGuesses.length
+    ? rankLabel(Math.min(...rankedGuesses.map(item => item.rank)))
+    : (game.guesses.length ? "بعيدة" : "—");
   const outcome = game.won ? "✅ حلّيت لغز سياقو!" : "🔎 ألعب سياقو";
   const shareText = "سياقو · " + activeDate + "\n" + outcome +
     "\nعدد المحاولات: " + new Intl.NumberFormat("ar-SA").format(game.guesses.length) +

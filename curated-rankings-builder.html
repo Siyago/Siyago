@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجهيز ترتيبات سياقو</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;background:#101114;color:#f4f4f5}
+main{background:#1b1c21;border:1px solid #34363d;border-radius:16px;padding:20px}
+input,button{font:inherit;border-radius:9px;padding:12px;width:100%;box-sizing:border-box;margin:8px 0}
+input{background:#101114;color:white;border:1px solid #555}
+button{background:#eee;color:#111;border:0;font-weight:700}
+button:disabled{opacity:.5}
+progress{width:100%;height:16px}
+small,#status{color:#b9bac2;line-height:1.8}
+</style></head>
+<body><main>
+<h2>تجهيز ترتيبات سياقو</h2>
+<p>هذه الأداة تحسب تضمينات 5000 كلمة باستخدام EmbeddingGemma-2 ثم ترتب الكلمات لكل هدف من الأهداف المئة. لا تقرأ R2 ولا تكتب فيه.</p>
+<label for="key">مفتاح SETUP_KEY</label>
+<input id="key" type="password" autocomplete="off" placeholder="أدخل مفتاح التهيئة">
+<button id="start">بدء الحساب</button>
+<progress id="progress" value="0" max="5000"></progress>
+<p id="status">بانتظار البدء.</p>
+<button id="download" hidden>تنزيل ملف الترتيبات</button>
+<small>المفتاح يبقى في ذاكرة الصفحة فقط. لا تحفظه الأداة ولا ترسله إلى أي جهة غير واجهة المشروع.</small>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function cosine(a,b,na,nb){let dot=0;for(let i=0;i<a.length;i++)dot+=a[i]*b[i];return dot/(na*nb||1)}
+function norm(a){let sum=0;for(let i=0;i<a.length;i++)sum+=a[i]*a[i];return Math.sqrt(sum)||1}
+let outputBlob=null;
+$("start").onclick=async()=>{
+ const key=$("key").value.trim();if(!key){$("status").textContent="أدخل مفتاح التهيئة أولاً.";return}
+ $("start").disabled=true;$("download").hidden=true;
+ try{
+  let words=[],targets=[],vectors=[],total=5000;
+  for(let offset=0;offset<total;offset+=48){
+   const end=Math.min(offset+48,total);
+   $("status").textContent="جارٍ الاتصال بالنموذج… الدفعة "+(Math.floor(offset/48)+1)+" من "+Math.ceil(total/48)+" ("+offset+"–"+end+" من "+total+"). قد تستغرق الدفعة الأولى وقتًا أطول.";
+   await new Promise(resolve=>setTimeout(resolve,80));
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),120000);
+   let response,data;
+   try{
+    response=await fetch("/api/curated-embedding-batch?offset="+offset+"&limit=48",{headers:{"x-setup-key":key},cache:"no-store",signal:controller.signal});
+    const body=await response.text();
+    try{data=JSON.parse(body)}catch{throw new Error("الخادم لم يُرجع JSON (HTTP "+response.status+"). قد تكون صفحة حماية Cloudflare أو خطأ نشر؛ أعد تحميل الصفحة وأعد المحاولة.")}
+   }catch(error){
+    if(error.name==="AbortError")throw new Error("انتهت مهلة الاتصال بعد دقيقتين عند الدفعة "+(Math.floor(offset/48)+1)+". لم يكتمل الحساب؛ أعد المحاولة.");
+    throw error;
+   }finally{clearTimeout(timeout)}
+   if(!response.ok)throw new Error((data&&data.error)||("فشل طلب التضمين (HTTP "+response.status+")."));
+   if(!Array.isArray(data.vectors)||data.vectors.length!==end-offset)throw new Error("استجابة غير مكتملة للدفعة عند الكلمة "+offset+".");
+   if(offset===0){words=data.words;targets=data.targetWords}
+   for(const vector of data.vectors)vectors.push(Float32Array.from(vector));
+   $("progress").value=vectors.length;
+   $("status").textContent="اكتملت التضمينات: "+vectors.length+" من "+total+".";
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  if(words.length!==5000||targets.length!==100||vectors.length!==5000)throw new Error("عدد الكلمات أو الأهداف غير مكتمل.");
+  $("status").textContent="اكتملت التضمينات. جارٍ ترتيب الكلمات للأهداف المئة…";
+  const norms=vectors.map(norm),entries=[];
+  for(let t=0;t<targets.length;t++){
+   const targetIndex=words.findIndex(w=>w.normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase()===targets[t].normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase());
+   if(targetIndex<0)throw new Error("هدف غير موجود في القائمة: "+targets[t]);
+   const scores=new Array(words.length);
+   for(let i=0;i<words.length;i++)scores[i]={i,score:cosine(vectors[targetIndex],vectors[i],norms[targetIndex],norms[i])};
+   scores.sort((a,b)=>b.score-a.score||a.i-b.i);
+   entries.push({target:targets[t],ranking:scores.map(x=>x.i)});
+   $("status").textContent="اكتمل ترتيب "+(t+1)+" من 100: "+targets[t];
+  }
+  const result={schema:"siyago-context-rankings-v3",language:"ar",status:"computed-embeddinggemma2-full-rankings",model:"@cf/google/embeddinggemma-2",dimensions:512,word_count:words.length,target_count:targets.length,ranking_encoding:"each ranking is an array of zero-based indexes into words, sorted by cosine similarity descending",r2_access:"none",words,entries};
+  outputBlob=new Blob([JSON.stringify(result)],{type:"application/json"});
+  $("download").hidden=false;$("status").textContent="اكتمل الحساب. حجم الملف "+(outputBlob.size/1024/1024).toFixed(2)+" ميجابايت. نزّله للاحتفاظ بالنتائج.";
+ }catch(error){$("status").textContent="توقف الحساب: "+error.message}
+ finally{$("start").disabled=false}
+};
+$("download").onclick=()=>{
+ if(!outputBlob)return;
+ const url=URL.createObjectURL(outputBlob),a=document.createElement("a");
+ a.href=url;a.download="curated-rankings-v3.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script></body></html>

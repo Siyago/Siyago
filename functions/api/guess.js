@@ -345,7 +345,6 @@ export async function onRequestGet({ request, env }) {
 
     const puzzle = await getPuzzle(env, requestedDate);
     const puzzleId = await puzzleFingerprint(puzzle.targetWord, env.SETUP_KEY);
-
     return Response.json({
       ready: true,
       date: requestedDate,
@@ -391,6 +390,24 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const puzzle = await getPuzzle(env, requestedDate);
+    const knownRank = puzzle.rankByWord.get(normalizedWord);
+    const puzzleId = await puzzleFingerprint(puzzle.targetWord, env.SETUP_KEY);
+
+    // Guesses outside the prepared dictionary are explicitly marked as far.
+    // Do not embed arbitrary unknown words or invent a similarity rank for them.
+    if (!Number.isInteger(knownRank)) {
+      return Response.json({
+        word,
+        date: requestedDate,
+        rank: puzzle.ranked.length + 1,
+        score: 0,
+        similarity: null,
+        puzzleId,
+        won: false,
+        far: true
+      });
+    }
+
     const embedded = await env.AI.run(MODEL, {
       input: ["task: clustering | query: " + normalizedWord],
       dimensions: EMBEDDING_DIMENSIONS
@@ -411,7 +428,6 @@ export async function onRequestPost({ request, env }) {
       : Math.max(0, Math.min(100,
           Math.round((similarity + 1) * 500000) / 10000
         ));
-    const puzzleId = await puzzleFingerprint(puzzle.targetWord, env.SETUP_KEY);
 
     return Response.json({
       word,
