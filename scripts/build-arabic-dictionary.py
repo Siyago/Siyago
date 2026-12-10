@@ -9,12 +9,14 @@ import json
 import re
 import unicodedata
 import urllib.request
+from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "words.json"
 WORDNET_URL = "https://raw.githubusercontent.com/Salah-Sal/arabic-wordnet-v4/main/output/awn4.xml.gz"
+SHIBERU_PAGE_URL = "https://shiberu.app/arabic-frequency-list"
 SHIBERU_URL = "https://shiberu.app/ar-frequency-latest.tsv"
 WIKIDATA_LEMMAS_URL = "https://raw.githubusercontent.com/Luraty/language-packs/main/languages/ar/out/lemmas.tsv"
 
@@ -114,16 +116,27 @@ def main() -> None:
     shiberu_rows: list[str] = []
     used_shiberu = False
     try:
-        download(SHIBERU_URL, temp_shiberu)
+        page_request = urllib.request.Request(SHIBERU_PAGE_URL, headers={"User-Agent": "SiyagoDictionaryBuilder/1.0"})
+        with urllib.request.urlopen(page_request, timeout=60) as page_response:
+            page_html = page_response.read().decode("utf-8", errors="replace")
+        tsv_links = re.findall(r"""href=["']([^"']+\.tsv(?:\?[^"']*)?)["']""", page_html, flags=re.IGNORECASE)
+        download_url = next((urljoin(SHIBERU_PAGE_URL, link) for link in tsv_links if not link.endswith(".gz")), SHIBERU_URL)
+        download(download_url, temp_shiberu)
         with temp_shiberu.open(encoding="utf-8-sig", newline="") as source:
             reader = csv.DictReader(source, delimiter="\t")
+            fields = {field.strip().lower(): field for field in (reader.fieldnames or [])}
+            lemma_field = fields.get("lemma") or fields.get("word")
+            if not lemma_field:
+                raise ValueError(f"Unexpected Shiberu TSV columns: {reader.fieldnames}")
             for row in reader:
-                raw = strip_diacritics(row.get("lemma", ""))
+                raw = strip_diacritics(row.get(lemma_field, ""))
                 key = normalize(raw)
                 if is_single_arabic_word(raw) and len(raw) >= 3 and key not in STOPWORDS and key not in PROPER_KEYS:
                     shiberu_rows.append(raw)
-        used_shiberu = bool(shiberu_rows)
-        print(f"Shiberu dictionary forms loaded: {len(shiberu_rows)}")
+        if not shiberu_rows:
+            raise ValueError("Shiberu TSV did not contain usable Arabic dictionary forms.")
+        used_shiberu = True
+        print(f"Shiberu dictionary forms loaded: {len(shiberu_rows)} from {download_url}")
     except Exception as error:
         print(f"Shiberu list unavailable; using WordNet daily candidates: {error}")
 
