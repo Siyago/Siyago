@@ -130,13 +130,61 @@ async function buildPuzzle(env, date) {
   };
 }
 
+function puzzleCacheKey(date) {
+  return new Request("https://siyago-puzzle-cache.invalid/daily/" + date);
+}
+
+function restorePuzzle(data) {
+  const rankByWord = new Map();
+  const rankByExactWord = new Map();
+  data.ranked.forEach((item, index) => {
+    const rank = index + 1;
+    rankByExactWord.set(item.word, rank);
+    const key = normalize(item.word);
+    if (!rankByWord.has(key) || rank < rankByWord.get(key)) rankByWord.set(key, rank);
+  });
+  return { ...data, rankByWord, rankByExactWord };
+}
+
 async function getPuzzle(env, date) {
   if (cachedPuzzle?.date === date) return cachedPuzzle;
   if (loadingPuzzle) {
     const pending = await loadingPuzzle;
     if (pending.date === date) return pending;
   }
-  loadingPuzzle = buildPuzzle(env, date);
+
+  loadingPuzzle = (async () => {
+    const cache = caches.default;
+    const key = puzzleCacheKey(date);
+    if (cache) {
+      try {
+        const response = await cache.match(key);
+        if (response) {
+          const saved = await response.json();
+          if (saved?.date === date && Array.isArray(saved.ranked) && saved.targetVector) {
+            return restorePuzzle(saved);
+          }
+        }
+      } catch {}
+    }
+
+    const puzzle = await buildPuzzle(env, date);
+    if (cache) {
+      try {
+        const saved = {
+          date: puzzle.date,
+          targetWord: puzzle.targetWord,
+          targetVector: puzzle.targetVector,
+          ranked: puzzle.ranked
+        };
+        await cache.put(key, new Response(JSON.stringify(saved), {
+          headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" }
+        }));
+      } catch {}
+    }
+    return puzzle;
+  })();
+
   try {
     const puzzle = await loadingPuzzle;
     cachedPuzzle = puzzle;
@@ -154,6 +202,15 @@ function findUnknownRank(ranked, similarity) {
     else high = middle;
   }
   return low + 1;
+}
+
+export async function onRequestGet({ env }) {
+  try {
+    await getPuzzle(env, getRiyadhDate());
+    return Response.json({ ready: true });
+  } catch (error) {
+    return Response.json({ error: error.message || "تعذر تجهيز لغز اليوم." }, { status: 500 });
+  }
 }
 
 export async function onRequestPost({ request, env }) {
