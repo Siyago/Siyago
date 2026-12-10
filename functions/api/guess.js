@@ -4,6 +4,7 @@ const MODEL = "@cf/google/embeddinggemma-2";
 const EMBEDDING_DIMENSIONS = 512;
 const EXPECTED_WORD_COUNT = new Set((WORD_DATA.words || []).map(value => String(value || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\s+/g, " ").trim()).filter(word => word.length >= 2)).size;
 const PAGE_SIZE = 1100;
+const FIRST_PUZZLE_DATE = "2024-01-01";
 const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2/";
 const cachedPuzzles = new Map();
 
@@ -78,10 +79,12 @@ function hashString(value) {
   return hash >>> 0;
 }
 
-// Keep the existing date-to-answer schedule: each 5,000-day cycle is a
-// deterministic permutation, so no answer repeats inside that cycle.
+// Every calendar date gets its own answer from the complete normalized dictionary.
+// A deterministic permutation guarantees no answer repeats for 49,985 consecutive
+// puzzle dates; a new permutation starts only after the entire pool is exhausted.
 function selectDailyAnswer(words, date, secret) {
-  const dayNumber = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
+  const firstDay = Math.floor(Date.parse(FIRST_PUZZLE_DATE + "T00:00:00Z") / 86400000);
+  const dayNumber = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000) - firstDay;
   const cycle = Math.floor(dayNumber / words.length);
   const position = ((dayNumber % words.length) + words.length) % words.length;
 
@@ -103,13 +106,13 @@ function selectDailyAnswer(words, date, secret) {
 }
 
 function getDailyWords() {
-  const source = WORD_DATA.dailyWords?.length
-    ? WORD_DATA.dailyWords
-    : WORD_DATA.words;
+  // Daily answers must draw from the full 50,000-word vocabulary, not the
+  // old 5,000-word dailyWords subset. Canonical spelling collisions are merged
+  // because guesses treat those spellings as the same word.
 
   // Preserve the first spelling while removing all canonical duplicates.
   const unique = new Map();
-  for (const value of source || []) {
+  for (const value of WORD_DATA.words || []) {
     const word = String(value || "").normalize("NFKC")
       .replace(/[ًٌٍَُِّْـٰ]/g, "")
       .replace(/\s+/g, " ")
@@ -333,7 +336,7 @@ export async function onRequestGet({ request, env }) {
     const requestedDate =
       new URL(request.url).searchParams.get("date") || getRiyadhDate();
 
-    if (!isValidPuzzleDate(requestedDate) || requestedDate > getRiyadhDate()) {
+    if (!isValidPuzzleDate(requestedDate) || requestedDate < FIRST_PUZZLE_DATE || requestedDate > getRiyadhDate()) {
       return Response.json(
         { error: "التاريخ غير صالح أو لم يحن موعد هذا اللغز." },
         { status: 400 }
@@ -379,7 +382,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const requestedDate = body.date || getRiyadhDate();
-  if (!isValidPuzzleDate(requestedDate) || requestedDate > getRiyadhDate()) {
+  if (!isValidPuzzleDate(requestedDate) || requestedDate < FIRST_PUZZLE_DATE || requestedDate > getRiyadhDate()) {
     return Response.json(
       { error: "التاريخ غير صالح أو لم يحن موعد هذا اللغز." },
       { status: 400 }
