@@ -1,4 +1,5 @@
 import WORD_DATA from "../../data/words.json";
+import CONTEXT_DATA from "../../data/contextual-relations-v1.json";
 
 const MODEL = "@cf/google/embeddinggemma-2";
 const EMBEDDING_DIMENSIONS = 512;
@@ -7,6 +8,10 @@ const PAGE_SIZE = 1100;
 const FIRST_PUZZLE_DATE = "2024-01-01";
 const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2-siyago-v2-1000/";
 const cachedPuzzles = new Map();
+const CURATED_BY_ANCHOR = new Map((CONTEXT_DATA.anchors || []).map(anchor => [
+  normalize(anchor.word),
+  (anchor.related || []).map(item => normalize(item.word)).filter(Boolean)
+]));
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
@@ -143,9 +148,18 @@ function makeRankIndexes(ranked) {
   return { rankByWord, rankByExactWord };
 }
 
+function makeCuratedRankIndex(targetWord) {
+  const related = CURATED_BY_ANCHOR.get(normalize(targetWord)) || [];
+  return new Map(related.map((word, index) => [word, index + 2]));
+}
+
 function restorePuzzle(saved) {
   const indexes = makeRankIndexes(saved.ranked);
-  return { ...saved, ...indexes };
+  return {
+    ...saved,
+    ...indexes,
+    curatedRankByWord: makeCuratedRankIndex(saved.targetWord)
+  };
 }
 
 async function buildPuzzle(env, date) {
@@ -221,7 +235,8 @@ async function buildPuzzle(env, date) {
     targetWord: ranked[0].word,
     targetVector,
     ranked,
-    ...makeRankIndexes(ranked)
+    ...makeRankIndexes(ranked),
+    curatedRankByWord: makeCuratedRankIndex(targetWord)
   };
 }
 
@@ -288,8 +303,12 @@ async function getPuzzle(env, date) {
 function rankForGuess(puzzle, normalizedWord, similarity) {
   // If the submitted word exists in the dictionary, use its exact precomputed
   // position. Do not approximate its rank by binary-searching a float score.
+  const curatedRank = puzzle.curatedRankByWord?.get(normalizedWord);
+  if (Number.isInteger(curatedRank)) return curatedRank;
+
+  const rankOffset = puzzle.curatedRankByWord?.size ? puzzle.curatedRankByWord.size : 0;
   const dictionaryRank = puzzle.rankByWord.get(normalizedWord);
-  if (Number.isInteger(dictionaryRank)) return dictionaryRank;
+  if (Number.isInteger(dictionaryRank)) return dictionaryRank + rankOffset;
 
   // Unknown words are inserted after all dictionary words with a strictly
   // higher similarity. This binary search operates on the sorted score list.
@@ -300,7 +319,7 @@ function rankForGuess(puzzle, normalizedWord, similarity) {
     if (puzzle.ranked[middle].score > similarity) low = middle + 1;
     else high = middle;
   }
-  return low + 1;
+  return low + 1 + (puzzle.curatedRankByWord?.size || 0);
 }
 
 async function puzzleFingerprint(targetWord, secret) {
