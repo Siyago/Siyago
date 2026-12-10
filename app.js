@@ -69,7 +69,7 @@ function cleanGame(value, date) {
 }
 
 function dateGameKey(date) {
-  return "ctx-ar-game-v3:" + date;
+  return "ctx-ar-game-v4:" + date;
 }
 
 const today = getRiyadhDate();
