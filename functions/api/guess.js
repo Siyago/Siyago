@@ -80,7 +80,7 @@ function hashString(value) {
 }
 
 // Every calendar date gets its own answer from the complete normalized dictionary.
-// A deterministic permutation guarantees no answer repeats for 49,985 consecutive
+// A deterministic permutation guarantees no answer repeats for 999 consecutive
 // puzzle dates; a new permutation starts only after the entire pool is exhausted.
 function selectDailyAnswer(words, date, secret) {
   const firstDay = Math.floor(Date.parse(FIRST_PUZZLE_DATE + "T00:00:00Z") / 86400000);
@@ -106,7 +106,7 @@ function selectDailyAnswer(words, date, secret) {
 }
 
 function getDailyWords() {
-  // Daily answers use the separately curated 2,000-word pool.
+  // Daily answers use the separately curated 1,000-word pool.
   // WORD_DATA.words is the shared semantic guessing vocabulary.
   const unique = new Map();
   for (const value of WORD_DATA.dailyWords || []) {
