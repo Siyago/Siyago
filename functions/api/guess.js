@@ -2,6 +2,7 @@ import WORD_DATA from "../../data/words.json";
 
 const MODEL = "@cf/google/embeddinggemma-2";
 const EMBEDDING_DIMENSIONS = 512;
+const EXPECTED_WORD_COUNT = new Set((WORD_DATA.words || []).map(value => String(value || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\\s+/g, " ").trim()).filter(word => word.length >= 2)).size;
 const PAGE_SIZE = 1100;
 const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2/";
 const cachedPuzzles = new Map();
@@ -154,14 +155,16 @@ async function buildPuzzle(env, date) {
   if (!dailyWords.length) throw new Error("قائمة كلمات الألغاز اليومية فارغة.");
 
   const countResult = await env.DB.prepare(
-    "SELECT COUNT(*) AS total FROM words"
+    "SELECT COUNT(*) AS total FROM words_gemma2"
   ).first();
   const total = Number(countResult?.total || 0);
-  if (!total) throw new Error("قاموس اللعبة غير مجهز. جهّز الكلمات أولاً.");
+  if (total !== EXPECTED_WORD_COUNT) {
+    throw new Error("محرك التشابه الجديد قيد التجهيز (" + total + " من " + EXPECTED_WORD_COUNT + "). أعد المحاولة بعد اكتمال القاموس.");
+  }
 
   const targetWord = selectDailyAnswer(dailyWords, date, env.SETUP_KEY);
   const targetRow = await env.DB.prepare(
-    "SELECT word, vector FROM words WHERE word = ?"
+    "SELECT word, vector FROM words_gemma2 WHERE word = ?"
   ).bind(targetWord).first();
 
   if (!targetRow) {
@@ -176,7 +179,7 @@ async function buildPuzzle(env, date) {
   // word receives a score against this date's target vector.
   while (ranked.length < total) {
     const page = await env.DB.prepare(
-      "SELECT word, vector FROM words WHERE word > ? ORDER BY word LIMIT ?"
+      "SELECT word, vector FROM words_gemma2 WHERE word > ? ORDER BY word LIMIT ?"
     ).bind(cursor, PAGE_SIZE).all();
 
     const rows = page.results || [];
