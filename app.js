@@ -216,6 +216,13 @@ function render() {
     scoreLabel.textContent = Number(item.score).toFixed(4) + "%";
     meter.append(fill);
     rankCell.append(rank, meter, scoreLabel);
+    if (Number.isFinite(item.similarity)) {
+      const exactSimilarity = document.createElement("span");
+      exactSimilarity.className = "score-label";
+      exactSimilarity.textContent = "التشابه الدقيق: " + item.similarity.toFixed(10);
+      exactSimilarity.style.display = "block";
+      rankCell.append(exactSimilarity);
+    }
 
     row.append(wordCell, rankCell);
     results.append(row);
@@ -333,7 +340,14 @@ form.addEventListener("submit", async event => {
       throw new Error("وصلتنا نتيجة غير مكتملة. حاول مرة ثانية.");
     }
 
-    submittedGame.guesses.push({ word, score: data.score, rank: data.rank, date: submittedDate });
+    submittedGame.guesses.push({
+      word,
+      score: data.score,
+      rank: data.rank,
+      similarity: Number.isFinite(data.similarity) ? data.similarity : null,
+      puzzleId: data.puzzleId || null,
+      date: submittedDate
+    });
     submittedGame.won = Boolean(data.won);
     games[submittedDate] = submittedGame;
     if (submittedGame.won && submittedDate === today && streakData.lastDate !== today) {
