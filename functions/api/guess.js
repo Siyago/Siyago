@@ -154,59 +154,60 @@ async function buildPuzzle(env, date) {
   const dailyWords = getDailyWords();
   if (!dailyWords.length) throw new Error("قائمة كلمات الألغاز اليومية فارغة.");
 
-  const countResult = await env.DB.prepare(
-    "SELECT COUNT(*) AS total FROM words_gemma2"
+  const shardResult = await env.DB.prepare(
+    "SELECT COUNT(*) AS shards, COALESCE(SUM(word_count), 0) AS total FROM words_gemma2_shards"
   ).first();
-  const total = Number(countResult?.total || 0);
+  const shardCount = Number(shardResult?.shards || 0);
+  const total = Number(shardResult?.total || 0);
   if (total !== EXPECTED_WORD_COUNT) {
     throw new Error("محرك التشابه الجديد قيد التجهيز (" + total + " من " + EXPECTED_WORD_COUNT + "). أعد المحاولة بعد اكتمال القاموس.");
   }
 
   const targetWord = selectDailyAnswer(dailyWords, date, env.SETUP_KEY);
-  const targetRow = await env.DB.prepare(
-    "SELECT word, vector FROM words_gemma2 WHERE word = ?"
-  ).bind(targetWord).first();
-
-  if (!targetRow) {
-    throw new Error("كلمة اللغز غير موجودة في القاموس المجهز: " + targetWord);
+  const targetEmbedding = await env.AI.run(MODEL, {
+    input: ["task: clustering | query: " + normalize(targetWord)],
+    dimensions: EMBEDDING_DIMENSIONS
+  });
+  const targetVector = targetEmbedding?.data?.[0]?.embedding;
+  if (!Array.isArray(targetVector) || targetVector.length !== EMBEDDING_DIMENSIONS) {
+    throw new Error("تعذر تحليل كلمة اللغز.");
   }
 
-  const targetVector = decodeVector(targetRow.vector);
   const ranked = [];
-  let cursor = "";
-
-  // Read the complete dictionary in stable lexical pages. Every dictionary
-  // word receives a score against this date's target vector.
-  while (ranked.length < total) {
+  const SHARDS_PER_READ = 4;
+  for (let firstShard = 0; firstShard < shardCount; firstShard += SHARDS_PER_READ) {
     const page = await env.DB.prepare(
-      "SELECT word, vector FROM words_gemma2 WHERE word > ? ORDER BY word LIMIT ?"
-    ).bind(cursor, PAGE_SIZE).all();
+      "SELECT shard_id, payload FROM words_gemma2_shards WHERE shard_id >= ? AND shard_id < ? ORDER BY shard_id"
+    ).bind(firstShard, firstShard + SHARDS_PER_READ).all();
 
-    const rows = page.results || [];
-    if (!rows.length) break;
-
-    for (const row of rows) {
-      ranked.push({
-        word: row.word,
-        score: cosineSimilarity(decodeVector(row.vector), targetVector)
-      });
+    for (const row of page.results || []) {
+      let entries;
+      try { entries = JSON.parse(row.payload); }
+      catch { throw new Error("تعذر قراءة جزء من قاموس الكلمات."); }
+      if (!Array.isArray(entries)) throw new Error("بيانات جزء القاموس غير صالحة.");
+      for (const entry of entries) {
+        if (!Array.isArray(entry) || typeof entry[0] !== "string" || typeof entry[1] !== "string") {
+          throw new Error("توجد بيانات غير صالحة في القاموس.");
+        }
+        ranked.push({
+          word: entry[0],
+          score: cosineSimilarity(decodeVector(entry[1]), targetVector)
+        });
+      }
     }
-    cursor = rows[rows.length - 1].word;
   }
 
   if (ranked.length !== total) {
     throw new Error("القاموس غير مكتمل أثناء بناء ترتيب الكلمات.");
   }
 
-  // A single, explicit ordering rule is used for all ranks.
   ranked.sort((a, b) =>
     (b.score - a.score) || a.word.localeCompare(b.word, "ar")
   );
 
-  const targetIndex = ranked.findIndex(item => item.word === targetRow.word);
-  if (targetIndex < 0) throw new Error("تعذر تحديد ترتيب كلمة الحل.");
+  const targetIndex = ranked.findIndex(item => normalize(item.word) === normalize(targetWord));
+  if (targetIndex < 0) throw new Error("كلمة اللغز غير موجودة في القاموس المجهز.");
 
-  // The solution is always rank 1, even if vector quantization creates ties.
   if (targetIndex > 0) {
     const [target] = ranked.splice(targetIndex, 1);
     ranked.unshift(target);
@@ -214,7 +215,7 @@ async function buildPuzzle(env, date) {
 
   return {
     date,
-    targetWord: targetRow.word,
+    targetWord: ranked[0].word,
     targetVector,
     ranked,
     ...makeRankIndexes(ranked)
