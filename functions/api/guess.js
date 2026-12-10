@@ -1,7 +1,7 @@
 import WORD_DATA from "../../data/words.json";
 
 const MODEL = "@cf/baai/bge-m3";
-const PAGE_SIZE = 250;
+const PAGE_SIZE = 1100;
 let cachedPuzzle = null;
 let loadingPuzzle = null;
 
@@ -93,13 +93,17 @@ async function buildPuzzle(env, date) {
 
   const targetVector = decodeVector(targetRow.vector);
   const ranked = [];
-  for (let offset = 0; offset < total; offset += PAGE_SIZE) {
+  let lastWord = "";
+  while (ranked.length < total) {
     const page = await env.DB.prepare(
-      "SELECT word, vector FROM words ORDER BY word COLLATE NOCASE LIMIT ? OFFSET ?"
-    ).bind(PAGE_SIZE, offset).all();
-    for (const row of page.results || []) {
+      "SELECT word, vector FROM words WHERE word > ? ORDER BY word LIMIT ?"
+    ).bind(lastWord, PAGE_SIZE).all();
+    const rows = page.results || [];
+    if (!rows.length) break;
+    for (const row of rows) {
       ranked.push({ word: row.word, score: cosine(decodeVector(row.vector), targetVector) });
     }
+    lastWord = rows[rows.length - 1].word;
   }
 
   ranked.sort((a, b) => {
