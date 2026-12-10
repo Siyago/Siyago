@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "words.json"
 WORDNET_URL = "https://raw.githubusercontent.com/Salah-Sal/arabic-wordnet-v4/main/output/awn4.xml.gz"
+WIKIDATA_LEMMAS_URL = "https://raw.githubusercontent.com/Luraty/language-packs/main/languages/ar/out/lemmas.tsv"
 
 STOPWORDS = set("""
 في من على أن إن ان إلى الى عن مع ما لا لم لن قد كل كما أو او و ثم بل هل هو هي هم هن هذا هذه ذلك تلك
@@ -65,6 +66,25 @@ def main() -> None:
     with DATA_FILE.open(encoding="utf-8") as handle:
         current = json.load(handle)
 
+    # Wikidata Lexemes supplies MSA lemma mappings under CC0. Keep only
+    # canonical single-word lemmas supported by multiple distinct forms.
+    temp_lemmas = ROOT / "arabic-lemmas.tsv"
+    download(WIKIDATA_LEMMAS_URL, temp_lemmas)
+    wikidata_forms: dict[str, set[str]] = {}
+    with temp_lemmas.open(encoding="utf-8") as source:
+        for line in source:
+            columns = line.rstrip("\n").split("\t")
+            if len(columns) < 2:
+                continue
+            form = strip_diacritics(columns[0])
+            if not is_single_arabic_word(form):
+                continue
+            for raw_lemma in columns[1:]:
+                lemma = strip_diacritics(raw_lemma)
+                key = normalize(lemma)
+                if is_single_arabic_word(lemma) and key not in STOPWORDS and key not in PROPER_KEYS:
+                    wikidata_forms.setdefault(lemma, set()).add(form)
+
     temp_xml = ROOT / "awn4.xml.gz"
     download(WORDNET_URL, temp_xml)
 
@@ -96,8 +116,21 @@ def main() -> None:
             seen_exact.add(raw)
 
     added = 0
+    wikidata_added = 0
     seen_normalized = {normalize(word) for word in words}
     canonical_by_key = {normalize(word): word for word in words}
+
+    # Wikidata's MSA lexemes add dictionary lemmas not covered by WordNet.
+    # Requiring multiple attested forms reduces noisy one-off mappings.
+    for raw, forms in sorted(wikidata_forms.items()):
+        key = normalize(raw)
+        if len(forms) >= 2 and raw not in seen_exact and key not in seen_normalized and 2 <= len(raw) <= 16:
+            words.append(raw)
+            seen_exact.add(raw)
+            seen_normalized.add(key)
+            canonical_by_key[key] = raw
+            wikidata_added += 1
+
     for raw in sorted(wordnet_words):
         key = normalize(raw)
         if raw not in seen_exact and key not in seen_normalized:
@@ -152,12 +185,13 @@ def main() -> None:
         raise RuntimeError("The rebuilt daily pool unexpectedly lost existing entries.")
 
     current.update({
-        "source": "Project starter vocabulary plus Arabic WordNet 4.1 and Leipzig Arabic frequency data.",
-        "attribution": "Arabic WordNet 4.1 by Salah Abdo, derived from Open English WordNet and Princeton WordNet, CC BY 4.0; the original starter frequency data is from Leipzig Corpora Collection via Luraty language-packs, CC BY 4.0.",
+        "source": "Project starter vocabulary, Arabic WordNet 4.1, Leipzig Arabic MSA frequency data, and Wikidata Arabic Lexemes.",
+        "attribution": "Arabic WordNet by Salah Abdo, derived from Open English WordNet and Princeton WordNet, CC BY 4.0; Leipzig Arabic MSA frequency data via Luraty language-packs, CC BY 4.0; Wikidata Arabic Lexemes via Luraty language-packs, CC0 1.0.",
         "license": "CC BY 4.0",
-        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. The daily pool combines the starter set with single-word WordNet entries, prioritizing lexemes with multiple senses rather than newswire terms.",
+        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Added Wikidata MSA lemmas only when supported by at least two distinct inflected forms. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. The daily pool remains based on the starter set and WordNet entries, not Wikidata form mappings.",
         "sourceUrl": "https://github.com/Salah-Sal/arabic-wordnet-v4",
         "corpusUrl": "https://github.com/Luraty/language-packs",
+        "wikidataLexemesUrl": "https://github.com/Luraty/language-packs/blob/main/languages/ar/SOURCES.md",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "wordnetUrl": "https://github.com/Salah-Sal/arabic-wordnet-v4",
         "wordnetLicense": "CC BY 4.0",
@@ -169,7 +203,8 @@ def main() -> None:
 
     DATA_FILE.write_text(json.dumps(current, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     temp_xml.unlink(missing_ok=True)
-    print(f"Dictionary words: {len(words)} (added {added})")
+    temp_lemmas.unlink(missing_ok=True)
+    print(f"Dictionary words: {len(words)} (added {added + wikidata_added}; Wikidata lemmas: {wikidata_added})")
     print(f"Daily candidates: {len(daily)}")
     print("Distinct canonical spellings are retained; the daily pool is selected from WordNet, not newswire frequency.")
 
