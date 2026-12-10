@@ -11,9 +11,8 @@ function normalize(value) {
 }
 
 function getDailyWords() {
-  const source = WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words;
   const unique = new Map();
-  for (const value of source || []) {
+  for (const value of WORD_DATA.words || []) {
     const word = String(value || "").normalize("NFKC")
       .replace(/[ًٌٍَُِّْـٰ]/g, "")
       .replace(/\s+/g, " ").trim();
@@ -32,8 +31,10 @@ function hashString(value) {
 }
 
 // Must remain identical to the daily answer selector in functions/api/guess.js.
+const FIRST_PUZZLE_DATE = "2024-01-01";
 function selectDailyAnswer(words, date, secret) {
-  const dayNumber = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
+  const firstDay = Math.floor(Date.parse(FIRST_PUZZLE_DATE + "T00:00:00Z") / 86400000);
+  const dayNumber = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000) - firstDay;
   const cycle = Math.floor(dayNumber / words.length);
   const position = ((dayNumber % words.length) + words.length) % words.length;
   let state = hashString(secret + ":" + cycle) || 0x9e3779b9;
@@ -78,7 +79,7 @@ export async function onRequestPost({ request, env }) {
   catch { return Response.json({ error: "بيانات الطلب غير صالحة." }, { status: 400 }); }
 
   const date = body?.date || todayInRiyadh();
-  if (!validDate(date) || date > todayInRiyadh()) {
+  if (!validDate(date) || date < FIRST_PUZZLE_DATE || date > todayInRiyadh()) {
     return Response.json({ error: "التاريخ غير صالح أو لم يحن موعده." }, { status: 400 });
   }
 
