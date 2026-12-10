@@ -111,7 +111,7 @@ def main() -> None:
     starter_keys = {normalize(word) for word in current.get("words", [])[:starter_count]}
 
     # Restore the existing daily pool to the original spelling where possible.
-    legacy_map: dict[str, str] =
+    legacy_map: dict[str, str] = {}
     for raw in words:
         legacy_map.setdefault(legacy_normalize(raw), raw)
 
