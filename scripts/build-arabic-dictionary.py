@@ -107,8 +107,11 @@ def main() -> None:
             canonical_by_key[key] = raw
             added += 1
 
+    starter_count = int(current.get("starterWordCount", min(4675, len(current.get("words", [])))))
+    starter_keys = {normalize(word) for word in current.get("words", [])[:starter_count]}
+
     # Restore the existing daily pool to the original spelling where possible.
-    legacy_map: dict[str, str] = {}
+    legacy_map: dict[str, str] =
     for raw in words:
         legacy_map.setdefault(legacy_normalize(raw), raw)
 
@@ -129,7 +132,7 @@ def main() -> None:
     daily_candidates = []
     for raw, pos_set in pos_by_word.items():
         key = normalize(raw)
-        if key in daily_seen or key in STOPWORDS or key in PROPER_KEYS or len(raw) < 3 or len(raw) > 12:
+        if key in daily_seen or key in starter_keys or key in STOPWORDS or key in PROPER_KEYS or len(raw) < 3 or len(raw) > 12:
             continue
         if not (pos_set & {"n", "v", "a", "s"}):
             continue
@@ -159,6 +162,7 @@ def main() -> None:
         "wordnetUrl": "https://github.com/Salah-Sal/arabic-wordnet-v4",
         "wordnetLicense": "CC BY 4.0",
         "wordnetAttribution": "Salah Abdo, Arabic WordNet 4.1; derived from Open English WordNet and Princeton WordNet.",
+        "starterWordCount": starter_count,
         "words": words,
         "dailyWords": daily,
     })
