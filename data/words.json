@@ -5051,5 +5051,8 @@
     "بيتزا",
     "معكرونة"
   ],
-  "changes": "Filtered to Arabic word forms, removed selected function words and duplicates, then added a curated starter vocabulary and a separate 370-word daily puzzle pool."
+  "changes": "Filtered to Arabic word forms, removed selected function words and duplicates, then added a curated starter vocabulary and a separate 370-word daily puzzle pool.",
+  "sourceUrl": "https://github.com/Luraty/language-packs",
+  "corpusUrl": "https://wortschatz-leipzig.de/",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
 }
