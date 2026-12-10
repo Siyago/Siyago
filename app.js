@@ -231,7 +231,7 @@ function switchPuzzle(date, isRandom = false) {
   render();
   puzzleWarmup = warmPuzzle(activeDate).catch(error => {
     message.textContent = error.message || "تعذر تجهيز اللغز. حاول مرة ثانية.";
-    return false;
+    return { error: error.message || "تعذر تجهيز اللغز." };
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -301,7 +301,7 @@ form.addEventListener("submit", async event => {
   message.textContent = "نحسب قرب الكلمة...";
   try {
     const warmed = await submittedWarmup;
-    if (warmed === false) throw new Error("تعذر تجهيز اللغز. حدّث الصفحة وحاول مرة ثانية.");
+    if (warmed?.error) throw new Error(warmed.error);
     const response = await fetch("/api/guess", {
       method: "POST",
       headers: { "content-type": "application/json" },
