@@ -1,8 +1,8 @@
 {
   "schema": "siyago-curated-vocabulary-v2",
   "language": "ar",
-  "status": "10797 candidate words; 10041 normalize to entries in the current R2 dictionary; 756 editorial seed words still need dictionary preparation",
-  "source_note": "قائمة المرشحين مبنية على مفردات سياقو الحالية بعد إزالة التكرار الإملائي والكلمات ذات الحرفين، مع ضم كل كلمات العلاقات التحريرية المضافة يدوياً. من أصل القائمة، 10041 كلمة متاحة في القاموس الحالي بعد التطبيع، و756 كلمة من بذور العلاقات لم تُضف بعد إلى قاموس R2؛ لن تظهر هذه الأخيرة كلعب قابل للترتيب حتى تجهيز القاموس.",
+  "status": "10803 candidate words including 100 targets; 10062 normalize to entries in current R2 dictionary; 735 additional editorial seed words and 6 target-only words still need dictionary preparation",
+  "source_note": "قائمة المرشحين مبنية على مفردات سياقو الحالية بعد إزالة التكرار الإملائي والكلمات ذات الحرفين، مع ضم كل كلمات العلاقات التحريرية والأهداف المئة. من أصل القائمة، 10062 كلمة متاحة في القاموس الحالي بعد التطبيع، و735 كلمة من بذور العلاقات و6 كلمات أهداف إضافية لم تُضف بعد إلى قاموس R2؛ لن تظهر هذه الأخيرة كلعب قابل للترتيب حتى تجهيز القاموس.",
   "word_count": 10803,
   "unique_normalized_count": 10803,
   "editorial_linked_count": 1666,
@@ -84051,7 +84051,7 @@
     }
   ],
   "dictionary_available_count": 10062,
-  "editorial_only_count": 735,
+  "editorial_only_count": 741,
   "target_count": 100,
   "targets_missing_from_dictionary": [
     "فراشة",
@@ -84066,5 +84066,6 @@
     "دلفين",
     "أرنب",
     "نملة"
-  ]
+  ],
+  "target_only_count": 6
 }
