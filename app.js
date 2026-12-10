@@ -69,7 +69,7 @@ function cleanGame(value, date) {
 }
 
 function dateGameKey(date) {
-  return "ctx-ar-game:" + date;
+  return "ctx-ar-game-v3:" + date;
 }
 
 const today = getRiyadhDate();
@@ -80,14 +80,15 @@ function loadGame(date) {
   const isolated = readStoredJson(dateGameKey(date), null);
   if (isolated?.date === date) return cleanGame(isolated, date);
 
-  const saved = games[date];
-  if (saved?.date === date) {
-    const migrated = cleanGame(saved, date);
-    storage.set(dateGameKey(date), JSON.stringify(migrated));
-    return migrated;
-  }
-
+  // Only migrate legacy history for today. Older shared maps may contain
+  // guesses written under the wrong date by previous versions.
   if (date === today) {
+    const saved = games[date];
+    if (saved?.date === date) {
+      const migrated = cleanGame(saved, date);
+      storage.set(dateGameKey(date), JSON.stringify(migrated));
+      return migrated;
+    }
     const legacyGame = readStoredJson(legacyGameKey, null);
     if (legacyGame?.date === date) {
       const migrated = cleanGame(legacyGame, date);
