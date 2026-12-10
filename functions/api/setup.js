@@ -3,7 +3,7 @@ import WORD_DATA from "../../data/words.json";
 const MODEL = "@cf/google/embeddinggemma-2";
 const EMBEDDING_DIMENSIONS = 512;
 const BATCH_SIZE = 32;
-const DEFAULT_LIMIT = 128;
+const SHARD_SIZE = 256;
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
@@ -41,23 +41,26 @@ export async function onRequestPost({ request, env }) {
   let body = {};
   try { body = await request.json(); } catch {}
   const offset = Number.isInteger(body.offset) && body.offset >= 0 ? body.offset : 0;
-  const requestedLimit = Number.isInteger(body.limit) ? body.limit : DEFAULT_LIMIT;
-  const limit = Math.max(32, Math.min(256, requestedLimit));
+  const requestedLimit = Number.isInteger(body.limit) ? body.limit : SHARD_SIZE;
+  const limit = Math.max(SHARD_SIZE, Math.min(SHARD_SIZE, requestedLimit));
 
   if (offset >= WORDS.length) {
     return Response.json({ ok: true, processed: 0, total: WORDS.length, nextOffset: WORDS.length, done: true });
   }
+  if (offset % SHARD_SIZE !== 0) {
+    return Response.json({ error: "موضع الاستئناف غير متوافق مع حجم الدفعة. ابدأ من آخر تقدم محفوظ." }, { status: 400 });
+  }
 
   try {
     if (offset === 0) {
-      await env.DB.prepare("DROP TABLE IF EXISTS words_gemma2").run();
+      await env.DB.prepare("DROP TABLE IF EXISTS words_gemma2_shards").run();
       await env.DB.prepare(
-        "CREATE TABLE words_gemma2 (word TEXT PRIMARY KEY, vector TEXT NOT NULL)"
+        "CREATE TABLE words_gemma2_shards (shard_id INTEGER PRIMARY KEY, start_offset INTEGER NOT NULL, word_count INTEGER NOT NULL, payload TEXT NOT NULL)"
       ).run();
     }
 
     const selected = WORDS.slice(offset, offset + limit);
-    let processed = 0;
+    const packed = [];
 
     for (let i = 0; i < selected.length; i += BATCH_SIZE) {
       const batch = selected.slice(i, i + BATCH_SIZE);
@@ -69,18 +72,20 @@ export async function onRequestPost({ request, env }) {
           output.data.some(item => !Array.isArray(item?.embedding) || item.embedding.length !== EMBEDDING_DIMENSIONS)) {
         throw new Error("استجابة نموذج الكلمات غير مكتملة. أعد المحاولة من نفس موضع البداية.");
       }
-      const statements = batch.map((word, index) =>
-        env.DB.prepare("INSERT OR REPLACE INTO words_gemma2(word, vector) VALUES(?, ?)")
-          .bind(word, encodeVector(output.data[index].embedding))
-      );
-      await env.DB.batch(statements);
-      processed += batch.length;
+      for (let j = 0; j < batch.length; j++) {
+        packed.push([batch[j], encodeVector(output.data[j].embedding)]);
+      }
     }
 
-    const nextOffset = offset + processed;
+    const shardId = Math.floor(offset / SHARD_SIZE);
+    await env.DB.prepare(
+      "INSERT OR REPLACE INTO words_gemma2_shards(shard_id, start_offset, word_count, payload) VALUES(?, ?, ?, ?)"
+    ).bind(shardId, offset, packed.length, JSON.stringify(packed)).run();
+
+    const nextOffset = offset + packed.length;
     return Response.json({
       ok: true,
-      processed,
+      processed: packed.length,
       total: WORDS.length,
       nextOffset,
       remaining: Math.max(0, WORDS.length - nextOffset),
