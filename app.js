@@ -187,7 +187,7 @@ form.addEventListener("submit", async event => {
 
     game.guesses.push({ word, score: data.score, rank: data.rank });
     game.won = Boolean(data.won);
-    if (game.won) {
+    if (game.won && streakData.lastDate !== today) {
       streakData.count = streakData.lastDate === previousDate(today) ? streakData.count + 1 : 1;
       streakData.lastDate = today;
       storage.set(streakKey, JSON.stringify(streakData));
