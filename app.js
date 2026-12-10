@@ -284,7 +284,7 @@ form.addEventListener("submit", async event => {
   if (!normalized || game.won) return;
 
   // Keep every guess scoped to the selected date only.
-  if (game.date === activeDate && game.guesses.some(guess => normalizeWord(guess.word) === normalized)) {
+  if (game.date === activeDate && game.guesses.some(guess => guess.date === activeDate && normalizeWord(guess.word) === normalized)) {
     message.textContent = "سبق وجرّبت هالكلمة في هذا اللغز. جرّب كلمة ثانية.";
     input.focus();
     return;
@@ -312,7 +312,7 @@ form.addEventListener("submit", async event => {
       throw new Error("وصلتنا نتيجة غير مكتملة. حاول مرة ثانية.");
     }
 
-    submittedGame.guesses.push({ word, score: data.score, rank: data.rank });
+    submittedGame.guesses.push({ word, score: data.score, rank: data.rank, date: submittedDate });
     submittedGame.won = Boolean(data.won);
     games[submittedDate] = submittedGame;
     if (submittedGame.won && submittedDate === today && streakData.lastDate !== today) {
