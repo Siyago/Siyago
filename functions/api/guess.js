@@ -262,7 +262,7 @@ export async function onRequestPost({ request, env }) {
     const similarity = cosine(vector, puzzle.targetVector);
     const won = rawWord === puzzle.targetWord || normalizeAlif(rawWord) === normalizeAlif(puzzle.targetWord) || (!exactRank && normalizedWord === normalize(puzzle.targetWord));
     const rank = won ? 1 : (exactRank || puzzle.rankByWord.get(normalizedWord) || findUnknownRank(puzzle.ranked, similarity));
-    const score = won ? 100 : Math.max(0, Math.min(99, Math.round(99 * (1 - Math.log(Math.max(1, rank)) / Math.log(Math.max(2, puzzle.ranked.length))))));
+    const score = won ? 100 : Math.max(0, Math.min(100, Math.round(((similarity + 1) * 50) * 100) / 100));
     return Response.json({ word: rawWord, rank, score, won });
   } catch (error) {
     return Response.json({ error: error.message || "حدث خطأ أثناء حساب التخمين." }, { status: 500 });
