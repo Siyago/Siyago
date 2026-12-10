@@ -8,7 +8,7 @@ import fasttext
 def normalize(value):
     value = unicodedata.normalize("NFKC", str(value or ""))
     value = re.sub(r"[ًٌٍَُِّْـٰ]", "", value)
-    return re.sub(r"\\s+", " ", value).strip().lower()
+    return re.sub(r"\s+", " ", value).strip().lower()
 
 def main():
     parser = argparse.ArgumentParser()
@@ -30,6 +30,7 @@ def main():
     dimensions = model.get_dimension()
     packed = bytearray()
     scales = []
+    vocabulary = set(model.get_words())
     found = 0
     for word in words:
         vector = np.asarray(model.get_word_vector(word), dtype=np.float32)
@@ -40,7 +41,7 @@ def main():
         quantized = np.clip(np.rint(vector / scale), -127, 127).astype(np.int8)
         packed.extend(quantized.tobytes())
         scales.append(scale)
-        if word in model.get_words():
+        if word in vocabulary:
             found += 1
 
     result = {
