@@ -19,8 +19,8 @@ function getDailyWords() {
     const key = normalize(word);
     if (key && word && !unique.has(key)) unique.set(key, word);
   }
-  if (unique.size !== 2000) {
-    throw new Error("قائمة الإجابات اليومية يجب أن تحتوي على 2000 كلمة فريدة.");
+  if (unique.size !== 1000) {
+    throw new Error("قائمة الإجابات اليومية يجب أن تحتوي على 1000 كلمة فريدة.");
   }
   return [...unique.values()];
 }
