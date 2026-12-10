@@ -4,8 +4,10 @@ const input = $("#guess");
 const submit = $("#submit");
 const results = $("#results");
 const message = $("#message");
-const storageKey = "ctx-ar-game";
+const storageKey = "ctx-ar-games-v2";
+const legacyGameKey = "ctx-ar-game";
 const streakKey = "ctx-ar-streak";
+const firstPuzzleDate = "2024-01-01";
 
 const storage = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -14,7 +16,8 @@ const storage = {
 
 function getRiyadhDate(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en", {
-    timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit"
+    timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit",
+    calendar: "gregory"
   }).formatToParts(date);
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
   return values.year + "-" + values.month + "-" + values.day;
@@ -23,6 +26,16 @@ function getRiyadhDate(date = new Date()) {
 function previousDate(date) {
   const [year, month, day] = date.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
+}
+
+function dateNumber(date) {
+  return Math.floor((Date.parse(date + "T00:00:00Z") - Date.parse(firstPuzzleDate + "T00:00:00Z")) / 86400000) + 1;
+}
+
+function formatDate(date) {
+  return new Intl.DateTimeFormat("ar-SA", {
+    dateStyle: "full", timeZone: "UTC", calendar: "gregory"
+  }).format(new Date(date + "T00:00:00Z"));
 }
 
 function normalizeWord(word) {
@@ -44,18 +57,39 @@ function isValidGuess(item) {
     Number.isFinite(item.score) && item.score >= 0 && item.score <= 100;
 }
 
+function cleanGame(value, date) {
+  if (!value || value.date !== date || !Array.isArray(value.guesses)) {
+    return { date, guesses: [], won: false };
+  }
+  return {
+    date,
+    guesses: value.guesses.filter(isValidGuess),
+    won: value.won === true
+  };
+}
+
 const today = getRiyadhDate();
-const oldDay = storage.get("ctx-ar-day");
-let game = readStoredJson(storageKey, null);
-if (!game && oldDay === today) {
-  game = { date: today, guesses: readStoredJson("ctx-ar-history", []).filter(isValidGuess), won: false };
+const games = readStoredJson(storageKey, {});
+if (!games || typeof games !== "object" || Array.isArray(games)) {
+  Object.keys(games || {}).forEach(key => delete games[key]);
 }
-if (game?.date === today && Array.isArray(game.guesses)) {
-  game.guesses = game.guesses.filter(isValidGuess);
+const legacyGame = readStoredJson(legacyGameKey, null);
+if (legacyGame?.date && !games[legacyGame.date]) {
+  games[legacyGame.date] = cleanGame(legacyGame, legacyGame.date);
 } else {
-  game = { date: today, guesses: [], won: false };
+  const oldDay = storage.get("ctx-ar-day");
+  if (oldDay && oldDay === today && !games[oldDay]) {
+    games[oldDay] = cleanGame({
+      date: oldDay,
+      guesses: readStoredJson("ctx-ar-history", []),
+      won: false
+    }, oldDay);
+  }
 }
-game.won = game.won === true;
+let activeDate = today;
+let game = cleanGame(games[activeDate], activeDate);
+let randomMode = false;
+let puzzleWarmup = warmPuzzle(activeDate);
 
 const storedStreak = readStoredJson(streakKey, {});
 const streakData = {
@@ -64,12 +98,26 @@ const streakData = {
 };
 const visibleStreak = [today, previousDate(today)].includes(streakData.lastDate) ? streakData.count : 0;
 
-$("#date").textContent = new Intl.DateTimeFormat("ar-SA", {
-  dateStyle: "full", timeZone: "Asia/Riyadh"
-}).format(new Date());
+function warmPuzzle(date) {
+  return fetch("/api/guess?date=" + encodeURIComponent(date), { method: "GET", cache: "no-store" })
+    .then(async response => {
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "تعذر تجهيز هذا اللغز.");
+      }
+      return true;
+    });
+}
 
-const dayNumber = Math.floor((Date.parse(today + "T00:00:00Z") - Date.parse("2024-01-01T00:00:00Z")) / 86400000) + 1;
-$("#puzzle-number").textContent = "لغز رقم " + new Intl.NumberFormat("ar-SA").format(dayNumber);
+function persistGame() {
+  games[activeDate] = game;
+  storage.set(storageKey, JSON.stringify(games));
+  if (activeDate === today) {
+    storage.set(legacyGameKey, JSON.stringify(game));
+    storage.set("ctx-ar-history", JSON.stringify(game.guesses));
+    storage.set("ctx-ar-day", today);
+  }
+}
 
 function attemptLabel(count) {
   if (count === 0) return "٠ محاولة";
@@ -89,10 +137,12 @@ function rankClass(rank) {
   return "rank-cold";
 }
 
-function saveGame() {
-  storage.set(storageKey, JSON.stringify(game));
-  storage.set("ctx-ar-history", JSON.stringify(game.guesses));
-  storage.set("ctx-ar-day", today);
+function updatePuzzleHeading() {
+  $("#date").textContent = formatDate(activeDate);
+  $("#puzzle-number").textContent = "لغز رقم " + new Intl.NumberFormat("ar-SA").format(dateNumber(activeDate));
+  $("#game-title").textContent = activeDate === today ? "اكتشف كلمة اليوم" : "اكتشف كلمة هذا التاريخ";
+  $("#archive-date").value = activeDate;
+  $("#random-status").hidden = !randomMode;
 }
 
 function render() {
@@ -133,27 +183,71 @@ function render() {
   $("#reset").hidden = count === 0;
   submit.disabled = game.won;
   input.disabled = game.won;
-  if (game.won) message.textContent = "🎉 أحسنت! اكتشفت كلمة اليوم. ارجع بكرة للغز جديد.";
+  if (game.won) {
+    message.textContent = activeDate === today
+      ? "🎉 أحسنت! اكتشفت كلمة اليوم. ارجع بكرة للغز جديد."
+      : "🎉 أحسنت! اكتشفت كلمة هذا التاريخ.";
+  }
 }
 
+function switchPuzzle(date, isRandom = false) {
+  if (date < firstPuzzleDate || date > today) return;
+  activeDate = date;
+  randomMode = isRandom;
+  game = cleanGame(games[activeDate], activeDate);
+  input.value = "";
+  message.textContent = "";
+  updatePuzzleHeading();
+  render();
+  puzzleWarmup = warmPuzzle(activeDate).catch(error => {
+    message.textContent = error.message || "تعذر تجهيز اللغز. حاول مرة ثانية.";
+    return false;
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+updatePuzzleHeading();
 render();
+
+$("#play-date").addEventListener("click", () => {
+  const selected = $("#archive-date").value;
+  if (!selected) {
+    message.textContent = "اختر تاريخًا أولًا.";
+    return;
+  }
+  if (selected > today || selected < firstPuzzleDate) {
+    message.textContent = "اختر تاريخًا من 1 يناير 2024 وحتى اليوم.";
+    return;
+  }
+  switchPuzzle(selected, false);
+});
+
+$("#archive-date").min = firstPuzzleDate;
+$("#archive-date").max = today;
+
+$("#random-puzzle").addEventListener("click", () => {
+  const first = Date.parse(firstPuzzleDate + "T00:00:00Z");
+  const last = Date.parse(previousDate(today) + "T00:00:00Z");
+  if (last < first) {
+    message.textContent = "الألغاز السابقة غير متاحة بعد.";
+    return;
+  }
+  const days = Math.floor((last - first) / 86400000) + 1;
+  const selected = new Date(first + Math.floor(Math.random() * days) * 86400000).toISOString().slice(0, 10);
+  switchPuzzle(selected, true);
+});
 
 $("#reset").addEventListener("click", () => {
   if (!game.guesses.length) return;
-  const accepted = window.confirm("تمسح كل محاولاتك لهذا اليوم؟ ما تقدر تسترجعها بعد المسح.");
+  const accepted = window.confirm("تمسح كل محاولاتك لهذا اللغز؟ ما تقدر تسترجعها بعد المسح.");
   if (!accepted) return;
-  game = { date: today, guesses: [], won: false };
-  saveGame();
+  game = { date: activeDate, guesses: [], won: false };
+  persistGame();
   input.value = "";
   message.textContent = "تم مسح المحاولات. تقدر تبدأ من جديد!";
   render();
   input.focus();
 });
-
-// جهّز لغز اليوم أثناء قراءة اللاعب للتعليمات بدل انتظار أول تخمين.
-const puzzleWarmup = fetch("/api/guess", { method: "GET", cache: "no-store" })
-  .then(response => response.ok)
-  .catch(() => false);
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
@@ -162,7 +256,7 @@ form.addEventListener("submit", async event => {
   if (!normalized || game.won) return;
 
   if (game.guesses.some(guess => normalizeWord(guess.word) === normalized)) {
-    message.textContent = "سبق وجرّبت هالكلمة. جرّب كلمة ثانية.";
+    message.textContent = "سبق وجرّبت هالكلمة في هذا اللغز. جرّب كلمة ثانية.";
     input.focus();
     return;
   }
@@ -171,11 +265,12 @@ form.addEventListener("submit", async event => {
   input.disabled = true;
   message.textContent = "نحسب قرب الكلمة...";
   try {
-    await puzzleWarmup;
+    const warmed = await puzzleWarmup;
+    if (warmed === false) throw new Error("تعذر تجهيز اللغز. حدّث الصفحة وحاول مرة ثانية.");
     const response = await fetch("/api/guess", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ word })
+      body: JSON.stringify({ word, date: activeDate })
     });
     let data;
     try { data = await response.json(); }
@@ -187,12 +282,12 @@ form.addEventListener("submit", async event => {
 
     game.guesses.push({ word, score: data.score, rank: data.rank });
     game.won = Boolean(data.won);
-    if (game.won && streakData.lastDate !== today) {
+    if (game.won && activeDate === today && streakData.lastDate !== today) {
       streakData.count = streakData.lastDate === previousDate(today) ? streakData.count + 1 : 1;
       streakData.lastDate = today;
       storage.set(streakKey, JSON.stringify(streakData));
     }
-    saveGame();
+    persistGame();
     input.value = "";
     render();
     if (!game.won) message.textContent = "تم تسجيل التخمين. جرّب كلمة أقرب!";
@@ -209,8 +304,8 @@ form.addEventListener("submit", async event => {
 
 $("#share").addEventListener("click", async () => {
   const best = game.guesses.length ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
-  const outcome = game.won ? "✅ حلّيت لغز اليوم!" : "🔎 ألعب سياقو";
-  const shareText = "سياقو · " + today + "\n" + outcome +
+  const outcome = game.won ? "✅ حلّيت لغز سياقو!" : "🔎 ألعب سياقو";
+  const shareText = "سياقو · " + activeDate + "\n" + outcome +
     "\nعدد المحاولات: " + new Intl.NumberFormat("ar-SA").format(game.guesses.length) +
     "\nأفضل ترتيب: " + best + "\nجرّب حظك!";
   try {
