@@ -24,7 +24,9 @@ STOPWORDS = set("""
 في من على أن إن ان إلى الى عن مع ما لا لم لن قد كل كما أو او و ثم بل هل هو هي هم هن هذا هذه ذلك تلك
 الذي التي الذين اللاتي كان كانت يكون تكون كنت كنا كانوا لها له لهم بها به فيها فيه هنا هناك حيث إذا اذا إذ
 بعد قبل بين خلال حتى منذ لدى عند بعض جميع غير أكثر اكثر أقل اقل جدا ربما فقط أيضا ايضا أنت انت أنا انا
-نحن أنتم انتم كما متى أين اين كيف لماذا ماذا الذيان اللتان اللذين اللاتي
+نحن أنتم انتم كما متى أين اين كيف لماذا ماذا الذيان اللتان اللذين اللاتي لكن يمكن اليوم أمس الآن لما لقد
+بسبب مهما أيها أيتها هذان هذين هاتان هاتين هؤلاء أولئك ذاك تلكم همها هنهن بهما لهما بكم لكم منا عنا
+إلينا علينا لديها لديهم لديكم عنهم عنهن فيهما حيثما أينما كيفما إذن
 """.split())
 
 PROPER_NAMES_AND_PLACES = set("""
@@ -126,13 +128,21 @@ def main() -> None:
             reader = csv.DictReader(source, delimiter="\t")
             fields = {field.strip().lower(): field for field in (reader.fieldnames or [])}
             lemma_field = fields.get("lemma") or fields.get("word")
+            rank_field = fields.get("rank")
             if not lemma_field:
                 raise ValueError(f"Unexpected Shiberu TSV columns: {reader.fieldnames}")
+            ranked_rows = []
             for row in reader:
                 raw = strip_diacritics(row.get(lemma_field, ""))
                 key = normalize(raw)
                 if is_single_arabic_word(raw) and len(raw) >= 3 and key not in STOPWORDS and key not in PROPER_KEYS:
-                    shiberu_rows.append(raw)
+                    try:
+                        rank = int(row.get(rank_field, "999999")) if rank_field else 999999
+                    except (TypeError, ValueError):
+                        rank = 999999
+                    ranked_rows.append((rank, raw))
+            ranked_rows.sort(key=lambda item: (item[0], item[1]))
+            shiberu_rows = [raw for _, raw in ranked_rows]
         if not shiberu_rows:
             raise ValueError("Shiberu TSV did not contain usable Arabic dictionary forms.")
         used_shiberu = True
@@ -185,6 +195,7 @@ def main() -> None:
             shiberu_added += 1
 
     starter_count = int(current.get("starterWordCount", min(4675, len(current.get("words", [])))))
+    starter_daily_count = int(current.get("starterDailyCount", min(370, len(current.get("dailyWords", [])))))
     starter_keys = {normalize(word) for word in current.get("words", [])[:starter_count]}
 
     # Restore the existing daily pool to the original spelling where possible.
@@ -194,7 +205,7 @@ def main() -> None:
 
     daily: list[str] = []
     daily_seen: set[str] = set()
-    for item in current.get("dailyWords", []):
+    for item in current.get("dailyWords", [])[:starter_daily_count]:
         raw_item = strip_diacritics(str(item))
         candidate = legacy_map.get(legacy_normalize(raw_item), raw_item)
         key = normalize(candidate)
@@ -246,6 +257,7 @@ def main() -> None:
         "shiberuLicense": "CC BY-SA 4.0" if used_shiberu else None,
         "shiberuAttribution": "Shiberu Arabic Word Frequency List 2026 by Shiberu, licensed under CC BY-SA 4.0." if used_shiberu else None,
         "starterWordCount": starter_count,
+        "starterDailyCount": starter_daily_count,
         "words": words,
         "dailyWords": daily,
     })
