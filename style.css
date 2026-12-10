@@ -60,7 +60,10 @@ td { height:51px; border-top:1px solid #2b3d56; }
 .proximity-cell { width:35%; }
 .score { color:#b2bfce; direction:ltr; font-family:Arial,sans-serif; font-size:12px; }
 .meter { display:block; width:min(100%,110px); height:4px; overflow:hidden; margin-top:5px; border-radius:9px; background:#2d4058; }
-.meter-fill { display:block; height:100%; border-radius:inherit; background:#78b88c; }
+.meter-fill { display:block; height:100%; border-radius:inherit; transition:width .25s ease,background .2s ease; }
+.meter-fill.rank-hot { background:#20c997; }
+.meter-fill.rank-warm { background:#f0ad4e; }
+.meter-fill.rank-cold { background:#e45b5b; }
 .rank-cell { width:23%; text-align:left; }
 .rank-pill { display:inline-block; min-width:54px; border-radius:6px; padding:4px 7px; direction:ltr; font-family:Arial,sans-serif; font-size:12px; font-weight:700; text-align:center; }
 .rank-hot { background:#0f8063; color:#ffffff; }
