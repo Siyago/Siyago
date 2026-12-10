@@ -89,14 +89,18 @@ async function buildPuzzle(env, date) {
   const total = Number(countResult?.total || 0);
   if (!total) throw new Error("قاموس اللعبة غير مجهز. جهّز الكلمات أولاً.");
 
-  const dailyWords = [...new Set((WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words).map(word => String(word || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").trim()).filter(Boolean))];
+  // Deduplicate using the same canonical form used for guesses, so spelling variants cannot become separate daily answers.
+  const dailyWords = [...new Map((WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words).map(word => {
+    const cleaned = String(word || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").trim();
+    return [normalize(cleaned), cleaned];
+  }).filter(([key, word]) => key && word)).values()];
   if (!env.SETUP_KEY) throw new Error("مفتاح SETUP_KEY غير مضبوط في إعدادات المشروع.");
   const candidateWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
   await env.DB.prepare(
     "CREATE TABLE IF NOT EXISTS daily_puzzles (date TEXT PRIMARY KEY, target_word TEXT NOT NULL)"
   ).run();
   await env.DB.prepare(
-    "INSERT OR IGNORE INTO daily_puzzles(date, target_word) VALUES(?, ?)"
+    "INSERT INTO daily_puzzles(date, target_word) VALUES(?, ?) ON CONFLICT(date) DO UPDATE SET target_word = excluded.target_word"
   ).bind(date, candidateWord).run();
   const savedPuzzle = await env.DB.prepare(
     "SELECT target_word FROM daily_puzzles WHERE date = ?"
@@ -147,7 +151,7 @@ async function buildPuzzle(env, date) {
 }
 
 function puzzleCacheKey(date) {
-  return new Request("https://siyago-puzzle-cache.invalid/daily/" + date);
+  return new Request("https://siyago-puzzle-cache.invalid/v2/daily/" + date);
 }
 
 function restorePuzzle(data) {
