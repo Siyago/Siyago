@@ -1,8 +1,9 @@
 import WORD_DATA from "../../data/words.json";
 
-const MODEL = "@cf/baai/bge-m3";
+const MODEL = "@cf/google/embeddinggemma-2";
+const EMBEDDING_DIMENSIONS = 512;
 const PAGE_SIZE = 1100;
-const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily/";
+const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2/";
 const cachedPuzzles = new Map();
 const loadingPuzzles = new Map();
 
@@ -387,8 +388,11 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const puzzle = await getPuzzle(env, requestedDate);
-    const embedded = await env.AI.run(MODEL, { text: [normalizedWord] });
-    const vector = embedded?.data?.[0];
+    const embedded = await env.AI.run(MODEL, {
+      input: ["task: clustering | query: " + normalizedWord],
+      dimensions: EMBEDDING_DIMENSIONS
+    });
+    const vector = embedded?.data?.[0]?.embedding;
 
     if (!Array.isArray(vector)) {
       throw new Error("لم نتمكن من تحليل الكلمة.");
