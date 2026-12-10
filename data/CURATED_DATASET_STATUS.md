@@ -31,3 +31,14 @@ All work in this document is confined to the `curated-arabic-v1` Git branch.
 ## Safety
 
 The new word list is a separate preparation artifact. Do not run the existing setup/import flow against the production R2 bucket until the new dictionary has been reviewed and the user explicitly approves a separate versioned upload.
+
+## تحديث 2026-12-11: قائمة مفردات v3 ذات 5,000 كلمة
+
+أُنشئ الملف `data/curated-vocabulary-v3.json` على فرع `curated-arabic-v1` دون تعديل `data/words.json` أو أي مورد في R2 أو النشر.
+
+- عدد الكلمات الفريدة بعد التطبيع: **5,000**.
+- كلمات لها روابط تحريرية محفوظة من v2: **1,666**.
+- كلمات مرشحة إضافية من قاموس سياقو الأساسي: **3,334**.
+- الأهداف: **100**.
+- الكلمات الإضافية لم تُمنح علاقات أو مراتب تخمينية. ما زال يلزم حساب تشابه EmbeddingGemma-2 وترتيب كل كلمة بالنسبة إلى كل هدف، ثم اختبار جودة النتائج.
+- الملف تجهيز مستقل؛ لا يُعدّل قاموس التشغيل الحالي ولا يغيّر سلوك اللعبة المنشورة.
