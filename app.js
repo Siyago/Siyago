@@ -68,24 +68,49 @@ function cleanGame(value, date) {
   };
 }
 
+function dateGameKey(date) {
+  return "ctx-ar-game:" + date;
+}
+
 const today = getRiyadhDate();
 let games = readStoredJson(storageKey, {});
 if (!games || typeof games !== "object" || Array.isArray(games)) games = {};
-const legacyGame = readStoredJson(legacyGameKey, null);
-if (legacyGame?.date && !games[legacyGame.date]) {
-  games[legacyGame.date] = cleanGame(legacyGame, legacyGame.date);
-} else {
-  const oldDay = storage.get("ctx-ar-day");
-  if (oldDay && oldDay === today && !games[oldDay]) {
-    games[oldDay] = cleanGame({
-      date: oldDay,
-      guesses: readStoredJson("ctx-ar-history", []),
-      won: false
-    }, oldDay);
+
+function loadGame(date) {
+  const isolated = readStoredJson(dateGameKey(date), null);
+  if (isolated?.date === date) return cleanGame(isolated, date);
+
+  const saved = games[date];
+  if (saved?.date === date) {
+    const migrated = cleanGame(saved, date);
+    storage.set(dateGameKey(date), JSON.stringify(migrated));
+    return migrated;
   }
+
+  if (date === today) {
+    const legacyGame = readStoredJson(legacyGameKey, null);
+    if (legacyGame?.date === date) {
+      const migrated = cleanGame(legacyGame, date);
+      storage.set(dateGameKey(date), JSON.stringify(migrated));
+      return migrated;
+    }
+    const oldDay = storage.get("ctx-ar-day");
+    if (oldDay === date) {
+      const migrated = cleanGame({
+        date,
+        guesses: readStoredJson("ctx-ar-history", []),
+        won: false
+      }, date);
+      storage.set(dateGameKey(date), JSON.stringify(migrated));
+      return migrated;
+    }
+  }
+
+  return { date, guesses: [], won: false };
 }
+
 let activeDate = today;
-let game = cleanGame(games[activeDate], activeDate);
+let game = loadGame(activeDate);
 let randomMode = false;
 let puzzleWarmup = warmPuzzle(activeDate);
 
@@ -109,6 +134,7 @@ function warmPuzzle(date) {
 
 function persistGame() {
   games[activeDate] = game;
+  storage.set(dateGameKey(activeDate), JSON.stringify(game));
   storage.set(storageKey, JSON.stringify(games));
   if (activeDate === today) {
     storage.set(legacyGameKey, JSON.stringify(game));
@@ -192,7 +218,7 @@ function switchPuzzle(date, isRandom = false) {
   if (date < firstPuzzleDate || date > today) return;
   activeDate = date;
   randomMode = isRandom;
-  game = cleanGame(games[activeDate], activeDate);
+  game = loadGame(activeDate);
   input.value = "";
   message.textContent = "";
   updatePuzzleHeading();
@@ -290,6 +316,7 @@ form.addEventListener("submit", async event => {
       streakData.lastDate = today;
       storage.set(streakKey, JSON.stringify(streakData));
     }
+    storage.set(dateGameKey(submittedDate), JSON.stringify(submittedGame));
     storage.set(storageKey, JSON.stringify(games));
     if (submittedDate === today) {
       storage.set(legacyGameKey, JSON.stringify(submittedGame));
