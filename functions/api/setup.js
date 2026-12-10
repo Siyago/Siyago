@@ -5,7 +5,7 @@ const EMBEDDING_DIMENSIONS = 512;
 const BATCH_SIZE = 32;
 const SHARD_SIZE = 256;
 const REQUEST_SIZE = 64;
-const R2_PREFIX = "embeddings/";
+const R2_PREFIX = "embeddings-v2/";
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
