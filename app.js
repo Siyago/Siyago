@@ -105,11 +105,11 @@ function render() {
     wordCell.className = "guess-word";
     wordCell.textContent = item.word;
 
-    const proximityCell = document.createElement("td");
-    proximityCell.className = "proximity-cell";
-    const score = document.createElement("span");
-    score.className = "score";
-    score.textContent = new Intl.NumberFormat("ar-SA").format(item.score) + "٪";
+    const rankCell = document.createElement("td");
+    rankCell.className = "rank-cell";
+    const rank = document.createElement("span");
+    rank.className = "rank-pill " + rankClass(item.rank);
+    rank.textContent = rankLabel(item.rank);
     const meter = document.createElement("span");
     meter.className = "meter";
     meter.setAttribute("role", "img");
@@ -118,16 +118,9 @@ function render() {
     fill.className = "meter-fill " + rankClass(item.rank);
     fill.style.width = Math.max(0, Math.min(100, item.score)) + "%";
     meter.append(fill);
-    proximityCell.append(score, meter);
+    rankCell.append(rank, meter);
 
-    const rankCell = document.createElement("td");
-    rankCell.className = "rank-cell";
-    const rank = document.createElement("span");
-    rank.className = "rank-pill " + rankClass(item.rank);
-    rank.textContent = rankLabel(item.rank);
-    rankCell.append(rank);
-
-    row.append(wordCell, proximityCell, rankCell);
+    row.append(wordCell, rankCell);
     results.append(row);
   }
 
