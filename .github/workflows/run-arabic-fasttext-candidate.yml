@@ -24,17 +24,17 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install fasttext-wheel numpy
+          pip install numpy
       - name: Download official Arabic Wikipedia FastText model
         run: |
           curl --fail --location --retry 3 --output /tmp/wiki.ar.zip https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.ar.zip
           unzip -o /tmp/wiki.ar.zip -d /tmp/fasttext-model
-          find /tmp/fasttext-model -type f -name "*.bin" -print -quit > /tmp/model-path.txt
-          test -s /tmp/model-path.txt
+          find /tmp/fasttext-model -type f -name "*.vec" -print -quit > /tmp/vectors-path.txt
+          test -s /tmp/vectors-path.txt
       - name: Extract Siyago vocabulary and evaluate associations
         run: |
-          MODEL="$(cat /tmp/model-path.txt)"
-          python scripts/extract_fasttext_vectors.py --model "$MODEL"
+          VECTORS="$(cat /tmp/vectors-path.txt)"
+          python scripts/extract_fasttext_vectors.py --vectors "$VECTORS"
           python scripts/evaluate_fasttext.py
       - name: Commit candidate data to evaluation branch
         run: |
