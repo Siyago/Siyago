@@ -5,7 +5,7 @@ const EMBEDDING_DIMENSIONS = 512;
 const EXPECTED_WORD_COUNT = new Set((WORD_DATA.words || []).map(value => String(value || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\s+/g, " ").trim()).filter(word => word.length >= 2)).size;
 const PAGE_SIZE = 1100;
 const FIRST_PUZZLE_DATE = "2024-01-01";
-const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2-curated2000-v3/";
+const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2-siyago-v2-1000/";
 const cachedPuzzles = new Map();
 
 function normalize(value) {
@@ -107,7 +107,7 @@ function selectDailyAnswer(words, date, secret) {
 
 function getDailyWords() {
   // Daily answers use the separately curated 2,000-word pool.
-  // WORD_DATA.words remains the complete 50,000-word guessing vocabulary.
+  // WORD_DATA.words is the shared semantic guessing vocabulary.
   const unique = new Map();
   for (const value of WORD_DATA.dailyWords || []) {
     const word = String(value || "").normalize("NFKC")
@@ -117,8 +117,8 @@ function getDailyWords() {
     const key = normalize(word);
     if (key && word && !unique.has(key)) unique.set(key, word);
   }
-  if (unique.size !== 2000) {
-    throw new Error("قائمة الإجابات اليومية يجب أن تحتوي على 2000 كلمة فريدة.");
+  if (unique.size !== 1000) {
+    throw new Error("قائمة الإجابات اليومية يجب أن تحتوي على 1000 كلمة فريدة.");
   }
   return [...unique.values()];
 }
@@ -178,7 +178,7 @@ async function buildPuzzle(env, date) {
       (_, index) => firstShard + index
     );
     const objects = await Promise.all(shardIds.map(shardId => {
-      const key = "embeddings/" + String(shardId).padStart(6, "0") + ".json";
+      const key = "embeddings-v2/" + String(shardId).padStart(6, "0") + ".json";
       return env.DICTIONARY.get(key);
     }));
     for (let index = 0; index < objects.length; index++) {
