@@ -2,7 +2,7 @@ import WORD_DATA from "../../data/words.json";
 
 const MODEL = "@cf/google/embeddinggemma-2";
 const EMBEDDING_DIMENSIONS = 512;
-const EXPECTED_WORD_COUNT = new Set((WORD_DATA.words || []).map(value => String(value || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\\s+/g, " ").trim()).filter(word => word.length >= 2)).size;
+const EXPECTED_WORD_COUNT = new Set((WORD_DATA.words || []).map(value => String(value || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\s+/g, " ").trim()).filter(word => word.length >= 2)).size;
 const PAGE_SIZE = 1100;
 const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2/";
 const cachedPuzzles = new Map();
