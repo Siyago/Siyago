@@ -9,7 +9,7 @@ All work in this document is confined to the `curated-arabic-v1` Git branch.
 - 1,667 distinct words in the editorial seed lexicon.
 - 10,803 distinct normalized candidate words after combining the existing Siyago vocabulary, all editorial seed words, and all 100 targets.
 - 1,612 of the 2,500 editorial seed pairs refer to words available in the current R2 dictionary; 888 pairs refer to editorial words not yet in the current R2 dictionary.
-- 10,062 vocabulary entries normalize to words available in the current dictionary; 735 are additional editorial seed words; the 100 targets are all included in the candidate vocabulary.
+- 10,062 candidate words normalize to entries in the current dictionary. Another 735 editorial seed words and 6 target-only words are not yet in R2; 12 of the 100 targets are therefore not currently playable until a new dictionary build.
 - Unknown guesses outside the prepared dictionary now return `far: true` and display as **بعيدة** in the UI on this branch.
 
 ## Files
@@ -23,8 +23,8 @@ All work in this document is confined to the `curated-arabic-v1` Git branch.
 
 ## Not complete yet
 
-- This is not yet 100 complete rankings of all 10,803 candidate words. Current static editorial rankings contain 2,500 pairs (20–30 per target), not 1,080,300 pairs.
-- The 735 editorial-only words and 12 targets absent from the current R2 dictionary still need to be added to a new dictionary build.
+- This is not yet 100 complete rankings of all 10,803 candidate words. Current static editorial rankings contain 2,500 pairs (20–30 per target), not 1,080,300 pairs. The other 9,131 dictionary candidates have not yet been assigned independent static ranks for each target.
+- The 735 editorial-only words, 6 target-only words, and 12 targets absent from the current R2 dictionary still need to be added to a new dictionary build.
 - The new 100-day schedule and editorial seed rankings are not wired into the live game flow yet.
 - No R2 object was written, deleted, or replaced. No production deployment was made. The existing dictionary and main branch were not changed.
 
