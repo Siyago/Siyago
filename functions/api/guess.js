@@ -344,6 +344,7 @@ export async function onRequestGet({ request, env }) {
     }
 
     const puzzle = await getPuzzle(env, requestedDate);
+    const puzzleId = await puzzleFingerprint(puzzle.targetWord, env.SETUP_KEY);
     return Response.json({
       ready: true,
       date: requestedDate,
@@ -427,7 +428,6 @@ export async function onRequestPost({ request, env }) {
       : Math.max(0, Math.min(100,
           Math.round((similarity + 1) * 500000) / 10000
         ));
-    const puzzleId = await puzzleFingerprint(puzzle.targetWord, env.SETUP_KEY);
 
     return Response.json({
       word,
