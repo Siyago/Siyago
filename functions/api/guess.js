@@ -1,49 +1,144 @@
 const MODEL = "@cf/baai/bge-m3";
-function cosine(a,b){
-  if(a.length!==b.length) throw new Error("تعذر مقارنة متجهات الكلمات.");
-  let dot=0,normA=0,normB=0;
-  for(let i=0;i<a.length;i++){
-    dot+=a[i]*b[i];
-    normA+=a[i]*a[i];
-    normB+=b[i]*b[i];
+const PAGE_SIZE = 250;
+let cachedPuzzle = null;
+let loadingPuzzle = null;
+
+function normalize(value) {
+  return String(value || "").normalize("NFKC")
+    .replace(/[ًٌٍَُِّْـٰ]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")
+    .replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function decodeVector(value) {
+  if (typeof value !== "string") throw new Error("بيانات القاموس غير صالحة.");
+  if (!value.startsWith("q:")) return JSON.parse(value);
+  const encoded = value.slice(value.indexOf(":", 2) + 1);
+  const binary = atob(encoded);
+  const vector = new Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    const byte = binary.charCodeAt(i);
+    vector[i] = (byte > 127 ? byte - 256 : byte) / 127;
   }
-  const magnitude=Math.sqrt(normA*normB);
-  return magnitude===0?0:dot/magnitude;
+  return vector;
 }
-function normalize(s){return String(s||"").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim().toLowerCase()}
-function getRiyadhDate(){
-  const parts=new Intl.DateTimeFormat("en",{timeZone:"Asia/Riyadh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
-  const values=Object.fromEntries(parts.map(part=>[part.type,part.value]));
-  return `${values.year}-${values.month}-${values.day}`;
+
+function cosine(a, b) {
+  if (a.length !== b.length) throw new Error("تعذر مقارنة متجهات الكلمات.");
+  let dot = 0, normA = 0, normB = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    normA += a[i] * a[i];
+    normB += b[i] * b[i];
+  }
+  const magnitude = Math.sqrt(normA * normB);
+  return magnitude === 0 ? 0 : dot / magnitude;
 }
-function hashDate(date){
-  let hash=2166136261;
-  for(let i=0;i<date.length;i++) hash=Math.imul(hash^date.charCodeAt(i),16777619);
-  return hash>>>0;
+
+function getRiyadhDate() {
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return values.year + "-" + values.month + "-" + values.day;
 }
-export async function onRequestPost({request,env}){
+
+function hashDate(date) {
+  let hash = 2166136261;
+  for (let i = 0; i < date.length; i++) hash = Math.imul(hash ^ date.charCodeAt(i), 16777619);
+  return hash >>> 0;
+}
+
+async function buildPuzzle(env, date) {
+  const countResult = await env.DB.prepare("SELECT COUNT(*) AS total FROM words").first();
+  const total = Number(countResult?.total || 0);
+  if (!total) throw new Error("قاموس اللعبة غير مجهز. جهّز الكلمات أولاً.");
+
+  const targetIndex = hashDate(date) % total;
+  const targetRow = await env.DB.prepare(
+    "SELECT word, vector FROM words ORDER BY word COLLATE NOCASE LIMIT 1 OFFSET ?"
+  ).bind(targetIndex).first();
+  if (!targetRow) throw new Error("تعذر اختيار كلمة اليوم.");
+
+  const targetVector = decodeVector(targetRow.vector);
+  const ranked = [];
+  for (let offset = 0; offset < total; offset += PAGE_SIZE) {
+    const page = await env.DB.prepare(
+      "SELECT word, vector FROM words ORDER BY word COLLATE NOCASE LIMIT ? OFFSET ?"
+    ).bind(PAGE_SIZE, offset).all();
+    for (const row of page.results || []) {
+      ranked.push({ word: row.word, score: cosine(decodeVector(row.vector), targetVector) });
+    }
+  }
+
+  ranked.sort((a, b) => {
+    if (normalize(a.word) === normalize(targetRow.word)) return -1;
+    if (normalize(b.word) === normalize(targetRow.word)) return 1;
+    return b.score - a.score || a.word.localeCompare(b.word);
+  });
+
+  const rankByWord = new Map();
+  ranked.forEach((item, index) => rankByWord.set(normalize(item.word), index + 1));
+  return {
+    date,
+    targetWord: targetRow.word,
+    targetVector,
+    ranked,
+    rankByWord
+  };
+}
+
+async function getPuzzle(env, date) {
+  if (cachedPuzzle?.date === date) return cachedPuzzle;
+  if (loadingPuzzle) {
+    const pending = await loadingPuzzle;
+    if (pending.date === date) return pending;
+  }
+  loadingPuzzle = buildPuzzle(env, date);
+  try {
+    const puzzle = await loadingPuzzle;
+    cachedPuzzle = puzzle;
+    return puzzle;
+  } finally {
+    loadingPuzzle = null;
+  }
+}
+
+function findUnknownRank(ranked, similarity) {
+  let low = 0, high = ranked.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (ranked[middle].score > similarity) low = middle + 1;
+    else high = middle;
+  }
+  return low + 1;
+}
+
+export async function onRequestPost({ request, env }) {
   let body;
-  try{
-    body=await request.json();
-  }catch{
-    return Response.json({error:"أرسل طلبًا بصيغة JSON صحيحة."},{status:400});
+  try { body = await request.json(); }
+  catch { return Response.json({ error: "أرسل طلبًا بصيغة JSON صحيحة." }, { status: 400 }); }
+
+  if (typeof body?.word !== "string") {
+    return Response.json({ error: "اكتب كلمة صحيحة." }, { status: 400 });
   }
-  try{
-    if(typeof body?.word!=="string") return Response.json({error:"اكتب كلمة صحيحة."},{status:400});
-    const word=normalize(body.word);
-    if(!word || word.length>40) return Response.json({error:"اكتب كلمة صحيحة."},{status:400});
-    const rows=await env.DB.prepare("SELECT word, vector FROM words ORDER BY word COLLATE NOCASE").all();
-    if(!rows.results?.length) return Response.json({error:"قاعدة الكلمات غير مجهزة. نفّذ خطوة التهيئة أولاً."},{status:503});
-    const embedded=await env.AI.run(MODEL,{text:[word]});
-    const vector=embedded.data?.[0]; if(!vector) throw new Error("لم نتمكن من تحليل الكلمة.");
-    const targetRow=rows.results[hashDate(getRiyadhDate()) % rows.results.length];
-    const targetVector=JSON.parse(targetRow.vector);
-    const similarity=cosine(vector,targetVector);
-    const ranked=rows.results.map(r=>({word:r.word,score:cosine(JSON.parse(r.vector),targetVector)})).sort((a,b)=>b.score-a.score||a.word.localeCompare(b.word));
-    const exact=ranked.findIndex(x=>normalize(x.word)===word);
-    const rank=exact>=0?exact+1:ranked.filter(x=>x.score>similarity).length+1;
-    const won=word===normalize(targetRow.word);
-    const score=won?100:Math.max(0,Math.min(99,Math.round((similarity+1)*49.5)));
-    return Response.json({word,rank,score,won});
-  }catch(e){return Response.json({error:e.message||"حدث خطأ."},{status:500})}
+  const word = normalize(body.word);
+  if (!word || [...word].length > 40 || !/[\u0621-\u064A]/.test(word)) {
+    return Response.json({ error: "اكتب كلمة عربية صحيحة." }, { status: 400 });
+  }
+
+  try {
+    const puzzle = await getPuzzle(env, getRiyadhDate());
+    const embedded = await env.AI.run(MODEL, { text: [word] });
+    const vector = embedded.data?.[0];
+    if (!vector) throw new Error("لم نتمكن من تحليل الكلمة.");
+
+    const similarity = cosine(vector, puzzle.targetVector);
+    const won = word === normalize(puzzle.targetWord);
+    const rank = won ? 1 : (puzzle.rankByWord.get(word) || findUnknownRank(puzzle.ranked, similarity));
+    const score = won ? 100 : Math.max(0, Math.min(99, Math.round((similarity + 1) * 49.5)));
+    return Response.json({ word, rank, score, won });
+  } catch (error) {
+    return Response.json({ error: error.message || "حدث خطأ أثناء حساب التخمين." }, { status: 500 });
+  }
 }
