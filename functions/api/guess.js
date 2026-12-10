@@ -142,6 +142,15 @@ async function buildPuzzle(env, date) {
   };
 }
 
+async function puzzleFingerprint(targetWord, secret) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(targetWord));
+  return [...new Uint8Array(signature)].slice(0, 6).map(byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
 function puzzleCacheKey(date) {
   return new Request("https://siyago-puzzle-cache.invalid/daily/" + date);
 }
@@ -221,8 +230,9 @@ export async function onRequestGet({ request, env }) {
     if (!isValidPuzzleDate(requestedDate) || requestedDate > getRiyadhDate()) {
       return Response.json({ error: "التاريخ غير صالح أو لم يحن موعد هذا اللغز." }, { status: 400 });
     }
-    await getPuzzle(env, requestedDate);
-    return Response.json({ ready: true, date: requestedDate });
+    const puzzle = await getPuzzle(env, requestedDate);
+    const puzzleId = await puzzleFingerprint(puzzle.targetWord, env.SETUP_KEY);
+    return Response.json({ ready: true, date: requestedDate, puzzleId });
   } catch (error) {
     return Response.json({ error: error.message || "تعذر تجهيز اللغز." }, { status: 500 });
   }
