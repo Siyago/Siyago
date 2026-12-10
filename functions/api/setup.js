@@ -7,7 +7,7 @@ const DEFAULT_LIMIT = 128;
 function normalize(value) {
   return String(value || "").normalize("NFKC")
     .replace(/[ًٌٍَُِّْـٰ]/g, "")
-    .replace(/[أإآ]/g, "ا").replace(/[ؤئ]/g, "ء").replace(/[ة]/g, "ه")
+    .replace(/[أإآ]/g, "ا").replace(/[ة]/g, "ه")
     .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
