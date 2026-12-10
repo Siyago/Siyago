@@ -64,14 +64,15 @@ function cleanGame(value, date) {
   }
   return {
     date,
-    // Keep legacy guesses without a date, but exclude guesses explicitly saved for another puzzle.
-    guesses: value.guesses.filter(item => isValidGuess(item) && (!item.date || item.date === date)),
+    // A guess belongs to a puzzle only when it carries that exact puzzle date.
+    // This prevents old shared-history entries from blocking guesses in other dates.
+    guesses: value.guesses.filter(item => isValidGuess(item) && item.date === date),
     won: value.won === true
   };
 }
 
 function dateGameKey(date) {
-  return "ctx-ar-game-v4:" + date;
+  return "ctx-ar-game-v5:" + date;
 }
 
 const today = getRiyadhDate();
@@ -82,8 +83,17 @@ function loadGame(date) {
   const isolated = readStoredJson(dateGameKey(date), null);
   if (isolated?.date === date) return cleanGame(isolated, date);
 
-  // Only migrate legacy history for today. Older shared maps may contain
-  // guesses written under the wrong date by previous versions.
+  // Safely migrate the previous date-keyed format, but keep only guesses
+  // explicitly tagged with this exact date.
+  const previousVersion = readStoredJson("ctx-ar-game-v4:" + date, null);
+  if (previousVersion?.date === date) {
+    const migrated = cleanGame(previousVersion, date);
+    storage.set(dateGameKey(date), JSON.stringify(migrated));
+    return migrated;
+  }
+
+  // Only migrate shared legacy history for today. The old day marker is the
+  // only reliable way to assign untagged legacy guesses to a date.
   if (date === today) {
     const saved = games[date];
     if (saved?.date === date) {
@@ -99,9 +109,12 @@ function loadGame(date) {
     }
     const oldDay = storage.get("ctx-ar-day");
     if (oldDay === date) {
+      const legacyGuesses = readStoredJson("ctx-ar-history", []);
       const migrated = cleanGame({
         date,
-        guesses: readStoredJson("ctx-ar-history", []),
+        guesses: Array.isArray(legacyGuesses)
+          ? legacyGuesses.map(item => ({ ...item, date }))
+          : [],
         won: false
       }, date);
       storage.set(dateGameKey(date), JSON.stringify(migrated));
@@ -289,9 +302,10 @@ form.addEventListener("submit", async event => {
   const normalized = normalizeWord(word);
   if (!normalized || game.won) return;
 
-  // This game object is already isolated by activeDate. Include legacy guesses
-  // without a date, and use the same canonical normalization as the API.
-  if (game.guesses.some(guess => normalizeWord(guess.word) === normalized)) {
+  // Duplicate checks are strictly scoped to the currently selected puzzle date.
+  if (game.guesses.some(guess =>
+    guess.date === activeDate && normalizeWord(guess.word) === normalized
+  )) {
     message.textContent = "سبق وجرّبت هالكلمة في هذا اللغز. جرّب كلمة ثانية.";
     input.focus();
     return;
