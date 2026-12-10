@@ -28,7 +28,7 @@ function previousDate(date) {
 function normalizeWord(word) {
   return String(word || "").normalize("NFKC")
     .replace(/[ًٌٍَُِّْـٰ]/g, "")
-    .replace(/[أإآ]/g, "ا").replace(/[ؤئ]/g, "ء").replace(/[ة]/g, "ه")
+    .replace(/[أإآ]/g, "ا").replace(/[ة]/g, "ه")
     .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
