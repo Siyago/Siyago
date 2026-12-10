@@ -8,23 +8,26 @@
   <title>سياقو — لعبة تخمين الكلمات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
   <main class="page">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="سياقو - الصفحة الرئيسية">
-        <span class="brand-symbol" aria-hidden="true">س</span>
-        <span>سياقو</span>
-      </a>
-      <div class="daily-label"><span class="daily-dot"></span> لغز اليوم</div>
+      <div class="daily-label"><span class="daily-dot"></span> تحدّي الكلمات اليومي</div>
     </header>
 
     <section class="intro">
+      <a class="brand-mark" href="/" aria-label="سياقو - الصفحة الرئيسية">
+        <span class="brand-orbit" aria-hidden="true"></span>
+        <span class="brand-word">سياقو</span>
+        <span class="brand-spark spark-one" aria-hidden="true">✦</span>
+        <span class="brand-spark spark-two" aria-hidden="true">✧</span>
+      </a>
+      <div class="brand-caption">لعبة المعاني العربية</div>
       <div class="eyebrow"><span id="puzzle-number">لغز اليوم</span><span class="dot-separator">•</span><time id="date"></time></div>
       <h1 id="game-title">اكتشف كلمة اليوم</h1>
-      <p>خمّن أي كلمة. الكلمة السرية مخفية، لكن ترتيب تخمينك يوضح مدى قربك منها.<br class="desktop-only"> كلما كان الرقم أصغر، كنت أقرب إلى الحل.</p>
+      <p>خمّن كلمة، واكتشف مدى قرب معناها من الكلمة السرية.<br class="desktop-only"> كلما اقترب ترتيبك من الصفر، اقتربت من الحل.</p>
     </section>
 
     <section class="play-area" aria-label="منطقة التخمين">
@@ -46,7 +49,10 @@
     <section class="guesses" aria-labelledby="guesses-title">
       <div class="list-heading">
         <div><h2 id="guesses-title">تخميناتك</h2><p>مرتبة من الأقرب إلى الأبعد</p></div>
-        <span id="guess-total" class="guess-total">٠ محاولة</span>
+        <div class="list-actions">
+          <span id="guess-total" class="guess-total">٠ محاولة</span>
+          <button id="reset" class="reset-button" type="button" hidden>مسح المحاولات</button>
+        </div>
       </div>
       <div class="table-card">
         <table>
@@ -67,6 +73,6 @@
     </footer>
     <div class="footer-caption">سياقو · لعبة كلمات عربية</div>
   </main>
-  <script src="/app.js"></script>
+  <script src="/app.js?v=4" defer></script>
 </body>
 </html>
