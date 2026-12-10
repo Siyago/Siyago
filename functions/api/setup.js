@@ -49,9 +49,12 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    await env.DB.prepare(
-      "CREATE TABLE IF NOT EXISTS words (word TEXT PRIMARY KEY, vector TEXT NOT NULL)"
-    ).run();
+    if (offset === 0) {
+      await env.DB.prepare("DROP TABLE IF EXISTS words_gemma2").run();
+      await env.DB.prepare(
+        "CREATE TABLE words_gemma2 (word TEXT PRIMARY KEY, vector TEXT NOT NULL)"
+      ).run();
+    }
 
     const selected = WORDS.slice(offset, offset + limit);
     let processed = 0;
@@ -67,7 +70,7 @@ export async function onRequestPost({ request, env }) {
         throw new Error("استجابة نموذج الكلمات غير مكتملة. أعد المحاولة من نفس موضع البداية.");
       }
       const statements = batch.map((word, index) =>
-        env.DB.prepare("INSERT OR REPLACE INTO words(word, vector) VALUES(?, ?)")
+        env.DB.prepare("INSERT OR REPLACE INTO words_gemma2(word, vector) VALUES(?, ?)")
           .bind(word, encodeVector(output.data[index].embedding))
       );
       await env.DB.batch(statements);
