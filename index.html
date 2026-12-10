@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
   <main class="page">
@@ -28,6 +28,18 @@
       <div class="eyebrow"><span id="puzzle-number">لغز اليوم</span><span class="dot-separator">•</span><time id="date"></time></div>
       <h1 id="game-title">اكتشف كلمة اليوم</h1>
       <p>خمّن كلمة، واكتشف مدى قرب معناها من الكلمة السرية.<br class="desktop-only"> كلما اقترب ترتيبك من الصفر، اقتربت من الحل.</p>
+    </section>
+
+    <section class="puzzle-nav" aria-label="أرشيف الألغاز">
+      <div class="archive-picker">
+        <label for="archive-date">العب لغز بتاريخ</label>
+        <div class="archive-row">
+          <input id="archive-date" type="date" aria-label="اختر تاريخ اللغز">
+          <button id="play-date" type="button">ابدأ</button>
+        </div>
+      </div>
+      <button id="random-puzzle" class="random-button" type="button"><span aria-hidden="true">⤨</span> لغز عشوائي</button>
+      <span id="random-status" class="random-status" hidden>وضع عشوائي</span>
     </section>
 
     <section class="play-area" aria-label="منطقة التخمين">
@@ -73,6 +85,6 @@
     </footer>
     <div class="footer-caption">سياقو · لعبة كلمات عربية</div>
   </main>
-  <script src="/app.js?v=4" defer></script>
+  <script src="/app.js?v=5" defer></script>
 </body>
 </html>
