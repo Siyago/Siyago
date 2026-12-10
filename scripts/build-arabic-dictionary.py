@@ -3,6 +3,7 @@
 The rebuild keeps one canonical entry per spelling-equivalence key and rebuilds the daily pool from the curated seed."""
 from __future__ import annotations
 
+import csv
 import gzip
 import json
 import re
@@ -14,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "words.json"
 WORDNET_URL = "https://raw.githubusercontent.com/Salah-Sal/arabic-wordnet-v4/main/output/awn4.xml.gz"
+SHIBERU_URL = "https://shiberu.app/ar-frequency-latest.tsv"
 WIKIDATA_LEMMAS_URL = "https://raw.githubusercontent.com/Luraty/language-packs/main/languages/ar/out/lemmas.tsv"
 
 STOPWORDS = set("""
@@ -106,6 +108,25 @@ def main() -> None:
                         sense_count_by_word[raw] = max(sense_count_by_word.get(raw, 0), sense_count)
                 element.clear()
 
+    # Shiberu publishes a 50,000-entry MSA dictionary-form frequency list.
+    # It excludes personal names and blends web, forums, subtitles and captions.
+    temp_shiberu = ROOT / "shiberu-frequency.tsv"
+    shiberu_rows: list[str] = []
+    used_shiberu = False
+    try:
+        download(SHIBERU_URL, temp_shiberu)
+        with temp_shiberu.open(encoding="utf-8-sig", newline="") as source:
+            reader = csv.DictReader(source, delimiter="\\t")
+            for row in reader:
+                raw = strip_diacritics(row.get("lemma", ""))
+                key = normalize(raw)
+                if is_single_arabic_word(raw) and len(raw) >= 3 and key not in STOPWORDS and key not in PROPER_KEYS:
+                    shiberu_rows.append(raw)
+        used_shiberu = bool(shiberu_rows)
+        print(f"Shiberu dictionary forms loaded: {len(shiberu_rows)}")
+    except Exception as error:
+        print(f"Shiberu list unavailable; using WordNet daily candidates: {error}")
+
     # Preserve distinct dictionary spellings in storage. Normalization is for guesses only.
     words: list[str] = []
     seen_exact: set[str] = set()
@@ -140,6 +161,16 @@ def main() -> None:
             canonical_by_key[key] = raw
             added += 1
 
+    shiberu_added = 0
+    for raw in shiberu_rows:
+        key = normalize(raw)
+        if key not in seen_normalized and len(words) < 50000:
+            words.append(raw)
+            seen_exact.add(raw)
+            seen_normalized.add(key)
+            canonical_by_key[key] = raw
+            shiberu_added += 1
+
     starter_count = int(current.get("starterWordCount", min(4675, len(current.get("words", [])))))
     starter_keys = {normalize(word) for word in current.get("words", [])[:starter_count]}
 
@@ -159,23 +190,25 @@ def main() -> None:
             daily.append(canonical)
             daily_seen.add(key)
 
-    # Build the rest of the daily pool from single-word WordNet entries with
-    # multiple senses first. This avoids turning a newswire frequency list into
-    # the game's daily answer source.
-    daily_candidates = []
-    for raw, pos_set in pos_by_word.items():
+    if used_shiberu:
+        # Shiberu's list is already ranked by frequency and contains dictionary forms.
+        daily_candidates = shiberu_rows
+    else:
+        # Fallback: prioritize WordNet entries with multiple senses.
+        daily_candidates = [
+            raw for raw, pos_set in sorted(
+                pos_by_word.items(),
+                key=lambda item: (-sense_count_by_word.get(item[0], 0), len(item[0]), item[0])
+            )
+            if pos_set & {"n", "v", "a", "s"}
+        ]
+
+    for raw in daily_candidates:
         key = normalize(raw)
         if key in daily_seen or key in starter_keys or key in STOPWORDS or key in PROPER_KEYS or len(raw) < 3 or len(raw) > 12:
             continue
-        if not (pos_set & {"n", "v", "a", "s"}):
-            continue
-        daily_candidates.append((sense_count_by_word.get(raw, 0), raw))
-
-    daily_candidates.sort(key=lambda item: (-item[0], len(item[1]), item[1]))
-    for _, raw in daily_candidates:
-        key = normalize(raw)
         canonical = canonical_by_key.get(key)
-        if canonical and key not in daily_seen:
+        if canonical:
             daily.append(canonical)
             daily_seen.add(key)
             if len(daily) >= 5000:
@@ -185,17 +218,20 @@ def main() -> None:
         raise RuntimeError("The rebuilt daily pool unexpectedly lost existing entries.")
 
     current.update({
-        "source": "Project starter vocabulary, Arabic WordNet 4.1, Leipzig Arabic MSA frequency data, and Wikidata Arabic Lexemes.",
-        "attribution": "Arabic WordNet by Salah Abdo, derived from Open English WordNet and Princeton WordNet, CC BY 4.0; Leipzig Arabic MSA frequency data via Luraty language-packs, CC BY 4.0; Wikidata Arabic Lexemes via Luraty language-packs, CC0 1.0.",
-        "license": "CC BY 4.0",
-        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Added Wikidata MSA lemmas only when supported by at least two distinct inflected forms. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. The daily pool remains based on the starter set and WordNet entries, not Wikidata form mappings.",
+        "source": "Project starter vocabulary, Arabic WordNet 4.1, Wikidata Arabic Lexemes, Leipzig source attribution, and the Shiberu Arabic MSA frequency list when available.",
+        "attribution": "Arabic WordNet by Salah Abdo, derived from Open English WordNet and Princeton WordNet, CC BY 4.0; Wikidata Arabic Lexemes via Luraty language-packs, CC0 1.0; original starter frequency data from Leipzig Corpora Collection via Luraty language-packs, CC BY 4.0; Shiberu Arabic Word Frequency List 2026 by Shiberu, CC BY-SA 4.0 when downloaded successfully.",
+        "license": "CC BY-SA 4.0" if used_shiberu else "CC BY 4.0",
+        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Added Wikidata MSA lemmas only when supported by at least two distinct inflected forms. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. When available, the daily pool uses Shiberu dictionary forms ranked by frequency, excluding the original newswire seed; otherwise it falls back to WordNet lexical entries.",
         "sourceUrl": "https://github.com/Salah-Sal/arabic-wordnet-v4",
         "corpusUrl": "https://github.com/Luraty/language-packs",
         "wikidataLexemesUrl": "https://github.com/Luraty/language-packs/blob/main/languages/ar/SOURCES.md",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/" if used_shiberu else "https://creativecommons.org/licenses/by/4.0/",
         "wordnetUrl": "https://github.com/Salah-Sal/arabic-wordnet-v4",
         "wordnetLicense": "CC BY 4.0",
         "wordnetAttribution": "Salah Abdo, Arabic WordNet 4.1; derived from Open English WordNet and Princeton WordNet.",
+        "shiberuUrl": "https://shiberu.app/arabic-frequency-list",
+        "shiberuLicense": "CC BY-SA 4.0" if used_shiberu else None,
+        "shiberuAttribution": "Shiberu Arabic Word Frequency List 2026 by Shiberu, licensed under CC BY-SA 4.0." if used_shiberu else None,
         "starterWordCount": starter_count,
         "words": words,
         "dailyWords": daily,
@@ -204,9 +240,10 @@ def main() -> None:
     DATA_FILE.write_text(json.dumps(current, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     temp_xml.unlink(missing_ok=True)
     temp_lemmas.unlink(missing_ok=True)
-    print(f"Dictionary words: {len(words)} (added {added + wikidata_added}; Wikidata lemmas: {wikidata_added})")
+    temp_shiberu.unlink(missing_ok=True)
+    print(f"Dictionary words: {len(words)} (WordNet: {added}; Wikidata: {wikidata_added}; Shiberu: {shiberu_added})")
     print(f"Daily candidates: {len(daily)}")
-    print("Distinct canonical spellings are retained; the daily pool is selected from WordNet, not newswire frequency.")
+    print("Distinct canonical spellings are retained; daily words use the ranked MSA dictionary list when available.")
 
 if __name__ == "__main__":
     main()
