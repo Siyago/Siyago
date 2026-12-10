@@ -154,14 +154,9 @@ async function buildPuzzle(env, date) {
   const dailyWords = getDailyWords();
   if (!dailyWords.length) throw new Error("قائمة كلمات الألغاز اليومية فارغة.");
 
-  const shardResult = await env.DB.prepare(
-    "SELECT COUNT(*) AS shards, COALESCE(SUM(word_count), 0) AS total FROM words_gemma2_shards"
-  ).first();
-  const shardCount = Number(shardResult?.shards || 0);
-  const total = Number(shardResult?.total || 0);
-  if (total !== EXPECTED_WORD_COUNT) {
-    throw new Error("محرك التشابه الجديد قيد التجهيز (" + total + " من " + EXPECTED_WORD_COUNT + "). أعد المحاولة بعد اكتمال القاموس.");
-  }
+  if (!env.DICTIONARY) throw new Error("تخزين القاموس R2 غير مربوط. أضف binding باسم DICTIONARY.");
+  const shardCount = Math.ceil(EXPECTED_WORD_COUNT / 256);
+  const total = EXPECTED_WORD_COUNT;
 
   const targetWord = selectDailyAnswer(dailyWords, date, env.SETUP_KEY);
   const targetEmbedding = await env.AI.run(MODEL, {
@@ -176,13 +171,19 @@ async function buildPuzzle(env, date) {
   const ranked = [];
   const SHARDS_PER_READ = 4;
   for (let firstShard = 0; firstShard < shardCount; firstShard += SHARDS_PER_READ) {
-    const page = await env.DB.prepare(
-      "SELECT shard_id, payload FROM words_gemma2_shards WHERE shard_id >= ? AND shard_id < ? ORDER BY shard_id"
-    ).bind(firstShard, firstShard + SHARDS_PER_READ).all();
-
-    for (const row of page.results || []) {
+    const shardIds = Array.from(
+      { length: Math.min(SHARDS_PER_READ, shardCount - firstShard) },
+      (_, index) => firstShard + index
+    );
+    const objects = await Promise.all(shardIds.map(shardId => {
+      const key = "embeddings/" + String(shardId).padStart(6, "0") + ".json";
+      return env.DICTIONARY.get(key);
+    }));
+    for (let index = 0; index < objects.length; index++) {
+      const object = objects[index];
+      if (!object) throw new Error("جزء من قاموس الكلمات غير موجود في R2. أعد تجهيز القاموس.");
       let entries;
-      try { entries = JSON.parse(row.payload); }
+      try { entries = JSON.parse(await object.text()); }
       catch { throw new Error("تعذر قراءة جزء من قاموس الكلمات."); }
       if (!Array.isArray(entries)) throw new Error("بيانات جزء القاموس غير صالحة.");
       for (const entry of entries) {
