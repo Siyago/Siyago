@@ -84,8 +84,8 @@ function rankLabel(rank) {
 }
 
 function rankClass(rank) {
-  if (rank <= 10) return "rank-hot";
-  if (rank <= 100) return "rank-warm";
+  if (rank <= 300) return "rank-hot";
+  if (rank <= 1500) return "rank-warm";
   return "rank-cold";
 }
 
@@ -115,7 +115,7 @@ function render() {
     meter.setAttribute("role", "img");
     meter.setAttribute("aria-label", "درجة القرب " + item.score + " بالمئة");
     const fill = document.createElement("span");
-    fill.className = "meter-fill";
+    fill.className = "meter-fill " + rankClass(item.rank);
     fill.style.width = Math.max(0, Math.min(100, item.score)) + "%";
     meter.append(fill);
     proximityCell.append(score, meter);
