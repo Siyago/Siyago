@@ -69,10 +69,8 @@ function cleanGame(value, date) {
 }
 
 const today = getRiyadhDate();
-const games = readStoredJson(storageKey, {});
-if (!games || typeof games !== "object" || Array.isArray(games)) {
-  Object.keys(games || {}).forEach(key => delete games[key]);
-}
+let games = readStoredJson(storageKey, {});
+if (!games || typeof games !== "object" || Array.isArray(games)) games = {};
 const legacyGame = readStoredJson(legacyGameKey, null);
 if (legacyGame?.date && !games[legacyGame.date]) {
   games[legacyGame.date] = cleanGame(legacyGame, legacyGame.date);
