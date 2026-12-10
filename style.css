@@ -115,3 +115,91 @@ td { height:54px; border-top:1px solid rgba(151,178,207,.12); }
   .rank-cell { width:40%; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+
+
+/* Dated puzzle archive */
+.puzzle-nav {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:10px;
+  margin:0 0 13px;
+  padding:12px;
+  border:1px solid rgba(139,178,205,.16);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(18,38,58,.78),rgba(12,27,44,.78));
+}
+.archive-picker { min-width:0; }
+.archive-picker label {
+  display:block;
+  margin:0 0 7px;
+  color:#9fb4c8;
+  font-size:10px;
+  font-weight:700;
+}
+.archive-row { display:flex; gap:7px; }
+#archive-date {
+  min-width:0;
+  width:100%;
+  height:39px;
+  border:1px solid rgba(135,169,196,.25);
+  border-radius:8px;
+  padding:0 9px;
+  background:#0a1929;
+  color:#e5f0f8;
+  color-scheme:dark;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+}
+#archive-date:focus { outline:1px solid rgba(66,213,178,.65); border-color:#42d5b2; }
+#play-date,.random-button {
+  height:39px;
+  border:1px solid rgba(61,211,174,.27);
+  border-radius:8px;
+  padding:0 13px;
+  background:rgba(37,153,127,.13);
+  color:#8debd2;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+#play-date:hover,.random-button:hover {
+  border-color:rgba(74,229,190,.58);
+  background:rgba(37,153,127,.22);
+}
+#play-date:active,.random-button:active { transform:scale(.97); }
+.random-button { align-self:end; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.random-button span { font-size:18px; line-height:1; }
+.random-status {
+  grid-column:1/-1;
+  color:#7edfc6;
+  font-size:10px;
+  text-align:center;
+}
+.random-status[hidden] { display:none; }
+
+/* A brighter, more distinctive Amiri wordmark while preserving its orbit */
+.brand-word {
+  font-weight:700;
+  -webkit-text-stroke:.35px rgba(221,255,247,.42);
+  background:linear-gradient(180deg,#ffffff 4%,#e5fff8 29%,#a4f3df 59%,#56d7b8 88%,#baf9e9 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 1px rgba(255,255,255,.12)) drop-shadow(0 7px 18px rgba(53,214,173,.25)) drop-shadow(0 0 34px rgba(53,214,173,.12));
+  letter-spacing:1.3px;
+}
+.brand-orbit {
+  border-color:rgba(104,238,205,.31);
+  box-shadow:0 0 38px rgba(40,201,166,.12),inset 0 0 26px rgba(40,201,166,.055);
+}
+.brand-spark { color:#c0ffed; text-shadow:0 0 8px rgba(117,255,222,.95),0 0 22px rgba(53,214,173,.7); }
+
+@media (max-width:480px) {
+  .puzzle-nav { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:10px; }
+  .archive-row { gap:5px; }
+  #play-date,.random-button { padding:0 9px; font-size:10px; }
+  #archive-date { padding:0 6px; font-size:11px; }
+}
