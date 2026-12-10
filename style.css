@@ -73,6 +73,7 @@ td { height:54px; border-top:1px solid rgba(151,178,207,.12); }
 .guess-word { color:#f1f5fa; font-size:14px; font-weight:600; overflow-wrap:anywhere; }
 .rank-cell { width:39%; text-align:left; }
 .rank-cell .meter { display:block; width:min(100%,160px); height:6px; margin-top:7px; }
+.score-label { display:inline-block; margin-top:5px; color:#c5d5e9; direction:ltr; font-family:Arial,sans-serif; font-size:10px; font-variant-numeric:tabular-nums; }
 .rank-pill { display:inline-block; min-width:62px; border:1px solid transparent; border-radius:7px; padding:4px 8px; direction:ltr; font-family:Arial,sans-serif; font-size:12px; font-weight:700; text-align:center; }
 .rank-hot { background:rgba(24,151,117,.2); border-color:rgba(53,214,173,.2); color:#65e4c1; }
 .rank-warm { background:rgba(190,127,42,.18); border-color:rgba(240,173,78,.2); color:#ffc46d; }
