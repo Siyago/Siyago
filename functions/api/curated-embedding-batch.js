@@ -35,9 +35,15 @@ function getWords() {
 }
 
 export async function onRequestGet({ request, env }) {
-  const supplied = request.headers.get("x-setup-key");
-  if (!env.SETUP_KEY || supplied !== env.SETUP_KEY) {
-    return Response.json({ error: "غير مصرح." }, { status: 401 });
+  const supplied = (request.headers.get("x-setup-key") || "").trim();
+  const configured = String(env.SETUP_KEY || "").trim();
+  if (!configured) {
+    return Response.json({
+      error: "إعداد SETUP_KEY غير موجود في بيئة Preview لدى Cloudflare Pages."
+    }, { status: 503 });
+  }
+  if (!supplied || supplied !== configured) {
+    return Response.json({ error: "المفتاح غير صحيح." }, { status: 401 });
   }
   if (!env.AI) {
     return Response.json({ error: "ربط Workers AI غير موجود." }, { status: 503 });
