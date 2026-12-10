@@ -125,7 +125,8 @@ async function buildPuzzle(env, date) {
     targetWord: targetRow.word,
     targetVector,
     ranked,
-    rankByWord
+    rankByWord,
+    rankByExactWord
   };
 }
 
