@@ -76,7 +76,7 @@ async function buildPuzzle(env, date) {
   const total = Number(countResult?.total || 0);
   if (!total) throw new Error("قاموس اللعبة غير مجهز. جهّز الكلمات أولاً.");
 
-  const dailyWords = [...new Set((WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words).map(normalize).filter(Boolean))];
+  const dailyWords = [...new Set((WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words).map(word => String(word || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").trim()).filter(Boolean))];
   if (!env.SETUP_KEY) throw new Error("مفتاح SETUP_KEY غير مضبوط في إعدادات المشروع.");
   const targetWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
   const targetRow = await env.DB.prepare(
@@ -102,7 +102,11 @@ async function buildPuzzle(env, date) {
   });
 
   const rankByWord = new Map();
-  ranked.forEach((item, index) => rankByWord.set(normalize(item.word), index + 1));
+  ranked.forEach((item, index) => {
+    const key = normalize(item.word);
+    const rank = index + 1;
+    if (!rankByWord.has(key) || rank < rankByWord.get(key)) rankByWord.set(key, rank);
+  });
   return {
     date,
     targetWord: targetRow.word,
