@@ -1,11 +1,11 @@
 {
   "schema": "siyago-curated-vocabulary-v2",
   "language": "ar",
-  "status": "10029-candidate-words; 1667 have explicit editorial links; remainder are ranked by the existing embedding engine",
-  "source_note": "قائمة المرشحين مأخوذة من مفردات سياقو الحالية بعد إزالة التكرار الإملائي والكلمات ذات الحرفين؛ الروابط التحريرية أضيفت بشكل مستقل في curated-context-seeds-v2.json. هذا الملف لا يدّعي أن كل كلمة راجعت يدوياً.",
-  "word_count": 10041,
-  "unique_normalized_count": 10041,
-  "editorial_linked_count": 910,
+  "status": "10798-candidate-words; 1667 have explicit editorial links; remainder are ranked by the existing embedding engine",
+  "source_note": "قائمة المرشحين مبنية على مفردات سياقو الحالية بعد إزالة التكرار الإملائي والكلمات ذات الحرفين، مع ضم كل كلمات العلاقات التحريرية المضافة يدوياً. الروابط التحريرية موجودة لـ1667 كلمة؛ الكلمات الأخرى مرشحة للترتيب بمحرك التضمين الحالي ولا ندعي مراجعتها يدوياً.",
+  "word_count": 10797,
+  "unique_normalized_count": 10797,
+  "editorial_linked_count": 1666,
   "model_ranked_count": 9131,
   "words": [
     {
@@ -65198,6 +65198,7904 @@
       ],
       "seed_positions": {
         "أرز": 8
+      }
+    },
+    {
+      "word": "هيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي",
+        "قهوة"
+      ],
+      "seed_positions": {
+        "شاي": 6,
+        "قهوة": 7
+      }
+    },
+    {
+      "word": "ماء ساخن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 8
+      }
+    },
+    {
+      "word": "كعك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي",
+        "عيد",
+        "خباز"
+      ],
+      "seed_positions": {
+        "شاي": 13,
+        "عيد": 8,
+        "خباز": 18
+      }
+    },
+    {
+      "word": "استكانة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 14
+      }
+    },
+    {
+      "word": "شاي أحمر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 15
+      }
+    },
+    {
+      "word": "شاي أخضر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 16
+      }
+    },
+    {
+      "word": "ورق الشاي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 17
+      }
+    },
+    {
+      "word": "مصفاة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 18
+      }
+    },
+    {
+      "word": "صينية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي",
+        "خباز"
+      ],
+      "seed_positions": {
+        "شاي": 19,
+        "خباز": 11
+      }
+    },
+    {
+      "word": "صب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي",
+        "قهوة"
+      ],
+      "seed_positions": {
+        "شاي": 20,
+        "قهوة": 11
+      }
+    },
+    {
+      "word": "رشفة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 21
+      }
+    },
+    {
+      "word": "منقوع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 22
+      }
+    },
+    {
+      "word": "استراحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي",
+        "وقت"
+      ],
+      "seed_positions": {
+        "شاي": 26,
+        "وقت": 21
+      }
+    },
+    {
+      "word": "مجلس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي",
+        "صديق"
+      ],
+      "seed_positions": {
+        "شاي": 27,
+        "صديق": 24
+      }
+    },
+    {
+      "word": "ترمس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شاي"
+      ],
+      "seed_positions": {
+        "شاي": 28
+      }
+    },
+    {
+      "word": "بن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 1
+      }
+    },
+    {
+      "word": "دلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 3
+      }
+    },
+    {
+      "word": "تحميص",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 5
+      }
+    },
+    {
+      "word": "طحن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 6
+      }
+    },
+    {
+      "word": "غلي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 10
+      }
+    },
+    {
+      "word": "رغوة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 12
+      }
+    },
+    {
+      "word": "قهوة عربية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 13
+      }
+    },
+    {
+      "word": "قهوة تركية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 14
+      }
+    },
+    {
+      "word": "إسبريسو",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 15
+      }
+    },
+    {
+      "word": "لاتيه",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 16
+      }
+    },
+    {
+      "word": "كابتشينو",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 17
+      }
+    },
+    {
+      "word": "بارستا",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 19
+      }
+    },
+    {
+      "word": "مطحنة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 26
+      }
+    },
+    {
+      "word": "فلتر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 27
+      }
+    },
+    {
+      "word": "مكبس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 28
+      }
+    },
+    {
+      "word": "سيروب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 29
+      }
+    },
+    {
+      "word": "كافيين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قهوة"
+      ],
+      "seed_positions": {
+        "قهوة": 30
+      }
+    },
+    {
+      "word": "غيوم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر",
+        "شتاء",
+        "خريف"
+      ],
+      "seed_positions": {
+        "مطر": 2,
+        "شتاء": 11,
+        "خريف": 9
+      }
+    },
+    {
+      "word": "معطف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر",
+        "ثلج",
+        "ملابس",
+        "شتاء"
+      ],
+      "seed_positions": {
+        "مطر": 9,
+        "ثلج": 23,
+        "ملابس": 8,
+        "شتاء": 4
+      }
+    },
+    {
+      "word": "شارع مبلل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 10
+      }
+    },
+    {
+      "word": "سيول",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 12
+      }
+    },
+    {
+      "word": "منخفض جوي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 15
+      }
+    },
+    {
+      "word": "نشرة جوية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 17
+      }
+    },
+    {
+      "word": "رائحة التراب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 18
+      }
+    },
+    {
+      "word": "قطرات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 19
+      }
+    },
+    {
+      "word": "مزراب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 22
+      }
+    },
+    {
+      "word": "سحابة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 29
+      }
+    },
+    {
+      "word": "استسقاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطر"
+      ],
+      "seed_positions": {
+        "مطر": 30
+      }
+    },
+    {
+      "word": "مد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 4
+      }
+    },
+    {
+      "word": "مرجان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحر",
+        "سمك"
+      ],
+      "seed_positions": {
+        "بحر": 13,
+        "سمك": 15
+      }
+    },
+    {
+      "word": "لؤلؤ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 15
+      }
+    },
+    {
+      "word": "شاطئ رملي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 19
+      }
+    },
+    {
+      "word": "ماء مالح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 20
+      }
+    },
+    {
+      "word": "قنديل البحر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحر"
+      ],
+      "seed_positions": {
+        "بحر": 29
+      }
+    },
+    {
+      "word": "نورس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحر",
+        "طائر"
+      ],
+      "seed_positions": {
+        "بحر": 30,
+        "طائر": 17
+      }
+    },
+    {
+      "word": "طالبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 2
+      }
+    },
+    {
+      "word": "معلمة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 4
+      }
+    },
+    {
+      "word": "صف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 7
+      }
+    },
+    {
+      "word": "سبورة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة",
+        "قلم",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 8,
+        "قلم": 22,
+        "معلم": 5
+      }
+    },
+    {
+      "word": "طباشير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة",
+        "معلم"
+      ],
+      "seed_positions": {
+        "مدرسة": 9,
+        "معلم": 6
+      }
+    },
+    {
+      "word": "فسحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 16
+      }
+    },
+    {
+      "word": "إذاعة مدرسية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 26
+      }
+    },
+    {
+      "word": "زي مدرسي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 28
+      }
+    },
+    {
+      "word": "مقصف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 29
+      }
+    },
+    {
+      "word": "رحلة مدرسية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مدرسة"
+      ],
+      "seed_positions": {
+        "مدرسة": 30
+      }
+    },
+    {
+      "word": "ممرضة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مستشفى",
+        "ممرض"
+      ],
+      "seed_positions": {
+        "مستشفى": 4,
+        "ممرض": 19
+      }
+    },
+    {
+      "word": "مريضة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 6
+      }
+    },
+    {
+      "word": "تخدير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 14
+      }
+    },
+    {
+      "word": "ضماد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مستشفى",
+        "طبيب",
+        "ممرض"
+      ],
+      "seed_positions": {
+        "مستشفى": 24,
+        "طبيب": 27,
+        "ممرض": 4
+      }
+    },
+    {
+      "word": "حقنة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مستشفى",
+        "ممرض"
+      ],
+      "seed_positions": {
+        "مستشفى": 25,
+        "ممرض": 3
+      }
+    },
+    {
+      "word": "ملف طبي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مستشفى"
+      ],
+      "seed_positions": {
+        "مستشفى": 29
+      }
+    },
+    {
+      "word": "تعاف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مستشفى",
+        "طبيب"
+      ],
+      "seed_positions": {
+        "مستشفى": 30,
+        "طبيب": 28
+      }
+    },
+    {
+      "word": "ناقل حركة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 10
+      }
+    },
+    {
+      "word": "بوق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 15
+      }
+    },
+    {
+      "word": "حزام أمان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 17
+      }
+    },
+    {
+      "word": "وسادة هوائية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 18
+      }
+    },
+    {
+      "word": "مساحات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 20
+      }
+    },
+    {
+      "word": "راديتر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سيارة"
+      ],
+      "seed_positions": {
+        "سيارة": 22
+      }
+    },
+    {
+      "word": "ميكانيكي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سيارة",
+        "مهندس"
+      ],
+      "seed_positions": {
+        "سيارة": 25,
+        "مهندس": 11
+      }
+    },
+    {
+      "word": "جواز سفر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 3
+      }
+    },
+    {
+      "word": "صعود",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 8
+      }
+    },
+    {
+      "word": "حقائب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 10
+      }
+    },
+    {
+      "word": "حقيبة سفر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 11
+      }
+    },
+    {
+      "word": "جمارك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 12
+      }
+    },
+    {
+      "word": "جوازات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 13
+      }
+    },
+    {
+      "word": "ترانزيت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 21
+      }
+    },
+    {
+      "word": "رحالة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر"
+      ],
+      "seed_positions": {
+        "سفر": 27
+      }
+    },
+    {
+      "word": "تخييم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سفر",
+        "صحراء"
+      ],
+      "seed_positions": {
+        "سفر": 28,
+        "صحراء": 28
+      }
+    },
+    {
+      "word": "خميرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز",
+        "خباز"
+      ],
+      "seed_positions": {
+        "خبز": 4,
+        "خباز": 6
+      }
+    },
+    {
+      "word": "عجن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز",
+        "خباز"
+      ],
+      "seed_positions": {
+        "خبز": 7,
+        "خباز": 7
+      }
+    },
+    {
+      "word": "تخمير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 8
+      }
+    },
+    {
+      "word": "مخبز",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز",
+        "خباز"
+      ],
+      "seed_positions": {
+        "خبز": 11,
+        "خباز": 1
+      }
+    },
+    {
+      "word": "صمون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 14
+      }
+    },
+    {
+      "word": "توست",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 15
+      }
+    },
+    {
+      "word": "صامولي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 16
+      }
+    },
+    {
+      "word": "مناقيش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز",
+        "خباز"
+      ],
+      "seed_positions": {
+        "خبز": 18,
+        "خباز": 14
+      }
+    },
+    {
+      "word": "خبز عربي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 19
+      }
+    },
+    {
+      "word": "خبز بر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 20
+      }
+    },
+    {
+      "word": "لبابة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 22
+      }
+    },
+    {
+      "word": "تحمير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 23
+      }
+    },
+    {
+      "word": "ساندويتش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز",
+        "جبن"
+      ],
+      "seed_positions": {
+        "خبز": 25,
+        "جبن": 11
+      }
+    },
+    {
+      "word": "سلة خبز",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خبز"
+      ],
+      "seed_positions": {
+        "خبز": 30
+      }
+    },
+    {
+      "word": "لب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تفاح",
+        "موز",
+        "برتقال"
+      ],
+      "seed_positions": {
+        "تفاح": 6,
+        "موز": 3,
+        "برتقال": 4
+      }
+    },
+    {
+      "word": "خل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 8
+      }
+    },
+    {
+      "word": "سلطة فواكه",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 11
+      }
+    },
+    {
+      "word": "مقرمش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 17
+      }
+    },
+    {
+      "word": "تفاح أخضر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 26
+      }
+    },
+    {
+      "word": "تفاح أحمر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 27
+      }
+    },
+    {
+      "word": "وجبة خفيفة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تفاح"
+      ],
+      "seed_positions": {
+        "تفاح": 29
+      }
+    },
+    {
+      "word": "إنترنت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "هاتف",
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "هاتف": 14,
+        "حاسوب": 14
+      }
+    },
+    {
+      "word": "جهات اتصال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 18
+      }
+    },
+    {
+      "word": "جراب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 24
+      }
+    },
+    {
+      "word": "حافظة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 25
+      }
+    },
+    {
+      "word": "مكبر صوت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 27
+      }
+    },
+    {
+      "word": "لقطة شاشة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "هاتف"
+      ],
+      "seed_positions": {
+        "هاتف": 28
+      }
+    },
+    {
+      "word": "قرص صلب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 3
+      }
+    },
+    {
+      "word": "لوحة مفاتيح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 4
+      }
+    },
+    {
+      "word": "نظام تشغيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 7
+      }
+    },
+    {
+      "word": "مجلد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب",
+        "كتاب"
+      ],
+      "seed_positions": {
+        "حاسوب": 11,
+        "كتاب": 20
+      }
+    },
+    {
+      "word": "معالج رسوميات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 17
+      }
+    },
+    {
+      "word": "ذاكرة عشوائية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 19
+      }
+    },
+    {
+      "word": "نسخ احتياطي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 21
+      }
+    },
+    {
+      "word": "ماسح ضوئي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 29
+      }
+    },
+    {
+      "word": "حاسوب محمول",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حاسوب"
+      ],
+      "seed_positions": {
+        "حاسوب": 30
+      }
+    },
+    {
+      "word": "فهرس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 7
+      }
+    },
+    {
+      "word": "مقدمة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 10
+      }
+    },
+    {
+      "word": "خاتمة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 11
+      }
+    },
+    {
+      "word": "ناشر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 12
+      }
+    },
+    {
+      "word": "مطبعة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 13
+      }
+    },
+    {
+      "word": "رف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب",
+        "مطبخ",
+        "غرفة",
+        "سوق",
+        "ثلاجة"
+      ],
+      "seed_positions": {
+        "كتاب": 23,
+        "مطبخ": 22,
+        "غرفة": 24,
+        "سوق": 23,
+        "ثلاجة": 6
+      }
+    },
+    {
+      "word": "استعارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 24
+      }
+    },
+    {
+      "word": "إعارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 25
+      }
+    },
+    {
+      "word": "تلخيص",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 26
+      }
+    },
+    {
+      "word": "مخطوط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كتاب"
+      ],
+      "seed_positions": {
+        "كتاب": 30
+      }
+    },
+    {
+      "word": "سن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 2
+      }
+    },
+    {
+      "word": "جسم القلم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 4
+      }
+    },
+    {
+      "word": "خط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 6,
+        "رسم": 15
+      }
+    },
+    {
+      "word": "ممحاة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 11,
+        "رسم": 25
+      }
+    },
+    {
+      "word": "براية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم",
+        "رسم"
+      ],
+      "seed_positions": {
+        "قلم": 12,
+        "رسم": 26
+      }
+    },
+    {
+      "word": "قلم حبر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 14
+      }
+    },
+    {
+      "word": "قلم جاف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 15
+      }
+    },
+    {
+      "word": "قلم رصاص",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 16
+      }
+    },
+    {
+      "word": "قلم تلوين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 17
+      }
+    },
+    {
+      "word": "ماركر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 18
+      }
+    },
+    {
+      "word": "مصحح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 19
+      }
+    },
+    {
+      "word": "مسطرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 20
+      }
+    },
+    {
+      "word": "مقلمة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 21
+      }
+    },
+    {
+      "word": "إملاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 26
+      }
+    },
+    {
+      "word": "خطاط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 27
+      }
+    },
+    {
+      "word": "حبر أزرق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 29
+      }
+    },
+    {
+      "word": "حبر أسود",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قلم"
+      ],
+      "seed_positions": {
+        "قلم": 30
+      }
+    },
+    {
+      "word": "صافرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 9
+      }
+    },
+    {
+      "word": "تسديد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 16
+      }
+    },
+    {
+      "word": "ركنية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 18
+      }
+    },
+    {
+      "word": "دفاع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 20
+      }
+    },
+    {
+      "word": "شوط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 23
+      }
+    },
+    {
+      "word": "كرة قدم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 27
+      }
+    },
+    {
+      "word": "كرة سلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 28
+      }
+    },
+    {
+      "word": "كرة طائرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 29
+      }
+    },
+    {
+      "word": "صافرة البداية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كرة"
+      ],
+      "seed_positions": {
+        "كرة": 30
+      }
+    },
+    {
+      "word": "سباحة حرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 4
+      }
+    },
+    {
+      "word": "فراشة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة",
+        "حديقة"
+      ],
+      "seed_positions": {
+        "سباحة": 7,
+        "حديقة": 23
+      }
+    },
+    {
+      "word": "نظارة سباحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 10
+      }
+    },
+    {
+      "word": "عوامة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 13
+      }
+    },
+    {
+      "word": "لوح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة",
+        "نجار"
+      ],
+      "seed_positions": {
+        "سباحة": 17,
+        "نجار": 16
+      }
+    },
+    {
+      "word": "زعانف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة",
+        "سمك",
+        "دلفين"
+      ],
+      "seed_positions": {
+        "سباحة": 18,
+        "سمك": 6,
+        "دلفين": 2
+      }
+    },
+    {
+      "word": "تنفس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة",
+        "دلفين"
+      ],
+      "seed_positions": {
+        "سباحة": 19,
+        "دلفين": 15
+      }
+    },
+    {
+      "word": "بدلة سباحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 28
+      }
+    },
+    {
+      "word": "كلور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 29
+      }
+    },
+    {
+      "word": "مسبح أولمبي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سباحة"
+      ],
+      "seed_positions": {
+        "سباحة": 30
+      }
+    },
+    {
+      "word": "شفاط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 7
+      }
+    },
+    {
+      "word": "لوح تقطيع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 11,
+        "طباخ": 9
+      }
+    },
+    {
+      "word": "مغرفة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطبخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 14
+      }
+    },
+    {
+      "word": "بهارات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مطبخ",
+        "طباخ"
+      ],
+      "seed_positions": {
+        "مطبخ": 23,
+        "طباخ": 13
+      }
+    },
+    {
+      "word": "دولاب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غرفة",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "غرفة": 7,
+        "ملابس": 21
+      }
+    },
+    {
+      "word": "مقبس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غرفة"
+      ],
+      "seed_positions": {
+        "غرفة": 27
+      }
+    },
+    {
+      "word": "شتلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة",
+        "شجرة"
+      ],
+      "seed_positions": {
+        "حديقة": 11,
+        "شجرة": 9
+      }
+    },
+    {
+      "word": "ساقية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة",
+        "مزارع"
+      ],
+      "seed_positions": {
+        "حديقة": 12,
+        "مزارع": 18
+      }
+    },
+    {
+      "word": "ري",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة",
+        "نهر",
+        "شجرة",
+        "مزارع"
+      ],
+      "seed_positions": {
+        "حديقة": 14,
+        "نهر": 14,
+        "شجرة": 11,
+        "مزارع": 6
+      }
+    },
+    {
+      "word": "مقص تقليم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 15
+      }
+    },
+    {
+      "word": "بستاني",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 16
+      }
+    },
+    {
+      "word": "نافورة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 17
+      }
+    },
+    {
+      "word": "عريشة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 21
+      }
+    },
+    {
+      "word": "ظل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة",
+        "شمس",
+        "رسم",
+        "صيف",
+        "غابة",
+        "شجرة",
+        "مصباح"
+      ],
+      "seed_positions": {
+        "حديقة": 22,
+        "شمس": 7,
+        "رسم": 14,
+        "صيف": 17,
+        "غابة": 4,
+        "شجرة": 5,
+        "مصباح": 6
+      }
+    },
+    {
+      "word": "نحلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 24
+      }
+    },
+    {
+      "word": "عصفور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة",
+        "صباح",
+        "طائر"
+      ],
+      "seed_positions": {
+        "حديقة": 25,
+        "صباح": 21,
+        "طائر": 13
+      }
+    },
+    {
+      "word": "عشب أخضر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 26
+      }
+    },
+    {
+      "word": "سياج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة",
+        "حداد"
+      ],
+      "seed_positions": {
+        "حديقة": 27,
+        "حداد": 13
+      }
+    },
+    {
+      "word": "ممر حجري",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة"
+      ],
+      "seed_positions": {
+        "حديقة": 29
+      }
+    },
+    {
+      "word": "تنزه",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حديقة",
+        "غابة"
+      ],
+      "seed_positions": {
+        "حديقة": 30,
+        "غابة": 20
+      }
+    },
+    {
+      "word": "دكان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 5
+      }
+    },
+    {
+      "word": "نقد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 12
+      }
+    },
+    {
+      "word": "نقود",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سوق",
+        "مال"
+      ],
+      "seed_positions": {
+        "سوق": 13,
+        "مال": 1
+      }
+    },
+    {
+      "word": "تاجر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 26
+      }
+    },
+    {
+      "word": "كاشير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سوق"
+      ],
+      "seed_positions": {
+        "سوق": 30
+      }
+    },
+    {
+      "word": "هللة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 4
+      }
+    },
+    {
+      "word": "أجر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 6
+      }
+    },
+    {
+      "word": "بطاقة ائتمان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 14
+      }
+    },
+    {
+      "word": "إيداع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مال"
+      ],
+      "seed_positions": {
+        "مال": 16
+      }
+    },
+    {
+      "word": "انتظار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 14
+      }
+    },
+    {
+      "word": "حاضر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "وقت"
+      ],
+      "seed_positions": {
+        "وقت": 27
+      }
+    },
+    {
+      "word": "نجوم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل",
+        "قمر"
+      ],
+      "seed_positions": {
+        "ليل": 2,
+        "قمر": 6
+      }
+    },
+    {
+      "word": "ليلية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 12
+      }
+    },
+    {
+      "word": "منتصف الليل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 13
+      }
+    },
+    {
+      "word": "سكون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 15
+      }
+    },
+    {
+      "word": "بومة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل",
+        "طائر"
+      ],
+      "seed_positions": {
+        "ليل": 24,
+        "طائر": 16
+      }
+    },
+    {
+      "word": "مصابيح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 27
+      }
+    },
+    {
+      "word": "ظلال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 29
+      }
+    },
+    {
+      "word": "ساهر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ليل"
+      ],
+      "seed_positions": {
+        "ليل": 30
+      }
+    },
+    {
+      "word": "استيقاظ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صباح",
+        "ساعة"
+      ],
+      "seed_positions": {
+        "صباح": 5,
+        "ساعة": 28
+      }
+    },
+    {
+      "word": "نهوض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 7
+      }
+    },
+    {
+      "word": "انتعاش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 19
+      }
+    },
+    {
+      "word": "تغريد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صباح",
+        "طائر"
+      ],
+      "seed_positions": {
+        "صباح": 22,
+        "طائر": 10
+      }
+    },
+    {
+      "word": "صباح الخير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 24
+      }
+    },
+    {
+      "word": "غسل الوجه",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صباح"
+      ],
+      "seed_positions": {
+        "صباح": 28
+      }
+    },
+    {
+      "word": "وفاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق",
+        "كلب"
+      ],
+      "seed_positions": {
+        "صديق": 5,
+        "كلب": 7
+      }
+    },
+    {
+      "word": "مودة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 7
+      }
+    },
+    {
+      "word": "محبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 8
+      }
+    },
+    {
+      "word": "مزاح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 15
+      }
+    },
+    {
+      "word": "مساعدة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق",
+        "أخ"
+      ],
+      "seed_positions": {
+        "صديق": 16,
+        "أخ": 14
+      }
+    },
+    {
+      "word": "سر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 19
+      }
+    },
+    {
+      "word": "مشاركة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 26
+      }
+    },
+    {
+      "word": "اعتذار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 27
+      }
+    },
+    {
+      "word": "جيرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صديق"
+      ],
+      "seed_positions": {
+        "صديق": 29
+      }
+    },
+    {
+      "word": "أب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة",
+        "طفل"
+      ],
+      "seed_positions": {
+        "عائلة": 2,
+        "طفل": 11
+      }
+    },
+    {
+      "word": "أم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة",
+        "طفل"
+      ],
+      "seed_positions": {
+        "عائلة": 3,
+        "طفل": 10
+      }
+    },
+    {
+      "word": "أخ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 6
+      }
+    },
+    {
+      "word": "جد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة",
+        "أب"
+      ],
+      "seed_positions": {
+        "عائلة": 8,
+        "أب": 13
+      }
+    },
+    {
+      "word": "عم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 10
+      }
+    },
+    {
+      "word": "أطفال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة",
+        "عيد"
+      ],
+      "seed_positions": {
+        "عائلة": 19,
+        "عيد": 16
+      }
+    },
+    {
+      "word": "قرابة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة",
+        "أخ"
+      ],
+      "seed_positions": {
+        "عائلة": 28,
+        "أخ": 5
+      }
+    },
+    {
+      "word": "صلة رحم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 29
+      }
+    },
+    {
+      "word": "عائلة كبيرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عائلة"
+      ],
+      "seed_positions": {
+        "عائلة": 30
+      }
+    },
+    {
+      "word": "حضانة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طفل",
+        "أم",
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "طفل": 9,
+        "أم": 7,
+        "دجاجة": 14
+      }
+    },
+    {
+      "word": "رضاعة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طفل",
+        "حليب",
+        "أم"
+      ],
+      "seed_positions": {
+        "طفل": 12,
+        "حليب": 13,
+        "أم": 12
+      }
+    },
+    {
+      "word": "حفاض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 14
+      }
+    },
+    {
+      "word": "تلوين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طفل",
+        "رسم"
+      ],
+      "seed_positions": {
+        "طفل": 21,
+        "رسم": 19
+      }
+    },
+    {
+      "word": "عيد ميلاد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 28
+      }
+    },
+    {
+      "word": "أصدقاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طفل"
+      ],
+      "seed_positions": {
+        "طفل": 29
+      }
+    },
+    {
+      "word": "معطف أبيض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 10
+      }
+    },
+    {
+      "word": "تخصص",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 20
+      }
+    },
+    {
+      "word": "تطعيم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 25
+      }
+    },
+    {
+      "word": "إبرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 26
+      }
+    },
+    {
+      "word": "أعراض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طبيب"
+      ],
+      "seed_positions": {
+        "طبيب": 29
+      }
+    },
+    {
+      "word": "مكونات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 5
+      }
+    },
+    {
+      "word": "نادل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 27
+      }
+    },
+    {
+      "word": "شيف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طباخ"
+      ],
+      "seed_positions": {
+        "طباخ": 28
+      }
+    },
+    {
+      "word": "حطب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار",
+        "شتاء"
+      ],
+      "seed_positions": {
+        "نار": 4,
+        "شتاء": 16
+      }
+    },
+    {
+      "word": "احتراق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 9
+      }
+    },
+    {
+      "word": "اشتعال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 10
+      }
+    },
+    {
+      "word": "كبريت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 14
+      }
+    },
+    {
+      "word": "ولاعة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 15
+      }
+    },
+    {
+      "word": "طفاية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 18
+      }
+    },
+    {
+      "word": "دفاع مدني",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 19
+      }
+    },
+    {
+      "word": "أكسجين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 22
+      }
+    },
+    {
+      "word": "جمر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 23
+      }
+    },
+    {
+      "word": "شواء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 24
+      }
+    },
+    {
+      "word": "موقد نار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 25
+      }
+    },
+    {
+      "word": "دخان كثيف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 26
+      }
+    },
+    {
+      "word": "رماد ساخن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 27
+      }
+    },
+    {
+      "word": "موقد غاز",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نار"
+      ],
+      "seed_positions": {
+        "نار": 29
+      }
+    },
+    {
+      "word": "ذوبان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج",
+        "جبن"
+      ],
+      "seed_positions": {
+        "ثلج": 5,
+        "جبن": 9
+      }
+    },
+    {
+      "word": "ثلوج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 9
+      }
+    },
+    {
+      "word": "عاصفة ثلجية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 10
+      }
+    },
+    {
+      "word": "زلاجة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 14
+      }
+    },
+    {
+      "word": "كرة ثلج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 15
+      }
+    },
+    {
+      "word": "رجل الثلج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 16
+      }
+    },
+    {
+      "word": "درجة حرارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج",
+        "ثلاجة"
+      ],
+      "seed_positions": {
+        "ثلج": 19,
+        "ثلاجة": 15
+      }
+    },
+    {
+      "word": "مزلجة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 22
+      }
+    },
+    {
+      "word": "قفاز",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 24
+      }
+    },
+    {
+      "word": "وشاح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج",
+        "شتاء"
+      ],
+      "seed_positions": {
+        "ثلج": 25,
+        "شتاء": 9
+      }
+    },
+    {
+      "word": "كوب بارد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 26
+      }
+    },
+    {
+      "word": "ثلج مجروش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 28
+      }
+    },
+    {
+      "word": "حلبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلج"
+      ],
+      "seed_positions": {
+        "ثلج": 29
+      }
+    },
+    {
+      "word": "طاقة شمسية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 11
+      }
+    },
+    {
+      "word": "لوح شمسي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 12
+      }
+    },
+    {
+      "word": "حروق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 16
+      }
+    },
+    {
+      "word": "واقي الشمس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس",
+        "صيف"
+      ],
+      "seed_positions": {
+        "شمس": 17,
+        "صيف": 11
+      }
+    },
+    {
+      "word": "نظارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 18
+      }
+    },
+    {
+      "word": "سطوع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 19
+      }
+    },
+    {
+      "word": "ضوء الشمس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس",
+        "نافذة"
+      ],
+      "seed_positions": {
+        "شمس": 20,
+        "نافذة": 20
+      }
+    },
+    {
+      "word": "شمس الظهيرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 21
+      }
+    },
+    {
+      "word": "غسق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 23
+      }
+    },
+    {
+      "word": "تمثيل ضوئي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 25
+      }
+    },
+    {
+      "word": "ألواح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 26
+      }
+    },
+    {
+      "word": "حرارة الجو",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 27
+      }
+    },
+    {
+      "word": "نهار طويل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شمس"
+      ],
+      "seed_positions": {
+        "شمس": 30
+      }
+    },
+    {
+      "word": "محاق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 3
+      }
+    },
+    {
+      "word": "فوهة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 16
+      }
+    },
+    {
+      "word": "رواد فضاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 18
+      }
+    },
+    {
+      "word": "قمر صناعي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 20
+      }
+    },
+    {
+      "word": "مد وجزر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 21
+      }
+    },
+    {
+      "word": "قمر مكتمل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 23
+      }
+    },
+    {
+      "word": "تقويم قمري",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 24
+      }
+    },
+    {
+      "word": "رؤية الهلال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قمر"
+      ],
+      "seed_positions": {
+        "قمر": 27
+      }
+    },
+    {
+      "word": "سفح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 2
+      }
+    },
+    {
+      "word": "متسلق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 8
+      }
+    },
+    {
+      "word": "ارتفاع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل",
+        "زرافة"
+      ],
+      "seed_positions": {
+        "جبل": 11,
+        "زرافة": 17
+      }
+    },
+    {
+      "word": "سلسلة جبلية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 12
+      }
+    },
+    {
+      "word": "قمة شاهقة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 14
+      }
+    },
+    {
+      "word": "عقاب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل",
+        "نسر"
+      ],
+      "seed_positions": {
+        "جبل": 19,
+        "نسر": 19
+      }
+    },
+    {
+      "word": "ماعز جبلي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 20
+      }
+    },
+    {
+      "word": "مرتفعات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 25
+      }
+    },
+    {
+      "word": "صخور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبل"
+      ],
+      "seed_positions": {
+        "جبل": 29
+      }
+    },
+    {
+      "word": "كثبان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 2
+      }
+    },
+    {
+      "word": "جمل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 3
+      }
+    },
+    {
+      "word": "سراب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 4
+      }
+    },
+    {
+      "word": "ليل بارد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 10
+      }
+    },
+    {
+      "word": "رمال متحركة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 17
+      }
+    },
+    {
+      "word": "صخرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 18
+      }
+    },
+    {
+      "word": "جرادة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 19
+      }
+    },
+    {
+      "word": "نبات صحراوي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 20
+      }
+    },
+    {
+      "word": "سبخة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 24
+      }
+    },
+    {
+      "word": "نفود",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 25
+      }
+    },
+    {
+      "word": "ربع خالي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صحراء"
+      ],
+      "seed_positions": {
+        "صحراء": 26
+      }
+    },
+    {
+      "word": "نباح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 2
+      }
+    },
+    {
+      "word": "ذيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب",
+        "قط",
+        "حصان",
+        "سمك",
+        "أرنب",
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "كلب": 3,
+        "قط": 5,
+        "حصان": 13,
+        "سمك": 9,
+        "أرنب": 13,
+        "ثعبان": 16
+      }
+    },
+    {
+      "word": "طوق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 4,
+        "قط": 28
+      }
+    },
+    {
+      "word": "فرو",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 14,
+        "قط": 6
+      }
+    },
+    {
+      "word": "مخلب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب",
+        "قط"
+      ],
+      "seed_positions": {
+        "كلب": 15,
+        "قط": 4
+      }
+    },
+    {
+      "word": "بيطري",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب",
+        "قط",
+        "حصان"
+      ],
+      "seed_positions": {
+        "كلب": 19,
+        "قط": 20,
+        "حصان": 25
+      }
+    },
+    {
+      "word": "كلاب صيد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 22
+      }
+    },
+    {
+      "word": "كلب حراسة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 23
+      }
+    },
+    {
+      "word": "بيت الكلب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 24
+      }
+    },
+    {
+      "word": "شم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 25
+      }
+    },
+    {
+      "word": "عض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "كلب"
+      ],
+      "seed_positions": {
+        "كلب": 29
+      }
+    },
+    {
+      "word": "هريرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 1
+      }
+    },
+    {
+      "word": "مواء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 2
+      }
+    },
+    {
+      "word": "شوارب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 3
+      }
+    },
+    {
+      "word": "قطة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 7
+      }
+    },
+    {
+      "word": "خدش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 12
+      }
+    },
+    {
+      "word": "كرة صوف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 14
+      }
+    },
+    {
+      "word": "قيلولة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 22
+      }
+    },
+    {
+      "word": "خرخرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 23
+      }
+    },
+    {
+      "word": "قطة صغيرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {
+        "قط": 29
+      }
+    },
+    {
+      "word": "إسطبل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 3
+      }
+    },
+    {
+      "word": "سرج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 4
+      }
+    },
+    {
+      "word": "لجام",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 29
+      }
+    },
+    {
+      "word": "فارس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 7
+      }
+    },
+    {
+      "word": "حافر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 10
+      }
+    },
+    {
+      "word": "حدوة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 11
+      }
+    },
+    {
+      "word": "علف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان",
+        "دجاجة",
+        "بقرة"
+      ],
+      "seed_positions": {
+        "حصان": 14,
+        "دجاجة": 18,
+        "بقرة": 9
+      }
+    },
+    {
+      "word": "تبن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان",
+        "بقرة"
+      ],
+      "seed_positions": {
+        "حصان": 15,
+        "بقرة": 10
+      }
+    },
+    {
+      "word": "مرعى",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان",
+        "بقرة"
+      ],
+      "seed_positions": {
+        "حصان": 16,
+        "بقرة": 3
+      }
+    },
+    {
+      "word": "ترويض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 17
+      }
+    },
+    {
+      "word": "خيالة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 20
+      }
+    },
+    {
+      "word": "فروسية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 22
+      }
+    },
+    {
+      "word": "قفز الحواجز",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 23
+      }
+    },
+    {
+      "word": "سائس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 24
+      }
+    },
+    {
+      "word": "حصان عربي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 26
+      }
+    },
+    {
+      "word": "صهيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حصان"
+      ],
+      "seed_positions": {
+        "حصان": 27
+      }
+    },
+    {
+      "word": "ريش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر",
+        "دجاجة",
+        "نسر"
+      ],
+      "seed_positions": {
+        "طائر": 2,
+        "دجاجة": 4,
+        "نسر": 8
+      }
+    },
+    {
+      "word": "منقار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر",
+        "دجاجة",
+        "نسر"
+      ],
+      "seed_positions": {
+        "طائر": 30,
+        "دجاجة": 7,
+        "نسر": 4
+      }
+    },
+    {
+      "word": "عش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر",
+        "بيض",
+        "غابة",
+        "دجاجة",
+        "نسر",
+        "نملة"
+      ],
+      "seed_positions": {
+        "طائر": 4,
+        "بيض": 12,
+        "غابة": 12,
+        "دجاجة": 3,
+        "نسر": 5,
+        "نملة": 7
+      }
+    },
+    {
+      "word": "زقزقة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 9
+      }
+    },
+    {
+      "word": "قفص",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر",
+        "أرنب"
+      ],
+      "seed_positions": {
+        "طائر": 11,
+        "أرنب": 11
+      }
+    },
+    {
+      "word": "حمامة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 12
+      }
+    },
+    {
+      "word": "نسر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 14
+      }
+    },
+    {
+      "word": "ببغاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 18
+      }
+    },
+    {
+      "word": "فرخ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 21
+      }
+    },
+    {
+      "word": "فقس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر"
+      ],
+      "seed_positions": {
+        "طائر": 22
+      }
+    },
+    {
+      "word": "محمية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "طائر",
+        "غابة",
+        "أسد"
+      ],
+      "seed_positions": {
+        "طائر": 29,
+        "غابة": 18,
+        "أسد": 20
+      }
+    },
+    {
+      "word": "خياشيم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 7
+      }
+    },
+    {
+      "word": "قشور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 8
+      }
+    },
+    {
+      "word": "سنارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 12
+      }
+    },
+    {
+      "word": "سردين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 16
+      }
+    },
+    {
+      "word": "سلمون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 18
+      }
+    },
+    {
+      "word": "سمك مشوي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 20
+      }
+    },
+    {
+      "word": "سوق السمك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 21
+      }
+    },
+    {
+      "word": "مفرخ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 22
+      }
+    },
+    {
+      "word": "مياه عذبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك",
+        "نهر",
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "سمك": 23,
+        "نهر": 19,
+        "بحيرة": 7
+      }
+    },
+    {
+      "word": "مياه مالحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 24
+      }
+    },
+    {
+      "word": "حوض أسماك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك"
+      ],
+      "seed_positions": {
+        "سمك": 25
+      }
+    },
+    {
+      "word": "حوت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "سمك",
+        "دلفين"
+      ],
+      "seed_positions": {
+        "سمك": 28,
+        "دلفين": 11
+      }
+    },
+    {
+      "word": "دف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 14
+      }
+    },
+    {
+      "word": "نوتة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 22
+      }
+    },
+    {
+      "word": "تأليف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 23
+      }
+    },
+    {
+      "word": "استوديو",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موسيقى",
+        "فيلم"
+      ],
+      "seed_positions": {
+        "موسيقى": 29,
+        "فيلم": 17
+      }
+    },
+    {
+      "word": "أنغام",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موسيقى"
+      ],
+      "seed_positions": {
+        "موسيقى": 30
+      }
+    },
+    {
+      "word": "ألوان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم",
+        "ربيع",
+        "فراشة"
+      ],
+      "seed_positions": {
+        "رسم": 5,
+        "ربيع": 20,
+        "فراشة": 2
+      }
+    },
+    {
+      "word": "ألوان مائية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 11
+      }
+    },
+    {
+      "word": "زيتية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 12
+      }
+    },
+    {
+      "word": "اسكتش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 18
+      }
+    },
+    {
+      "word": "لوحة فنية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 22
+      }
+    },
+    {
+      "word": "رسم بياني",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 23
+      }
+    },
+    {
+      "word": "كراسة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 24
+      }
+    },
+    {
+      "word": "فن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 29
+      }
+    },
+    {
+      "word": "بورتريه",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رسم"
+      ],
+      "seed_positions": {
+        "رسم": 30
+      }
+    },
+    {
+      "word": "ممثلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 4
+      }
+    },
+    {
+      "word": "كاتب سيناريو",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 7
+      }
+    },
+    {
+      "word": "لقطة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 9
+      }
+    },
+    {
+      "word": "حبكة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 12
+      }
+    },
+    {
+      "word": "موسيقى تصويرية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 13
+      }
+    },
+    {
+      "word": "مونتاج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 14
+      }
+    },
+    {
+      "word": "مراجعة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 23
+      }
+    },
+    {
+      "word": "كوميدي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 25
+      }
+    },
+    {
+      "word": "دراما",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 26
+      }
+    },
+    {
+      "word": "أكشن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيلم"
+      ],
+      "seed_positions": {
+        "فيلم": 27
+      }
+    },
+    {
+      "word": "قواعد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 5
+      }
+    },
+    {
+      "word": "تسلية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 8
+      }
+    },
+    {
+      "word": "نقاط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 11
+      }
+    },
+    {
+      "word": "جائزة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 14
+      }
+    },
+    {
+      "word": "زر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة",
+        "ملابس"
+      ],
+      "seed_positions": {
+        "لعبة": 16,
+        "ملابس": 27
+      }
+    },
+    {
+      "word": "نرد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 22
+      }
+    },
+    {
+      "word": "شطرنج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 23
+      }
+    },
+    {
+      "word": "ورق لعب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "لعبة"
+      ],
+      "seed_positions": {
+        "لعبة": 24
+      }
+    },
+    {
+      "word": "بنطال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 2
+      }
+    },
+    {
+      "word": "عباءة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 4
+      }
+    },
+    {
+      "word": "تنورة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 6
+      }
+    },
+    {
+      "word": "جاكيت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 9
+      }
+    },
+    {
+      "word": "ملابس داخلية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 10
+      }
+    },
+    {
+      "word": "جورب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس",
+        "حذاء"
+      ],
+      "seed_positions": {
+        "ملابس": 11,
+        "حذاء": 2
+      }
+    },
+    {
+      "word": "شماغ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 13
+      }
+    },
+    {
+      "word": "غترة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 14
+      }
+    },
+    {
+      "word": "كي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 23
+      }
+    },
+    {
+      "word": "جيب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس",
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "ملابس": 29,
+        "مفتاح": 9
+      }
+    },
+    {
+      "word": "طقم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ملابس"
+      ],
+      "seed_positions": {
+        "ملابس": 30
+      }
+    },
+    {
+      "word": "نعل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 3
+      }
+    },
+    {
+      "word": "حذاء رياضي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 10
+      }
+    },
+    {
+      "word": "حذاء رسمي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 11
+      }
+    },
+    {
+      "word": "صندل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 12
+      }
+    },
+    {
+      "word": "شبشب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 13
+      }
+    },
+    {
+      "word": "بوت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 14
+      }
+    },
+    {
+      "word": "حذاء عمل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 15
+      }
+    },
+    {
+      "word": "حذاء أطفال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 16
+      }
+    },
+    {
+      "word": "رباط الحذاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 21
+      }
+    },
+    {
+      "word": "نعل داخلي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 22
+      }
+    },
+    {
+      "word": "كعب عال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 23
+      }
+    },
+    {
+      "word": "حذاء جلدي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 24
+      }
+    },
+    {
+      "word": "تلميع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 25
+      }
+    },
+    {
+      "word": "وسخ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حذاء"
+      ],
+      "seed_positions": {
+        "حذاء": 27
+      }
+    },
+    {
+      "word": "مفتاح احتياطي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 11
+      }
+    },
+    {
+      "word": "قفل باب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 12
+      }
+    },
+    {
+      "word": "مفتاح سيارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 13
+      }
+    },
+    {
+      "word": "مفتاح منزل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 14
+      }
+    },
+    {
+      "word": "مفتاح غرفة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 15
+      }
+    },
+    {
+      "word": "صانع مفاتيح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 16
+      }
+    },
+    {
+      "word": "إشعال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 25
+      }
+    },
+    {
+      "word": "مفتاح كهرباء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 26
+      }
+    },
+    {
+      "word": "مفتاح ربط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 27
+      }
+    },
+    {
+      "word": "ضياع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مفتاح"
+      ],
+      "seed_positions": {
+        "مفتاح": 29
+      }
+    },
+    {
+      "word": "معصم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 9
+      }
+    },
+    {
+      "word": "سوار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 10
+      }
+    },
+    {
+      "word": "ساعة حائط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 14
+      }
+    },
+    {
+      "word": "ساعة يد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 15
+      }
+    },
+    {
+      "word": "ساعة رقمية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 16
+      }
+    },
+    {
+      "word": "ساعة ذكية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 17
+      }
+    },
+    {
+      "word": "ساعة رملية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 18
+      }
+    },
+    {
+      "word": "ساعة إيقاف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 19
+      }
+    },
+    {
+      "word": "منطقة زمنية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ساعة"
+      ],
+      "seed_positions": {
+        "ساعة": 21
+      }
+    },
+    {
+      "word": "انعكاس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة",
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "مرآة": 1,
+        "بحيرة": 12
+      }
+    },
+    {
+      "word": "تسريحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 10
+      }
+    },
+    {
+      "word": "مرآة سيارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 11
+      }
+    },
+    {
+      "word": "مرآة جانبية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 12
+      }
+    },
+    {
+      "word": "مرآة مكبرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 13
+      }
+    },
+    {
+      "word": "مكياج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 19
+      }
+    },
+    {
+      "word": "حلاقة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 22
+      }
+    },
+    {
+      "word": "حلاقة ذقن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 23
+      }
+    },
+    {
+      "word": "مرآة كاملة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 29
+      }
+    },
+    {
+      "word": "مرآة صغيرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مرآة"
+      ],
+      "seed_positions": {
+        "مرآة": 30
+      }
+    },
+    {
+      "word": "موزة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موز"
+      ],
+      "seed_positions": {
+        "موز": 6
+      }
+    },
+    {
+      "word": "سموذي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موز"
+      ],
+      "seed_positions": {
+        "موز": 8
+      }
+    },
+    {
+      "word": "ميلك شيك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موز"
+      ],
+      "seed_positions": {
+        "موز": 9
+      }
+    },
+    {
+      "word": "سلة فواكه",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موز"
+      ],
+      "seed_positions": {
+        "موز": 10
+      }
+    },
+    {
+      "word": "بوتاسيوم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موز"
+      ],
+      "seed_positions": {
+        "موز": 12
+      }
+    },
+    {
+      "word": "مهروس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موز"
+      ],
+      "seed_positions": {
+        "موز": 16
+      }
+    },
+    {
+      "word": "كيك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "موز"
+      ],
+      "seed_positions": {
+        "موز": 17
+      }
+    },
+    {
+      "word": "حمضيات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "برتقال"
+      ],
+      "seed_positions": {
+        "برتقال": 3
+      }
+    },
+    {
+      "word": "فيتامين سي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "برتقال"
+      ],
+      "seed_positions": {
+        "برتقال": 6
+      }
+    },
+    {
+      "word": "عصارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "برتقال"
+      ],
+      "seed_positions": {
+        "برتقال": 10
+      }
+    },
+    {
+      "word": "لون برتقالي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "برتقال"
+      ],
+      "seed_positions": {
+        "برتقال": 16
+      }
+    },
+    {
+      "word": "قشر مبشور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "برتقال"
+      ],
+      "seed_positions": {
+        "برتقال": 20
+      }
+    },
+    {
+      "word": "عنقود",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عنب"
+      ],
+      "seed_positions": {
+        "عنب": 1
+      }
+    },
+    {
+      "word": "كرمة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عنب"
+      ],
+      "seed_positions": {
+        "عنب": 2
+      }
+    },
+    {
+      "word": "حبات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عنب"
+      ],
+      "seed_positions": {
+        "عنب": 3
+      }
+    },
+    {
+      "word": "دبس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عنب",
+        "تمر"
+      ],
+      "seed_positions": {
+        "عنب": 7,
+        "تمر": 8
+      }
+    },
+    {
+      "word": "ورق العنب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عنب"
+      ],
+      "seed_positions": {
+        "عنب": 8
+      }
+    },
+    {
+      "word": "بلح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تمر"
+      ],
+      "seed_positions": {
+        "تمر": 4
+      }
+    },
+    {
+      "word": "خلاص",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تمر"
+      ],
+      "seed_positions": {
+        "تمر": 5
+      }
+    },
+    {
+      "word": "عجوة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تمر"
+      ],
+      "seed_positions": {
+        "تمر": 7
+      }
+    },
+    {
+      "word": "فسيلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تمر"
+      ],
+      "seed_positions": {
+        "تمر": 9
+      }
+    },
+    {
+      "word": "سعف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تمر"
+      ],
+      "seed_positions": {
+        "تمر": 10
+      }
+    },
+    {
+      "word": "تمرية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تمر"
+      ],
+      "seed_positions": {
+        "تمر": 11
+      }
+    },
+    {
+      "word": "صيام",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "تمر",
+        "رمضان"
+      ],
+      "seed_positions": {
+        "تمر": 15,
+        "رمضان": 1
+      }
+    },
+    {
+      "word": "رز",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرز"
+      ],
+      "seed_positions": {
+        "أرز": 2
+      }
+    },
+    {
+      "word": "كبسة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرز"
+      ],
+      "seed_positions": {
+        "أرز": 7
+      }
+    },
+    {
+      "word": "برياني",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرز"
+      ],
+      "seed_positions": {
+        "أرز": 9
+      }
+    },
+    {
+      "word": "بسمتي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرز"
+      ],
+      "seed_positions": {
+        "أرز": 12
+      }
+    },
+    {
+      "word": "بقرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب"
+      ],
+      "seed_positions": {
+        "حليب": 1
+      }
+    },
+    {
+      "word": "كالسيوم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب"
+      ],
+      "seed_positions": {
+        "حليب": 7
+      }
+    },
+    {
+      "word": "مبستر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب"
+      ],
+      "seed_positions": {
+        "حليب": 10
+      }
+    },
+    {
+      "word": "كامل الدسم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب"
+      ],
+      "seed_positions": {
+        "حليب": 11
+      }
+    },
+    {
+      "word": "قليل الدسم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب"
+      ],
+      "seed_positions": {
+        "حليب": 12
+      }
+    },
+    {
+      "word": "بقري",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب",
+        "جبن",
+        "بقرة"
+      ],
+      "seed_positions": {
+        "حليب": 14,
+        "جبن": 15,
+        "بقرة": 12
+      }
+    },
+    {
+      "word": "ماعز",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب",
+        "جبن"
+      ],
+      "seed_positions": {
+        "حليب": 15,
+        "جبن": 16
+      }
+    },
+    {
+      "word": "كورن فليكس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حليب"
+      ],
+      "seed_positions": {
+        "حليب": 17
+      }
+    },
+    {
+      "word": "نحل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل",
+        "ربيع",
+        "زهرة"
+      ],
+      "seed_positions": {
+        "عسل": 1,
+        "ربيع": 12,
+        "زهرة": 6
+      }
+    },
+    {
+      "word": "رحيق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل",
+        "نحلة",
+        "فراشة"
+      ],
+      "seed_positions": {
+        "عسل": 4,
+        "نحلة": 6,
+        "فراشة": 11
+      }
+    },
+    {
+      "word": "عسل نحل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 7
+      }
+    },
+    {
+      "word": "سدر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 8
+      }
+    },
+    {
+      "word": "طلح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 9
+      }
+    },
+    {
+      "word": "سمر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 10
+      }
+    },
+    {
+      "word": "حلاوة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 12
+      }
+    },
+    {
+      "word": "لزوجة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 13
+      }
+    },
+    {
+      "word": "نحال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل",
+        "نحلة"
+      ],
+      "seed_positions": {
+        "عسل": 15,
+        "نحلة": 8
+      }
+    },
+    {
+      "word": "لسعة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل",
+        "نحلة"
+      ],
+      "seed_positions": {
+        "عسل": 16,
+        "نحلة": 4
+      }
+    },
+    {
+      "word": "منحل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل",
+        "نحلة"
+      ],
+      "seed_positions": {
+        "عسل": 17,
+        "نحلة": 13
+      }
+    },
+    {
+      "word": "علاج شعبي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 18
+      }
+    },
+    {
+      "word": "نحل العسل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عسل"
+      ],
+      "seed_positions": {
+        "عسل": 20
+      }
+    },
+    {
+      "word": "صفار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 3
+      }
+    },
+    {
+      "word": "بياض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 4
+      }
+    },
+    {
+      "word": "أومليت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 8
+      }
+    },
+    {
+      "word": "عجة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 9
+      }
+    },
+    {
+      "word": "كرتون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 11
+      }
+    },
+    {
+      "word": "دجاجة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 13
+      }
+    },
+    {
+      "word": "كتكوت",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض",
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "بيض": 14,
+        "دجاجة": 6
+      }
+    },
+    {
+      "word": "قشر البيض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 17
+      }
+    },
+    {
+      "word": "مخفوق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بيض"
+      ],
+      "seed_positions": {
+        "بيض": 18
+      }
+    },
+    {
+      "word": "قريش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 3
+      }
+    },
+    {
+      "word": "موزاريلا",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 4
+      }
+    },
+    {
+      "word": "شيدر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 5
+      }
+    },
+    {
+      "word": "فيتا",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 6
+      }
+    },
+    {
+      "word": "مثلثات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 7
+      }
+    },
+    {
+      "word": "مبشور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 8
+      }
+    },
+    {
+      "word": "بيتزا",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 10
+      }
+    },
+    {
+      "word": "ألبان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "جبن"
+      ],
+      "seed_positions": {
+        "جبن": 20
+      }
+    },
+    {
+      "word": "أم حنون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أم"
+      ],
+      "seed_positions": {
+        "أم": 13
+      }
+    },
+    {
+      "word": "أم عاملة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أم"
+      ],
+      "seed_positions": {
+        "أم": 19
+      }
+    },
+    {
+      "word": "أبوة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أب"
+      ],
+      "seed_positions": {
+        "أب": 20
+      }
+    },
+    {
+      "word": "مسؤولية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أب"
+      ],
+      "seed_positions": {
+        "أب": 8
+      }
+    },
+    {
+      "word": "أب حنون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أب"
+      ],
+      "seed_positions": {
+        "أب": 17
+      }
+    },
+    {
+      "word": "ولي أمر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أب"
+      ],
+      "seed_positions": {
+        "أب": 18
+      }
+    },
+    {
+      "word": "عائل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أب"
+      ],
+      "seed_positions": {
+        "أب": 19
+      }
+    },
+    {
+      "word": "أخوة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أخ"
+      ],
+      "seed_positions": {
+        "أخ": 4
+      }
+    },
+    {
+      "word": "أخ أكبر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أخ"
+      ],
+      "seed_positions": {
+        "أخ": 7
+      }
+    },
+    {
+      "word": "أخ أصغر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أخ"
+      ],
+      "seed_positions": {
+        "أخ": 8
+      }
+    },
+    {
+      "word": "أشقاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أخ"
+      ],
+      "seed_positions": {
+        "أخ": 18
+      }
+    },
+    {
+      "word": "أخ غير شقيق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أخ"
+      ],
+      "seed_positions": {
+        "أخ": 19
+      }
+    },
+    {
+      "word": "مأذون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زواج"
+      ],
+      "seed_positions": {
+        "زواج": 5
+      }
+    },
+    {
+      "word": "بدلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زواج"
+      ],
+      "seed_positions": {
+        "زواج": 9
+      }
+    },
+    {
+      "word": "زفة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زواج"
+      ],
+      "seed_positions": {
+        "زواج": 12
+      }
+    },
+    {
+      "word": "وليمة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زواج",
+        "عيد"
+      ],
+      "seed_positions": {
+        "زواج": 13,
+        "عيد": 18
+      }
+    },
+    {
+      "word": "شهر العسل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زواج"
+      ],
+      "seed_positions": {
+        "زواج": 14
+      }
+    },
+    {
+      "word": "خطوبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زواج"
+      ],
+      "seed_positions": {
+        "زواج": 18
+      }
+    },
+    {
+      "word": "وضوء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صلاة",
+        "مسجد"
+      ],
+      "seed_positions": {
+        "صلاة": 1,
+        "مسجد": 9
+      }
+    },
+    {
+      "word": "سجود",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صلاة"
+      ],
+      "seed_positions": {
+        "صلاة": 2
+      }
+    },
+    {
+      "word": "ركوع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صلاة"
+      ],
+      "seed_positions": {
+        "صلاة": 3
+      }
+    },
+    {
+      "word": "تكبير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صلاة"
+      ],
+      "seed_positions": {
+        "صلاة": 7
+      }
+    },
+    {
+      "word": "أذان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صلاة",
+        "مسجد"
+      ],
+      "seed_positions": {
+        "صلاة": 10,
+        "مسجد": 10
+      }
+    },
+    {
+      "word": "مغرب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صلاة"
+      ],
+      "seed_positions": {
+        "صلاة": 18
+      }
+    },
+    {
+      "word": "نافلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صلاة"
+      ],
+      "seed_positions": {
+        "صلاة": 20
+      }
+    },
+    {
+      "word": "مئذنة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مسجد"
+      ],
+      "seed_positions": {
+        "مسجد": 1
+      }
+    },
+    {
+      "word": "محراب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مسجد"
+      ],
+      "seed_positions": {
+        "مسجد": 2
+      }
+    },
+    {
+      "word": "مؤذن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مسجد"
+      ],
+      "seed_positions": {
+        "مسجد": 5
+      }
+    },
+    {
+      "word": "مصلون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مسجد"
+      ],
+      "seed_positions": {
+        "مسجد": 6
+      }
+    },
+    {
+      "word": "جامع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مسجد"
+      ],
+      "seed_positions": {
+        "مسجد": 15
+      }
+    },
+    {
+      "word": "اعتكاف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مسجد",
+        "رمضان"
+      ],
+      "seed_positions": {
+        "مسجد": 20,
+        "رمضان": 20
+      }
+    },
+    {
+      "word": "مصحف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 1
+      }
+    },
+    {
+      "word": "تلاوة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 4
+      }
+    },
+    {
+      "word": "تجويد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 5
+      }
+    },
+    {
+      "word": "ترتيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 8
+      }
+    },
+    {
+      "word": "تدبر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 10
+      }
+    },
+    {
+      "word": "حزب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 12
+      }
+    },
+    {
+      "word": "ختمة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن",
+        "رمضان"
+      ],
+      "seed_positions": {
+        "قرآن": 13,
+        "رمضان": 13
+      }
+    },
+    {
+      "word": "بسملة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 14
+      }
+    },
+    {
+      "word": "فاتحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 15
+      }
+    },
+    {
+      "word": "آية الكرسي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 16
+      }
+    },
+    {
+      "word": "حافظ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 17
+      }
+    },
+    {
+      "word": "مقرئ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "قرآن"
+      ],
+      "seed_positions": {
+        "قرآن": 18
+      }
+    },
+    {
+      "word": "عيدية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عيد"
+      ],
+      "seed_positions": {
+        "عيد": 1
+      }
+    },
+    {
+      "word": "صلاة العيد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عيد"
+      ],
+      "seed_positions": {
+        "عيد": 3
+      }
+    },
+    {
+      "word": "تكبيرات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عيد"
+      ],
+      "seed_positions": {
+        "عيد": 4
+      }
+    },
+    {
+      "word": "ملابس جديدة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عيد"
+      ],
+      "seed_positions": {
+        "عيد": 6
+      }
+    },
+    {
+      "word": "أضحية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "عيد"
+      ],
+      "seed_positions": {
+        "عيد": 10
+      }
+    },
+    {
+      "word": "تراويح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 4
+      }
+    },
+    {
+      "word": "إمساك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 8
+      }
+    },
+    {
+      "word": "أذان المغرب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 9
+      }
+    },
+    {
+      "word": "موائد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 10
+      }
+    },
+    {
+      "word": "قيام الليل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 14
+      }
+    },
+    {
+      "word": "ليلة القدر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 15
+      }
+    },
+    {
+      "word": "فانوس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 16
+      }
+    },
+    {
+      "word": "قطايف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 17
+      }
+    },
+    {
+      "word": "سمبوسة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 18
+      }
+    },
+    {
+      "word": "رمضان كريم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رمضان"
+      ],
+      "seed_positions": {
+        "رمضان": 19
+      }
+    },
+    {
+      "word": "قفازات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شتاء",
+        "حداد"
+      ],
+      "seed_positions": {
+        "شتاء": 8,
+        "حداد": 17
+      }
+    },
+    {
+      "word": "جو بارد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شتاء"
+      ],
+      "seed_positions": {
+        "شتاء": 10
+      }
+    },
+    {
+      "word": "مشروب ساخن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شتاء"
+      ],
+      "seed_positions": {
+        "شتاء": 17
+      }
+    },
+    {
+      "word": "مصيف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صيف"
+      ],
+      "seed_positions": {
+        "صيف": 8
+      }
+    },
+    {
+      "word": "نظارة شمسية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صيف"
+      ],
+      "seed_positions": {
+        "صيف": 10
+      }
+    },
+    {
+      "word": "مثلجات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صيف"
+      ],
+      "seed_positions": {
+        "صيف": 15
+      }
+    },
+    {
+      "word": "آيس كريم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صيف"
+      ],
+      "seed_positions": {
+        "صيف": 16
+      }
+    },
+    {
+      "word": "تعرق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صيف"
+      ],
+      "seed_positions": {
+        "صيف": 18
+      }
+    },
+    {
+      "word": "حر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "صيف"
+      ],
+      "seed_positions": {
+        "صيف": 19
+      }
+    },
+    {
+      "word": "زهور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ربيع",
+        "نحلة"
+      ],
+      "seed_positions": {
+        "ربيع": 1,
+        "نحلة": 20
+      }
+    },
+    {
+      "word": "أزهار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ربيع"
+      ],
+      "seed_positions": {
+        "ربيع": 2
+      }
+    },
+    {
+      "word": "فراشات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ربيع",
+        "فراشة"
+      ],
+      "seed_positions": {
+        "ربيع": 6,
+        "فراشة": 8
+      }
+    },
+    {
+      "word": "تفتح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ربيع",
+        "زهرة"
+      ],
+      "seed_positions": {
+        "ربيع": 7,
+        "زهرة": 20
+      }
+    },
+    {
+      "word": "اعتدال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ربيع",
+        "خريف"
+      ],
+      "seed_positions": {
+        "ربيع": 10,
+        "خريف": 14
+      }
+    },
+    {
+      "word": "براعم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ربيع"
+      ],
+      "seed_positions": {
+        "ربيع": 13
+      }
+    },
+    {
+      "word": "شجر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خريف",
+        "رياح",
+        "زرافة"
+      ],
+      "seed_positions": {
+        "خريف": 3,
+        "رياح": 13,
+        "زرافة": 9
+      }
+    },
+    {
+      "word": "اصفرار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خريف"
+      ],
+      "seed_positions": {
+        "خريف": 6
+      }
+    },
+    {
+      "word": "ورق شجر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خريف"
+      ],
+      "seed_positions": {
+        "خريف": 11
+      }
+    },
+    {
+      "word": "تغير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خريف"
+      ],
+      "seed_positions": {
+        "خريف": 19
+      }
+    },
+    {
+      "word": "اتجاه",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رياح"
+      ],
+      "seed_positions": {
+        "رياح": 7
+      }
+    },
+    {
+      "word": "ضغط جوي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رياح"
+      ],
+      "seed_positions": {
+        "رياح": 8
+      }
+    },
+    {
+      "word": "رياح شمالية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رياح"
+      ],
+      "seed_positions": {
+        "رياح": 11
+      }
+    },
+    {
+      "word": "رياح جنوبية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رياح"
+      ],
+      "seed_positions": {
+        "رياح": 12
+      }
+    },
+    {
+      "word": "طائرة ورقية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رياح"
+      ],
+      "seed_positions": {
+        "رياح": 15
+      }
+    },
+    {
+      "word": "سفينة شراعية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "رياح"
+      ],
+      "seed_positions": {
+        "رياح": 16
+      }
+    },
+    {
+      "word": "حيوانات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غابة"
+      ],
+      "seed_positions": {
+        "غابة": 2
+      }
+    },
+    {
+      "word": "غصون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غابة"
+      ],
+      "seed_positions": {
+        "غابة": 7
+      }
+    },
+    {
+      "word": "جذوع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غابة"
+      ],
+      "seed_positions": {
+        "غابة": 8
+      }
+    },
+    {
+      "word": "أعشاب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غابة"
+      ],
+      "seed_positions": {
+        "غابة": 9
+      }
+    },
+    {
+      "word": "طيور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غابة",
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "غابة": 11,
+        "بحيرة": 5
+      }
+    },
+    {
+      "word": "دب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غابة"
+      ],
+      "seed_positions": {
+        "غابة": 14
+      }
+    },
+    {
+      "word": "ذئب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "غابة"
+      ],
+      "seed_positions": {
+        "غابة": 15
+      }
+    },
+    {
+      "word": "مصب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نهر"
+      ],
+      "seed_positions": {
+        "نهر": 6
+      }
+    },
+    {
+      "word": "نهر النيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نهر"
+      ],
+      "seed_positions": {
+        "نهر": 11
+      }
+    },
+    {
+      "word": "سد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نهر",
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "نهر": 13,
+        "بحيرة": 14
+      }
+    },
+    {
+      "word": "طمي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نهر"
+      ],
+      "seed_positions": {
+        "نهر": 16
+      }
+    },
+    {
+      "word": "جريان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نهر"
+      ],
+      "seed_positions": {
+        "نهر": 17
+      }
+    },
+    {
+      "word": "بحيرة مالحة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "بحيرة": 6
+      }
+    },
+    {
+      "word": "زوارق",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "بحيرة": 18
+      }
+    },
+    {
+      "word": "بط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "بحيرة": 19
+      }
+    },
+    {
+      "word": "قصب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بحيرة"
+      ],
+      "seed_positions": {
+        "بحيرة": 20
+      }
+    },
+    {
+      "word": "بتلات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زهرة"
+      ],
+      "seed_positions": {
+        "زهرة": 1
+      }
+    },
+    {
+      "word": "برعم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زهرة"
+      ],
+      "seed_positions": {
+        "زهرة": 8
+      }
+    },
+    {
+      "word": "مزهرية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زهرة"
+      ],
+      "seed_positions": {
+        "زهرة": 10
+      }
+    },
+    {
+      "word": "pollen",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زهرة"
+      ],
+      "seed_positions": {
+        "زهرة": 13
+      }
+    },
+    {
+      "word": "زهرة عباد الشمس",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زهرة"
+      ],
+      "seed_positions": {
+        "زهرة": 15
+      }
+    },
+    {
+      "word": "توليب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زهرة"
+      ],
+      "seed_positions": {
+        "زهرة": 17
+      }
+    },
+    {
+      "word": "ذبول",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زهرة"
+      ],
+      "seed_positions": {
+        "زهرة": 19
+      }
+    },
+    {
+      "word": "أغصان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شجرة"
+      ],
+      "seed_positions": {
+        "شجرة": 2
+      }
+    },
+    {
+      "word": "جذور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شجرة"
+      ],
+      "seed_positions": {
+        "شجرة": 4
+      }
+    },
+    {
+      "word": "لحاء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شجرة"
+      ],
+      "seed_positions": {
+        "شجرة": 7
+      }
+    },
+    {
+      "word": "تقليم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شجرة"
+      ],
+      "seed_positions": {
+        "شجرة": 12
+      }
+    },
+    {
+      "word": "جذع شجرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شجرة"
+      ],
+      "seed_positions": {
+        "شجرة": 18
+      }
+    },
+    {
+      "word": "طنين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نحلة"
+      ],
+      "seed_positions": {
+        "نحلة": 7
+      }
+    },
+    {
+      "word": "عاملات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نحلة",
+        "نملة"
+      ],
+      "seed_positions": {
+        "نحلة": 10,
+        "نملة": 8
+      }
+    },
+    {
+      "word": "حبوب اللقاح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نحلة"
+      ],
+      "seed_positions": {
+        "نحلة": 16
+      }
+    },
+    {
+      "word": "عسلية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نحلة"
+      ],
+      "seed_positions": {
+        "نحلة": 17
+      }
+    },
+    {
+      "word": "قرص شمع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نحلة"
+      ],
+      "seed_positions": {
+        "نحلة": 19
+      }
+    },
+    {
+      "word": "يرقة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فراشة"
+      ],
+      "seed_positions": {
+        "فراشة": 3
+      }
+    },
+    {
+      "word": "شرنقة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فراشة"
+      ],
+      "seed_positions": {
+        "فراشة": 7
+      }
+    },
+    {
+      "word": "تحول",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فراشة"
+      ],
+      "seed_positions": {
+        "فراشة": 13
+      }
+    },
+    {
+      "word": "دودة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فراشة"
+      ],
+      "seed_positions": {
+        "فراشة": 14
+      }
+    },
+    {
+      "word": "بقع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فراشة",
+        "زرافة"
+      ],
+      "seed_positions": {
+        "فراشة": 17,
+        "زرافة": 3
+      }
+    },
+    {
+      "word": "لبدة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 2
+      }
+    },
+    {
+      "word": "زئير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 3
+      }
+    },
+    {
+      "word": "لبؤة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 5
+      }
+    },
+    {
+      "word": "أشبال",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 7
+      }
+    },
+    {
+      "word": "مخالب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد",
+        "أرنب",
+        "نسر"
+      ],
+      "seed_positions": {
+        "أسد": 8,
+        "أرنب": 14,
+        "نسر": 3
+      }
+    },
+    {
+      "word": "أنياب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد",
+        "فيل"
+      ],
+      "seed_positions": {
+        "أسد": 9,
+        "فيل": 2
+      }
+    },
+    {
+      "word": "فريسة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد",
+        "نسر",
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "أسد": 11,
+        "نسر": 11,
+        "ثعبان": 11
+      }
+    },
+    {
+      "word": "ملك الغابة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 12
+      }
+    },
+    {
+      "word": "قط كبير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 13
+      }
+    },
+    {
+      "word": "سافانا",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد",
+        "فيل",
+        "زرافة"
+      ],
+      "seed_positions": {
+        "أسد": 14,
+        "فيل": 6,
+        "زرافة": 5
+      }
+    },
+    {
+      "word": "قطيع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد",
+        "فيل",
+        "زرافة",
+        "بقرة"
+      ],
+      "seed_positions": {
+        "أسد": 15,
+        "فيل": 4,
+        "زرافة": 16,
+        "بقرة": 16
+      }
+    },
+    {
+      "word": "زرافة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 18
+      }
+    },
+    {
+      "word": "نمر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {
+        "أسد": 19
+      }
+    },
+    {
+      "word": "عاج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيل"
+      ],
+      "seed_positions": {
+        "فيل": 7
+      }
+    },
+    {
+      "word": "صغير الفيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيل"
+      ],
+      "seed_positions": {
+        "فيل": 14
+      }
+    },
+    {
+      "word": "حديقة حيوان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "فيل",
+        "زرافة"
+      ],
+      "seed_positions": {
+        "فيل": 17,
+        "زرافة": 13
+      }
+    },
+    {
+      "word": "أرجل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زرافة"
+      ],
+      "seed_positions": {
+        "زرافة": 8
+      }
+    },
+    {
+      "word": "رعي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زرافة",
+        "بقرة"
+      ],
+      "seed_positions": {
+        "زرافة": 14,
+        "بقرة": 19
+      }
+    },
+    {
+      "word": "حيوان بري",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زرافة",
+        "نسر"
+      ],
+      "seed_positions": {
+        "زرافة": 15,
+        "نسر": 17
+      }
+    },
+    {
+      "word": "رقبة طويلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "زرافة"
+      ],
+      "seed_positions": {
+        "زرافة": 18
+      }
+    },
+    {
+      "word": "ثديي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دلفين"
+      ],
+      "seed_positions": {
+        "دلفين": 4
+      }
+    },
+    {
+      "word": "صفير",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دلفين"
+      ],
+      "seed_positions": {
+        "دلفين": 8
+      }
+    },
+    {
+      "word": "دولفين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دلفين"
+      ],
+      "seed_positions": {
+        "دلفين": 18
+      }
+    },
+    {
+      "word": "استعراض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دلفين"
+      ],
+      "seed_positions": {
+        "دلفين": 20
+      }
+    },
+    {
+      "word": "أذنان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 1
+      }
+    },
+    {
+      "word": "جحر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب",
+        "ثعبان",
+        "نملة"
+      ],
+      "seed_positions": {
+        "أرنب": 4,
+        "ثعبان": 5,
+        "نملة": 15
+      }
+    },
+    {
+      "word": "فراء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 5
+      }
+    },
+    {
+      "word": "أرنبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 6
+      }
+    },
+    {
+      "word": "قضم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 8
+      }
+    },
+    {
+      "word": "قش",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 10
+      }
+    },
+    {
+      "word": "حيوان أليف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 12
+      }
+    },
+    {
+      "word": "برية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 17
+      }
+    },
+    {
+      "word": "أذان طويلان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {
+        "أرنب": 20
+      }
+    },
+    {
+      "word": "ديك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "دجاجة": 2
+      }
+    },
+    {
+      "word": "قن",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "دجاجة": 9
+      }
+    },
+    {
+      "word": "دجاج مشوي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "دجاجة": 12
+      }
+    },
+    {
+      "word": "صياح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "دجاجة": 13
+      }
+    },
+    {
+      "word": "دجاجة بياضة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "دجاجة": 16
+      }
+    },
+    {
+      "word": "صوص",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "دجاجة": 17
+      }
+    },
+    {
+      "word": "تفريخ",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "دجاجة"
+      ],
+      "seed_positions": {
+        "دجاجة": 20
+      }
+    },
+    {
+      "word": "عجل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بقرة"
+      ],
+      "seed_positions": {
+        "بقرة": 2
+      }
+    },
+    {
+      "word": "قرون",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بقرة"
+      ],
+      "seed_positions": {
+        "بقرة": 4
+      }
+    },
+    {
+      "word": "ضرع",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بقرة"
+      ],
+      "seed_positions": {
+        "بقرة": 7
+      }
+    },
+    {
+      "word": "ماشية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بقرة"
+      ],
+      "seed_positions": {
+        "بقرة": 11
+      }
+    },
+    {
+      "word": "راعي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بقرة"
+      ],
+      "seed_positions": {
+        "بقرة": 15
+      }
+    },
+    {
+      "word": "روث",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "بقرة"
+      ],
+      "seed_positions": {
+        "بقرة": 18
+      }
+    },
+    {
+      "word": "جارح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نسر"
+      ],
+      "seed_positions": {
+        "نسر": 7
+      }
+    },
+    {
+      "word": "عين حادة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نسر"
+      ],
+      "seed_positions": {
+        "نسر": 12
+      }
+    },
+    {
+      "word": "جناحين",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نسر"
+      ],
+      "seed_positions": {
+        "نسر": 14
+      }
+    },
+    {
+      "word": "انقضاض",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نسر"
+      ],
+      "seed_positions": {
+        "نسر": 15
+      }
+    },
+    {
+      "word": "سم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "ثعبان": 3
+      }
+    },
+    {
+      "word": "حراشف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "ثعبان": 6
+      }
+    },
+    {
+      "word": "لدغة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "ثعبان": 8
+      }
+    },
+    {
+      "word": "تبديل الجلد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "ثعبان": 9
+      }
+    },
+    {
+      "word": "ثعبان سام",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "ثعبان": 17
+      }
+    },
+    {
+      "word": "كوبرا",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "ثعبان": 18
+      }
+    },
+    {
+      "word": "زواحف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثعبان"
+      ],
+      "seed_positions": {
+        "ثعبان": 20
+      }
+    },
+    {
+      "word": "مستعمرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نملة"
+      ],
+      "seed_positions": {
+        "نملة": 1
+      }
+    },
+    {
+      "word": "نمل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نملة"
+      ],
+      "seed_positions": {
+        "نملة": 9
+      }
+    },
+    {
+      "word": "فرمونات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نملة"
+      ],
+      "seed_positions": {
+        "نملة": 12
+      }
+    },
+    {
+      "word": "فتات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نملة"
+      ],
+      "seed_positions": {
+        "نملة": 14
+      }
+    },
+    {
+      "word": "مستعمرة نمل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نملة"
+      ],
+      "seed_positions": {
+        "نملة": 17
+      }
+    },
+    {
+      "word": "فطائر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خباز"
+      ],
+      "seed_positions": {
+        "خباز": 13
+      }
+    },
+    {
+      "word": "خبازة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خباز"
+      ],
+      "seed_positions": {
+        "خباز": 15
+      }
+    },
+    {
+      "word": "تنور",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خباز"
+      ],
+      "seed_positions": {
+        "خباز": 17
+      }
+    },
+    {
+      "word": "مخبوزات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خباز"
+      ],
+      "seed_positions": {
+        "خباز": 19
+      }
+    },
+    {
+      "word": "عجانة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "خباز"
+      ],
+      "seed_positions": {
+        "خباز": 20
+      }
+    },
+    {
+      "word": "مناوبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ممرض"
+      ],
+      "seed_positions": {
+        "ممرض": 8
+      }
+    },
+    {
+      "word": "قياس الضغط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ممرض"
+      ],
+      "seed_positions": {
+        "ممرض": 10
+      }
+    },
+    {
+      "word": "رسم هندسي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مهندس"
+      ],
+      "seed_positions": {
+        "مهندس": 12
+      }
+    },
+    {
+      "word": "إشراف",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مهندس"
+      ],
+      "seed_positions": {
+        "مهندس": 19
+      }
+    },
+    {
+      "word": "مخفر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شرطي"
+      ],
+      "seed_positions": {
+        "شرطي": 4
+      }
+    },
+    {
+      "word": "مخالفة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شرطي"
+      ],
+      "seed_positions": {
+        "شرطي": 7
+      }
+    },
+    {
+      "word": "زي رسمي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شرطي"
+      ],
+      "seed_positions": {
+        "شرطي": 12
+      }
+    },
+    {
+      "word": "سيارة شرطة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "شرطي"
+      ],
+      "seed_positions": {
+        "شرطي": 17
+      }
+    },
+    {
+      "word": "جرار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مزارع"
+      ],
+      "seed_positions": {
+        "مزارع": 5
+      }
+    },
+    {
+      "word": "محراث",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مزارع"
+      ],
+      "seed_positions": {
+        "مزارع": 10
+      }
+    },
+    {
+      "word": "نخيل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مزارع"
+      ],
+      "seed_positions": {
+        "مزارع": 12
+      }
+    },
+    {
+      "word": "مزروعات",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مزارع"
+      ],
+      "seed_positions": {
+        "مزارع": 13
+      }
+    },
+    {
+      "word": "فلاح",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مزارع"
+      ],
+      "seed_positions": {
+        "مزارع": 16
+      }
+    },
+    {
+      "word": "غلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مزارع"
+      ],
+      "seed_positions": {
+        "مزارع": 20
+      }
+    },
+    {
+      "word": "منشار",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 2
+      }
+    },
+    {
+      "word": "مطرقة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار",
+        "حداد"
+      ],
+      "seed_positions": {
+        "نجار": 3,
+        "حداد": 2
+      }
+    },
+    {
+      "word": "أثاث",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 5
+      }
+    },
+    {
+      "word": "منضدة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 7
+      }
+    },
+    {
+      "word": "صنفرة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 11
+      }
+    },
+    {
+      "word": "غراء",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 12
+      }
+    },
+    {
+      "word": "مسمار خشب",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 13
+      }
+    },
+    {
+      "word": "مفك",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 14
+      }
+    },
+    {
+      "word": "نجارة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 17
+      }
+    },
+    {
+      "word": "منشار كهربائي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 18
+      }
+    },
+    {
+      "word": "مفصلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نجار"
+      ],
+      "seed_positions": {
+        "نجار": 19
+      }
+    },
+    {
+      "word": "سندان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حداد"
+      ],
+      "seed_positions": {
+        "حداد": 3
+      }
+    },
+    {
+      "word": "لحام",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حداد"
+      ],
+      "seed_positions": {
+        "حداد": 5
+      }
+    },
+    {
+      "word": "شرر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حداد"
+      ],
+      "seed_positions": {
+        "حداد": 9
+      }
+    },
+    {
+      "word": "كماشة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حداد"
+      ],
+      "seed_positions": {
+        "حداد": 10
+      }
+    },
+    {
+      "word": "قضبان",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حداد"
+      ],
+      "seed_positions": {
+        "حداد": 11
+      }
+    },
+    {
+      "word": "خوذة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حداد"
+      ],
+      "seed_positions": {
+        "حداد": 16
+      }
+    },
+    {
+      "word": "حدادة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "حداد"
+      ],
+      "seed_positions": {
+        "حداد": 18
+      }
+    },
+    {
+      "word": "لمبة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مصباح"
+      ],
+      "seed_positions": {
+        "مصباح": 7
+      }
+    },
+    {
+      "word": "مصباح يدوي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مصباح"
+      ],
+      "seed_positions": {
+        "مصباح": 9
+      }
+    },
+    {
+      "word": "فتيلة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مصباح"
+      ],
+      "seed_positions": {
+        "مصباح": 11
+      }
+    },
+    {
+      "word": "أباجورة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مصباح"
+      ],
+      "seed_positions": {
+        "مصباح": 12
+      }
+    },
+    {
+      "word": "وهج",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مصباح"
+      ],
+      "seed_positions": {
+        "مصباح": 15
+      }
+    },
+    {
+      "word": "ليد",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مصباح"
+      ],
+      "seed_positions": {
+        "مصباح": 16
+      }
+    },
+    {
+      "word": "مفتاح كهربائي",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "مصباح"
+      ],
+      "seed_positions": {
+        "مصباح": 20
+      }
+    },
+    {
+      "word": "لحوم",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلاجة"
+      ],
+      "seed_positions": {
+        "ثلاجة": 12
+      }
+    },
+    {
+      "word": "ضاغط",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلاجة"
+      ],
+      "seed_positions": {
+        "ثلاجة": 16
+      }
+    },
+    {
+      "word": "ثلاجة منزلية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلاجة"
+      ],
+      "seed_positions": {
+        "ثلاجة": 19
+      }
+    },
+    {
+      "word": "إذابة",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "ثلاجة"
+      ],
+      "seed_positions": {
+        "ثلاجة": 20
+      }
+    },
+    {
+      "word": "مطل",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نافذة"
+      ],
+      "seed_positions": {
+        "نافذة": 12
+      }
+    },
+    {
+      "word": "تهوية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نافذة"
+      ],
+      "seed_positions": {
+        "نافذة": 13
+      }
+    },
+    {
+      "word": "ستائر",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نافذة"
+      ],
+      "seed_positions": {
+        "نافذة": 17
+      }
+    },
+    {
+      "word": "نافذة زجاجية",
+      "relation_status": "editorial_seed",
+      "related_targets": [
+        "نافذة"
+      ],
+      "seed_positions": {
+        "نافذة": 18
       }
     }
   ]
