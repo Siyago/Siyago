@@ -96,10 +96,15 @@ def main() -> None:
             seen_exact.add(raw)
 
     added = 0
+    seen_normalized = {normalize(word) for word in words}
+    canonical_by_key = {normalize(word): word for word in words}
     for raw in sorted(wordnet_words):
-        if raw not in seen_exact:
+        key = normalize(raw)
+        if raw not in seen_exact and key not in seen_normalized:
             words.append(raw)
             seen_exact.add(raw)
+            seen_normalized.add(key)
+            canonical_by_key[key] = raw
             added += 1
 
     # Restore the existing daily pool to the original spelling where possible.
@@ -113,8 +118,9 @@ def main() -> None:
         raw_item = strip_diacritics(str(item))
         candidate = legacy_map.get(legacy_normalize(raw_item), raw_item)
         key = normalize(candidate)
-        if candidate in seen_exact and key not in daily_seen:
-            daily.append(candidate)
+        canonical = canonical_by_key.get(key)
+        if canonical and key not in daily_seen:
+            daily.append(canonical)
             daily_seen.add(key)
 
     # Add frequent, single-word entries that are also present in the lexical database.
@@ -124,11 +130,11 @@ def main() -> None:
             if not is_single_arabic_word(candidate) or len(candidate) < 3:
                 continue
             key = normalize(candidate)
-            if candidate not in seen_exact or key in daily_seen or key in STOPWORDS or key in PROPER_KEYS:
+            if key not in canonical_by_key or key in daily_seen or key in STOPWORDS or key in PROPER_KEYS:
                 continue
             if not (pos_by_word.get(candidate, set()) & {"n", "v", "a", "s", "r"}):
                 continue
-            daily.append(candidate)
+            daily.append(canonical_by_key[key])
             daily_seen.add(key)
             if len(daily) >= 5000:
                 break
