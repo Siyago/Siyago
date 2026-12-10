@@ -253,22 +253,26 @@ form.addEventListener("submit", async event => {
   const normalized = normalizeWord(word);
   if (!normalized || game.won) return;
 
-  if (game.guesses.some(guess => normalizeWord(guess.word) === normalized)) {
+  // Keep every guess scoped to the selected date only.
+  if (game.date === activeDate && game.guesses.some(guess => normalizeWord(guess.word) === normalized)) {
     message.textContent = "سبق وجرّبت هالكلمة في هذا اللغز. جرّب كلمة ثانية.";
     input.focus();
     return;
   }
 
+  const submittedDate = activeDate;
+  const submittedGame = game;
+  const submittedWarmup = puzzleWarmup;
   submit.disabled = true;
   input.disabled = true;
   message.textContent = "نحسب قرب الكلمة...";
   try {
-    const warmed = await puzzleWarmup;
+    const warmed = await submittedWarmup;
     if (warmed === false) throw new Error("تعذر تجهيز اللغز. حدّث الصفحة وحاول مرة ثانية.");
     const response = await fetch("/api/guess", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ word, date: activeDate })
+      body: JSON.stringify({ word, date: submittedDate })
     });
     let data;
     try { data = await response.json(); }
@@ -278,24 +282,32 @@ form.addEventListener("submit", async event => {
       throw new Error("وصلتنا نتيجة غير مكتملة. حاول مرة ثانية.");
     }
 
-    game.guesses.push({ word, score: data.score, rank: data.rank });
-    game.won = Boolean(data.won);
-    if (game.won && activeDate === today && streakData.lastDate !== today) {
+    submittedGame.guesses.push({ word, score: data.score, rank: data.rank });
+    submittedGame.won = Boolean(data.won);
+    games[submittedDate] = submittedGame;
+    if (submittedGame.won && submittedDate === today && streakData.lastDate !== today) {
       streakData.count = streakData.lastDate === previousDate(today) ? streakData.count + 1 : 1;
       streakData.lastDate = today;
       storage.set(streakKey, JSON.stringify(streakData));
     }
-    persistGame();
-    input.value = "";
-    render();
-    if (!game.won) message.textContent = "تم تسجيل التخمين. جرّب كلمة أقرب!";
+    storage.set(storageKey, JSON.stringify(games));
+    if (submittedDate === today) {
+      storage.set(legacyGameKey, JSON.stringify(submittedGame));
+      storage.set("ctx-ar-history", JSON.stringify(submittedGame.guesses));
+      storage.set("ctx-ar-day", today);
+    }
+    if (activeDate === submittedDate && game === submittedGame) {
+      input.value = "";
+      render();
+      if (!game.won) message.textContent = "تم تسجيل التخمين. جرّب كلمة أقرب!";
+    }
   } catch (error) {
-    message.textContent = error.message || "حدث خطأ أثناء التخمين. حاول مرة ثانية.";
+    if (activeDate === submittedDate) message.textContent = error.message || "حدث خطأ أثناء التخمين. حاول مرة ثانية.";
   } finally {
-    if (!game.won) {
+    if (activeDate === submittedDate && game === submittedGame) {
       submit.disabled = false;
       input.disabled = false;
-      input.focus();
+      if (!game.won) input.focus();
     }
   }
 });
