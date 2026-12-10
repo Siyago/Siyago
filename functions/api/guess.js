@@ -91,7 +91,17 @@ async function buildPuzzle(env, date) {
 
   const dailyWords = [...new Set((WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words).map(word => String(word || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").trim()).filter(Boolean))];
   if (!env.SETUP_KEY) throw new Error("مفتاح SETUP_KEY غير مضبوط في إعدادات المشروع.");
-  const targetWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
+  const candidateWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS daily_puzzles (date TEXT PRIMARY KEY, target_word TEXT NOT NULL)"
+  ).run();
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO daily_puzzles(date, target_word) VALUES(?, ?)"
+  ).bind(date, candidateWord).run();
+  const savedPuzzle = await env.DB.prepare(
+    "SELECT target_word FROM daily_puzzles WHERE date = ?"
+  ).bind(date).first();
+  const targetWord = savedPuzzle?.target_word;
   const targetRow = await env.DB.prepare(
     "SELECT word, vector FROM words WHERE word = ?"
   ).bind(targetWord).first();
@@ -192,6 +202,7 @@ async function getPuzzle(env, date) {
   try {
     const puzzle = await pending;
     cachedPuzzles.set(date, puzzle);
+    while (cachedPuzzles.size > 2) cachedPuzzles.delete(cachedPuzzles.keys().next().value);
     return puzzle;
   } finally {
     loadingPuzzles.delete(date);
