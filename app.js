@@ -130,12 +130,25 @@ function render() {
   $("#best-rank").textContent = count ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
   $("#streak").textContent = new Intl.NumberFormat("ar-SA").format(visibleStreak);
   $("#empty-state").hidden = count > 0;
+  $("#reset").hidden = count === 0;
   submit.disabled = game.won;
   input.disabled = game.won;
   if (game.won) message.textContent = "🎉 أحسنت! اكتشفت كلمة اليوم. ارجع بكرة للغز جديد.";
 }
 
 render();
+
+$("#reset").addEventListener("click", () => {
+  if (!game.guesses.length) return;
+  const accepted = window.confirm("تمسح كل محاولاتك لهذا اليوم؟ ما تقدر تسترجعها بعد المسح.");
+  if (!accepted) return;
+  game = { date: today, guesses: [], won: false };
+  saveGame();
+  input.value = "";
+  message.textContent = "تم مسح المحاولات. تقدر تبدأ من جديد!";
+  render();
+  input.focus();
+});
 
 // جهّز لغز اليوم أثناء قراءة اللاعب للتعليمات بدل انتظار أول تخمين.
 const puzzleWarmup = fetch("/api/guess", { method: "GET", cache: "no-store" })
