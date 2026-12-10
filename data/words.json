@@ -1,6 +1,6 @@
 {
-  "source": "Luraty language-packs Arabic frequency list (Leipzig newswire; CC BY 4.0), filtered for game use",
-  "attribution": "Leipzig Corpora Collection; processed word list from Luraty/language-packs",
+  "source": "Arabic frequency list adapted from Luraty language-packs (https://github.com/Luraty/language-packs), based on Leipzig Corpora Collection Arabic newswire corpora (https://wortschatz-leipzig.de/).",
+  "attribution": "Leipzig Corpora Collection; Luraty language-packs. Original frequency data licensed CC BY 4.0.",
   "license": "CC BY 4.0",
   "words": [
     "يوم",
@@ -5050,5 +5050,6 @@
     "بسكويت",
     "بيتزا",
     "معكرونة"
-  ]
+  ],
+  "changes": "Filtered to Arabic word forms, removed selected function words and duplicates, then added a curated starter vocabulary and a separate 370-word daily puzzle pool."
 }
