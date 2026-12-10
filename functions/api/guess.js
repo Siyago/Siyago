@@ -95,17 +95,9 @@ async function buildPuzzle(env, date) {
     return [normalize(cleaned), cleaned];
   }).filter(([key, word]) => key && word)).values()];
   if (!env.SETUP_KEY) throw new Error("مفتاح SETUP_KEY غير مضبوط في إعدادات المشروع.");
-  const candidateWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
-  await env.DB.prepare(
-    "CREATE TABLE IF NOT EXISTS daily_puzzles (date TEXT PRIMARY KEY, target_word TEXT NOT NULL)"
-  ).run();
-  await env.DB.prepare(
-    "INSERT INTO daily_puzzles(date, target_word) VALUES(?, ?) ON CONFLICT(date) DO UPDATE SET target_word = excluded.target_word"
-  ).bind(date, candidateWord).run();
-  const savedPuzzle = await env.DB.prepare(
-    "SELECT target_word FROM daily_puzzles WHERE date = ?"
-  ).bind(date).first();
-  const targetWord = savedPuzzle?.target_word;
+  // The daily answer is deterministic from the date and secret key.
+  // Do not write it to D1: repeated puzzle builds must not consume the free row-write quota.
+  const targetWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
   const targetRow = await env.DB.prepare(
     "SELECT word, vector FROM words WHERE word = ?"
   ).bind(targetWord).first();
