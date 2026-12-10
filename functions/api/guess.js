@@ -45,10 +45,30 @@ function getRiyadhDate() {
   return values.year + "-" + values.month + "-" + values.day;
 }
 
-function hashDate(date) {
+function hashString(value) {
   let hash = 2166136261;
-  for (let i = 0; i < date.length; i++) hash = Math.imul(hash ^ date.charCodeAt(i), 16777619);
+  for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
   return hash >>> 0;
+}
+
+function shuffledDailyWord(words, date, secret) {
+  const dayNumber = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
+  const cycle = Math.floor(dayNumber / words.length);
+  const position = ((dayNumber % words.length) + words.length) % words.length;
+  let state = hashString(secret + ":" + cycle) || 0x9e3779b9;
+  const random = () => {
+    state = (state + 0x6D2B79F5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+  const shuffled = [...words];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled[position];
 }
 
 async function buildPuzzle(env, date) {
@@ -57,7 +77,8 @@ async function buildPuzzle(env, date) {
   if (!total) throw new Error("قاموس اللعبة غير مجهز. جهّز الكلمات أولاً.");
 
   const dailyWords = WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words;
-  const targetWord = dailyWords[hashDate(date) % dailyWords.length];
+  if (!env.SETUP_KEY) throw new Error("مفتاح SETUP_KEY غير مضبوط في إعدادات المشروع.");
+  const targetWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
   const targetRow = await env.DB.prepare(
     "SELECT word, vector FROM words WHERE word = ?"
   ).bind(targetWord).first();
