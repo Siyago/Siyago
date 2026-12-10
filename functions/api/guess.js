@@ -12,6 +12,13 @@ function normalize(value) {
     .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
+function normalizeAlif(value) {
+  return String(value || "").normalize("NFKC")
+    .replace(/[ًٌٍَُِّْـٰ]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/\s+/g, " ").trim().toLowerCase();
+}
+
 function decodeVector(value) {
   if (typeof value !== "string") throw new Error("بيانات القاموس غير صالحة.");
   if (!value.startsWith("q:")) return JSON.parse(value);
@@ -168,7 +175,7 @@ export async function onRequestPost({ request, env }) {
     if (!vector) throw new Error("لم نتمكن من تحليل الكلمة.");
 
     const similarity = cosine(vector, puzzle.targetVector);
-    const won = rawWord === puzzle.targetWord || (!exactRank && normalizedWord === normalize(puzzle.targetWord));
+    const won = rawWord === puzzle.targetWord || normalizeAlif(rawWord) === normalizeAlif(puzzle.targetWord) || (!exactRank && normalizedWord === normalize(puzzle.targetWord));
     const rank = won ? 1 : (exactRank || puzzle.rankByWord.get(normalizedWord) || findUnknownRank(puzzle.ranked, similarity));
     const score = won ? 100 : Math.max(0, Math.min(99, Math.round((similarity + 1) * 49.5)));
     return Response.json({ word: rawWord, rank, score, won });
