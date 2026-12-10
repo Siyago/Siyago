@@ -23,7 +23,7 @@ button.addEventListener("click", async () => {
         response = await fetch("/api/setup", {
           method: "POST",
           headers: { "content-type": "application/json", "x-setup-key": key },
-          body: JSON.stringify({ offset: currentOffset, limit: 64 }),
+          body: JSON.stringify({ offset: currentOffset, limit: 32 }),
           signal: controller.signal
         });
       } catch (error) {
@@ -38,7 +38,7 @@ button.addEventListener("click", async () => {
       let data;
       try { data = await response.json(); }
       catch {
-        if (failures >= 3) throw new Error("الخادم يرسل استجابة غير مفهومة. أعد المحاولة لاحقًا.");
+        if (failures >= 3) throw new Error("الخادم لم يُكمل دفعة الكلمات. جرّب الاستئناف لاحقًا.");
         failures++;
         status.textContent = "استجابة غير مكتملة؛ أعيد المحاولة من نفس الدفعة (" + failures + "/3)...";
         await new Promise(resolve => setTimeout(resolve, 2500 * failures));
