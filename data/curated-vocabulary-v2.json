@@ -3,8 +3,8 @@
   "language": "ar",
   "status": "10797 candidate words; 10041 normalize to entries in the current R2 dictionary; 756 editorial seed words still need dictionary preparation",
   "source_note": "قائمة المرشحين مبنية على مفردات سياقو الحالية بعد إزالة التكرار الإملائي والكلمات ذات الحرفين، مع ضم كل كلمات العلاقات التحريرية المضافة يدوياً. من أصل القائمة، 10041 كلمة متاحة في القاموس الحالي بعد التطبيع، و756 كلمة من بذور العلاقات لم تُضف بعد إلى قاموس R2؛ لن تظهر هذه الأخيرة كلعب قابل للترتيب حتى تجهيز القاموس.",
-  "word_count": 10797,
-  "unique_normalized_count": 10797,
+  "word_count": 10803,
+  "unique_normalized_count": 10803,
   "editorial_linked_count": 1666,
   "model_ranked_count": 9131,
   "words": [
@@ -168,7 +168,8 @@
       "seed_positions": {
         "ساعة": 1
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "شركة",
@@ -505,7 +506,8 @@
         "قلم": 8,
         "طفل": 20
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "لجنة",
@@ -1084,7 +1086,8 @@
       "seed_positions": {
         "نسر": 13
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "تعاون",
@@ -1453,7 +1456,8 @@
         "طبيب": 3,
         "ممرض": 1
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "الوطنية",
@@ -1502,7 +1506,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "وصف",
@@ -1591,7 +1596,8 @@
         "أم": 3,
         "أب": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "طريق",
@@ -1624,7 +1630,8 @@
         "غرفة": 22,
         "وقت": 1
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "دراسة",
@@ -2392,7 +2399,8 @@
         "كلب": 28,
         "لعبة": 25
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "الأخيرة",
@@ -2894,7 +2902,8 @@
         "صيف": 3,
         "دلفين": 1
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "قرر",
@@ -4189,7 +4198,8 @@
         "أخ": 6,
         "عيد": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "صالح",
@@ -4792,7 +4802,8 @@
       "seed_positions": {
         "صيف": 14
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "اعتقل",
@@ -4974,7 +4985,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أنهم",
@@ -5300,7 +5312,8 @@
       "seed_positions": {
         "صلاة": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "جراء",
@@ -6248,7 +6261,8 @@
         "شمس": 29,
         "ثعبان": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "رؤية",
@@ -6560,7 +6574,8 @@
         "مدرسة": 12,
         "معلم": 8
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "فهم",
@@ -6794,7 +6809,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "إرهابي",
@@ -7152,7 +7168,8 @@
         "شتاء": 15,
         "حداد": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "عملة",
@@ -7617,7 +7634,8 @@
         "مصباح": 5,
         "نافذة": 6
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "هدد",
@@ -7732,7 +7750,8 @@
         "خريف": 5,
         "نافذة": 11
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "الأطراف",
@@ -7834,7 +7853,8 @@
       "seed_positions": {
         "مسجد": 16
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "رجح",
@@ -8790,7 +8810,8 @@
         "ثلج": 11,
         "نسر": 10
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "إقليمية",
@@ -8934,7 +8955,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أصبحت",
@@ -9256,7 +9278,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "تفاصيل",
@@ -9428,7 +9451,8 @@
       "seed_positions": {
         "قمر": 26
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "شفاء",
@@ -9703,7 +9727,8 @@
       "seed_positions": {
         "مدرسة": 3
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "يعرف",
@@ -9817,7 +9842,8 @@
       "seed_positions": {
         "تفاح": 20
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "مخدر",
@@ -10759,7 +10785,8 @@
         "وقت": 30,
         "قمر": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "ركاب",
@@ -12002,7 +12029,8 @@
       "seed_positions": {
         "ربيع": 17
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "استثنائي",
@@ -12378,7 +12406,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "مناع",
@@ -13347,7 +13376,8 @@
         "صحراء": 9,
         "صيف": 2
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "تصميم",
@@ -13454,7 +13484,8 @@
         "غابة": 5,
         "بحيرة": 16
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "مرتزق",
@@ -13756,7 +13787,8 @@
       "seed_positions": {
         "طفل": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "ميشال",
@@ -14350,7 +14382,8 @@
         "صحراء": 23,
         "رمضان": 6
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "رصيد",
@@ -15437,7 +15470,8 @@
         "زهرة": 3,
         "فراشة": 5
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "اليابان",
@@ -15967,7 +16001,8 @@
       "seed_positions": {
         "ليل": 3
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "تركز",
@@ -16878,7 +16913,8 @@
         "صباح": 29,
         "طفل": 25
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "اخترق",
@@ -18795,7 +18831,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "صانع",
@@ -19073,7 +19110,8 @@
         "صباح": 23,
         "قط": 17
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أطراف",
@@ -19229,7 +19267,8 @@
         "عسل": 19,
         "خباز": 8
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "قفز",
@@ -19595,7 +19634,8 @@
         "مسجد": 17,
         "رمضان": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "وجهات",
@@ -20361,7 +20401,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "إنما",
@@ -21200,7 +21241,8 @@
         "شتاء": 3,
         "ثلاجة": 8
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "تقسيم",
@@ -21974,7 +22016,8 @@
         "بقرة": 1,
         "ثلاجة": 11
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "شمسي",
@@ -22698,7 +22741,8 @@
         "مستشفى": 1,
         "ممرض": 5
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "خطيب",
@@ -23127,7 +23171,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "استحوذ",
@@ -23506,7 +23551,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "عيادة",
@@ -24937,7 +24983,8 @@
         "مستشفى": 3,
         "طبيب": 17
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "شيوعي",
@@ -25589,7 +25636,8 @@
         "صديق": 23,
         "تمر": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "المجتمعية",
@@ -25743,7 +25791,8 @@
         "موز": 19,
         "برتقال": 11
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "الجانبان",
@@ -26001,7 +26050,8 @@
         "غرفة": 11,
         "مصباح": 3
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "بغية",
@@ -27687,7 +27737,8 @@
       "seed_positions": {
         "خريف": 15
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "شتوي",
@@ -31364,7 +31415,8 @@
         "طفل": 26,
         "ملابس": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "مقدمتها",
@@ -31799,7 +31851,8 @@
       "seed_positions": {
         "نحلة": 1
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "هيكلة",
@@ -32151,7 +32204,8 @@
         "معلم": 7,
         "رسم": 6
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "الكيميائية",
@@ -34841,7 +34895,8 @@
         "بحيرة": 3,
         "دلفين": 19
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "آخرها",
@@ -36157,7 +36212,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أهدافها",
@@ -39092,7 +39148,8 @@
         "أرز": 19,
         "ثلاجة": 18
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "البرتغال",
@@ -41718,7 +41775,8 @@
         "نحلة": 3,
         "فراشة": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "علماني",
@@ -41806,7 +41864,8 @@
       "seed_positions": {
         "مهندس": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "طرفي",
@@ -45499,7 +45558,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "خنزير",
@@ -45930,7 +45990,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "خيالي",
@@ -47804,7 +47865,8 @@
       "seed_positions": {
         "عائلة": 27
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "صحف",
@@ -48752,7 +48814,8 @@
       "seed_positions": {
         "صحراء": 16
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "مأكول",
@@ -48895,7 +48958,8 @@
         "ليل": 9,
         "مرآة": 26
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "والديمقراطية",
@@ -51133,7 +51197,8 @@
         "حليب": 9,
         "جبن": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "سفيان",
@@ -56926,7 +56991,8 @@
         "ثلج": 8,
         "خريف": 20
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "شهدها",
@@ -57178,7 +57244,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أفعل",
@@ -60151,7 +60218,8 @@
       "seed_positions": {
         "صباح": 10
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "شعفاط",
@@ -71017,7 +71085,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "قاض",
@@ -71031,7 +71100,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "خباز",
@@ -71042,7 +71112,8 @@
       "seed_positions": {
         "خبز": 12
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "بحار",
@@ -71494,7 +71565,8 @@
       "seed_positions": {
         "طباخ": 21
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "برغل",
@@ -71596,7 +71668,8 @@
         "ثعبان": 14,
         "نملة": 16
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "جبن",
@@ -71609,7 +71682,8 @@
         "خبز": 26,
         "حليب": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "زبادي",
@@ -71974,14 +72048,16 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "برتقال",
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "يوسفي",
@@ -72473,7 +72549,8 @@
       "relation_status": "model_ranked",
       "related_targets": [],
       "seed_positions": {},
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "كمبيوتر",
@@ -72751,7 +72828,8 @@
         "سيارة": 12,
         "غرفة": 19
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "صنبور",
@@ -72832,7 +72910,8 @@
         "زرافة": 20,
         "ثعبان": 13
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أدغال",
@@ -73142,7 +73221,8 @@
       "seed_positions": {
         "شمس": 8
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "صباح",
@@ -73153,7 +73233,8 @@
       "seed_positions": {
         "قهوة": 22
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "مجرة",
@@ -73451,7 +73532,8 @@
       "seed_positions": {
         "عائلة": 26
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "احتفال",
@@ -73537,7 +73619,8 @@
         "بحيرة": 11,
         "دلفين": 10
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "غوص",
@@ -74219,7 +74302,8 @@
         "طفل": 7,
         "معلم": 2
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "بكالوريوس",
@@ -74324,7 +74408,8 @@
       "seed_positions": {
         "خريف": 4
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "نووية",
@@ -77048,7 +77133,8 @@
         "سباحة": 7,
         "حديقة": 23
       },
-      "dictionary_available": false
+      "dictionary_available": false,
+      "is_target": true
     },
     {
       "word": "نظارة سباحة",
@@ -77337,7 +77423,8 @@
       "seed_positions": {
         "حديقة": 24
       },
-      "dictionary_available": false
+      "dictionary_available": false,
+      "is_target": true
     },
     {
       "word": "عصفور",
@@ -77801,7 +77888,8 @@
         "عائلة": 2,
         "طفل": 11
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أم",
@@ -77814,7 +77902,8 @@
         "عائلة": 3,
         "طفل": 10
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "أخ",
@@ -77825,7 +77914,8 @@
       "seed_positions": {
         "عائلة": 6
       },
-      "dictionary_available": true
+      "dictionary_available": true,
+      "is_target": true
     },
     {
       "word": "جد",
@@ -79346,7 +79436,8 @@
       "seed_positions": {
         "طائر": 14
       },
-      "dictionary_available": false
+      "dictionary_available": false,
+      "is_target": true
     },
     {
       "word": "ببغاء",
@@ -80815,7 +80906,8 @@
       "seed_positions": {
         "حليب": 1
       },
-      "dictionary_available": false
+      "dictionary_available": false,
+      "is_target": true
     },
     {
       "word": "كالسيوم",
@@ -81121,7 +81213,8 @@
       "seed_positions": {
         "بيض": 13
       },
-      "dictionary_available": false
+      "dictionary_available": false,
+      "is_target": true
     },
     {
       "word": "كتكوت",
@@ -82759,7 +82852,8 @@
       "seed_positions": {
         "أسد": 18
       },
-      "dictionary_available": false
+      "dictionary_available": false,
+      "is_target": true
     },
     {
       "word": "نمر",
@@ -83894,8 +83988,83 @@
         "نافذة": 18
       },
       "dictionary_available": false
+    },
+    {
+      "word": "قط",
+      "relation_status": "target_only",
+      "related_targets": [
+        "قط"
+      ],
+      "seed_positions": {},
+      "dictionary_available": false,
+      "is_target": true
+    },
+    {
+      "word": "أسد",
+      "relation_status": "target_only",
+      "related_targets": [
+        "أسد"
+      ],
+      "seed_positions": {},
+      "dictionary_available": false,
+      "is_target": true
+    },
+    {
+      "word": "فيل",
+      "relation_status": "target_only",
+      "related_targets": [
+        "فيل"
+      ],
+      "seed_positions": {},
+      "dictionary_available": false,
+      "is_target": true
+    },
+    {
+      "word": "دلفين",
+      "relation_status": "target_only",
+      "related_targets": [
+        "دلفين"
+      ],
+      "seed_positions": {},
+      "dictionary_available": false,
+      "is_target": true
+    },
+    {
+      "word": "أرنب",
+      "relation_status": "target_only",
+      "related_targets": [
+        "أرنب"
+      ],
+      "seed_positions": {},
+      "dictionary_available": false,
+      "is_target": true
+    },
+    {
+      "word": "نملة",
+      "relation_status": "target_only",
+      "related_targets": [
+        "نملة"
+      ],
+      "seed_positions": {},
+      "dictionary_available": false,
+      "is_target": true
     }
   ],
   "dictionary_available_count": 10062,
-  "editorial_only_count": 735
+  "editorial_only_count": 735,
+  "target_count": 100,
+  "targets_missing_from_dictionary": [
+    "فراشة",
+    "نحلة",
+    "نسر",
+    "بقرة",
+    "دجاجة",
+    "زرافة",
+    "قط",
+    "أسد",
+    "فيل",
+    "دلفين",
+    "أرنب",
+    "نملة"
+  ]
 }
