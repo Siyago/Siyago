@@ -1,3 +1,5 @@
+import WORD_DATA from "../../data/words.json";
+
 const MODEL = "@cf/baai/bge-m3";
 const PAGE_SIZE = 250;
 let cachedPuzzle = null;
@@ -54,11 +56,12 @@ async function buildPuzzle(env, date) {
   const total = Number(countResult?.total || 0);
   if (!total) throw new Error("قاموس اللعبة غير مجهز. جهّز الكلمات أولاً.");
 
-  const targetIndex = hashDate(date) % total;
+  const dailyWords = WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words;
+  const targetWord = dailyWords[hashDate(date) % dailyWords.length];
   const targetRow = await env.DB.prepare(
-    "SELECT word, vector FROM words ORDER BY word COLLATE NOCASE LIMIT 1 OFFSET ?"
-  ).bind(targetIndex).first();
-  if (!targetRow) throw new Error("تعذر اختيار كلمة اليوم.");
+    "SELECT word, vector FROM words WHERE word = ?"
+  ).bind(targetWord).first();
+  if (!targetRow) throw new Error("كلمة اليوم غير موجودة في القاموس. أعد تهيئة الكلمات من صفحة /setup.html.");
 
   const targetVector = decodeVector(targetRow.vector);
   const ranked = [];
