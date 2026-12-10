@@ -12,12 +12,15 @@ function normalize(value) {
 
 function getDailyWords() {
   const unique = new Map();
-  for (const value of WORD_DATA.words || []) {
+  for (const value of WORD_DATA.dailyWords || []) {
     const word = String(value || "").normalize("NFKC")
       .replace(/[ًٌٍَُِّْـٰ]/g, "")
       .replace(/\s+/g, " ").trim();
     const key = normalize(word);
     if (key && word && !unique.has(key)) unique.set(key, word);
+  }
+  if (unique.size !== 2000) {
+    throw new Error("قائمة الإجابات اليومية يجب أن تحتوي على 2000 كلمة فريدة.");
   }
   return [...unique.values()];
 }
