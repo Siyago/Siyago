@@ -203,3 +203,54 @@ td { height:54px; border-top:1px solid rgba(151,178,207,.12); }
   #play-date,.random-button { padding:0 9px; font-size:10px; }
   #archive-date { padding:0 6px; font-size:11px; }
 }
+
+
+/* Clearer deep navy visual palette */
+:root {
+  --bg: #050d20;
+  --paper: #101d3a;
+  --paper-raised: #17294b;
+  --line: rgba(151, 180, 222, .22);
+  --text: #f5f7ff;
+  --muted: #b2c1dc;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(39, 82, 160, .34), transparent 40rem),
+    radial-gradient(ellipse at 100% 48%, rgba(29, 61, 126, .23), transparent 35rem),
+    radial-gradient(ellipse at 0% 88%, rgba(20, 47, 101, .18), transparent 32rem),
+    var(--bg);
+}
+.topbar { border-color: rgba(151,180,222,.2); }
+.daily-label { color: #c0cce2; }
+.intro p { color: #c0cbe0; }
+.eyebrow { color: #b4c3dc; }
+.play-area {
+  border-color: rgba(133,166,218,.28);
+  background: linear-gradient(145deg, rgba(20,39,75,.98), rgba(9,22,49,.99));
+  box-shadow: 0 18px 48px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.045);
+}
+#guess {
+  border-color: #50658f;
+  background: #07132b;
+}
+#guess::placeholder { color: #a0afca; }
+.stats .stat {
+  border-color: rgba(133,166,218,.25);
+  background: linear-gradient(145deg, rgba(23,42,79,.98), rgba(12,27,57,.98));
+}
+.stat span, .list-heading p, .guess-total { color: #b0bfd9; }
+.table-card {
+  border-color: rgba(133,166,218,.25);
+  background: rgba(10,24,51,.97);
+}
+thead { background: rgba(38,59,103,.86); }
+td { border-top-color: rgba(151,180,222,.17); }
+.puzzle-nav {
+  border-color: rgba(133,166,218,.25);
+  background: linear-gradient(135deg, rgba(22,42,82,.94), rgba(9,23,51,.96));
+}
+.archive-picker label { color: #c0cce2; }
+#archive-date { background: #07132b; border-color: rgba(151,180,222,.34); }
+.footer { border-color: rgba(151,180,222,.2); color: #b0bfd9; }
+.share-button { background: rgba(25,43,78,.9); color: #edf2ff; }
