@@ -143,7 +143,7 @@ async function buildPuzzle(env, date) {
 }
 
 function puzzleCacheKey(date) {
-  return new Request("https://siyago-puzzle-cache.invalid/v2/daily/" + date);
+  return new Request("https://siyago-puzzle-cache.invalid/daily/" + date);
 }
 
 function restorePuzzle(data) {
