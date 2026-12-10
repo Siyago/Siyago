@@ -51,7 +51,6 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare(
       "CREATE TABLE IF NOT EXISTS words (word TEXT PRIMARY KEY, vector TEXT NOT NULL)"
     ).run();
-    if (offset === 0) await env.DB.prepare("DELETE FROM words").run();
 
     const selected = WORDS.slice(offset, offset + limit);
     let processed = 0;
