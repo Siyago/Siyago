@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5"><title>كونتيكستو عربي</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="shell">
+  <header><div class="brand">كونتيكستو <span>عربي</span></div><div class="date" id="date"></div></header>
+  <section class="intro"><h1>وش الكلمة؟</h1><p>خمّن الكلمة السرية. كلما كان تخمينك أقرب في المعنى، اقترب ترتيبك من الرقم 1.</p></section>
+  <form id="guess-form" autocomplete="off">
+    <input id="guess" maxlength="40" placeholder="اكتب كلمة..." aria-label="اكتب تخمينك" required>
+    <button id="submit" type="submit">خمّن</button>
+  </form>
+  <div id="message" role="status"></div>
+  <section class="result-head"><span>تخميناتك</span><span id="count">0 محاولة</span></section>
+  <div class="table-wrap"><table><thead><tr><th>الكلمة</th><th>مدى القرب</th><th>الترتيب</th></tr></thead><tbody id="results"></tbody></table></div>
+  <footer><span>لغز يومي واحد للجميع</span><button id="share" class="share" type="button">مشاركة النتيجة</button></footer>
+</main>
+<script src="/app.js"></script>
+</body></html>

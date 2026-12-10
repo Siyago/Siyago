@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS words (
+  word TEXT PRIMARY KEY,
+  vector TEXT NOT NULL
+);
