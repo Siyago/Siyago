@@ -41,6 +41,7 @@ function formatDate(date) {
 function normalizeWord(word) {
   return String(word || "").normalize("NFKC")
     .replace(/[ًٌٍَُِّْـٰ]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/[ة]/g, "ه")
     .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
@@ -63,7 +64,8 @@ function cleanGame(value, date) {
   }
   return {
     date,
-    guesses: value.guesses.filter(isValidGuess),
+    // Keep legacy guesses without a date, but exclude guesses explicitly saved for another puzzle.
+    guesses: value.guesses.filter(item => isValidGuess(item) && (!item.date || item.date === date)),
     won: value.won === true
   };
 }
@@ -283,8 +285,9 @@ form.addEventListener("submit", async event => {
   const normalized = normalizeWord(word);
   if (!normalized || game.won) return;
 
-  // Keep every guess scoped to the selected date only.
-  if (game.date === activeDate && game.guesses.some(guess => guess.date === activeDate && normalizeWord(guess.word) === normalized)) {
+  // This game object is already isolated by activeDate. Include legacy guesses
+  // without a date, and use the same canonical normalization as the API.
+  if (game.guesses.some(guess => normalizeWord(guess.word) === normalized)) {
     message.textContent = "سبق وجرّبت هالكلمة في هذا اللغز. جرّب كلمة ثانية.";
     input.focus();
     return;
