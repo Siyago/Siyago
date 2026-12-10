@@ -1,45 +1,221 @@
-const $ = s => document.querySelector(s);
-const form = $("#guess-form"), input = $("#guess"), submit = $("#submit");
-const results = $("#results"), message = $("#message");
-let history = JSON.parse(localStorage.getItem("ctx-ar-history") || "[]");
-const today = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Riyadh",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-$("#date").textContent = new Intl.DateTimeFormat("ar-SA",{dateStyle:"full",timeZone:"Asia/Riyadh"}).format(new Date());
-function render(){
-  results.innerHTML = "";
-  history.forEach(item=>{
-    const tr=document.createElement("tr");
-    const word=document.createElement("td"); word.textContent=item.word;
-    const proximity=document.createElement("td");
-    const label=document.createElement("span"); label.textContent=item.score+"%";
-    const meter=document.createElement("div"); meter.className="meter";
-    const fill=document.createElement("i"); fill.style.width=item.score+"%"; meter.append(fill);
-    proximity.append(label,meter);
-    const rank=document.createElement("td"); rank.className="rank"; rank.textContent="#"+item.rank;
-    tr.append(word,proximity,rank); results.append(tr);
-  });
-  $("#count").textContent=history.length+" محاولة";
+const $ = selector => document.querySelector(selector);
+const form = $("#guess-form");
+const input = $("#guess");
+const submit = $("#submit");
+const results = $("#results");
+const message = $("#message");
+const storageKey = "ctx-ar-game";
+const streakKey = "ctx-ar-streak";
+
+function getRiyadhDate(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Riyadh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
 }
-if(localStorage.getItem("ctx-ar-day")!==today){history=[];localStorage.setItem("ctx-ar-history","[]");localStorage.setItem("ctx-ar-day",today)}
+
+function previousDate(date) {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
+}
+
+function normalizeWord(word) {
+  return String(word || "")
+    .normalize("NFKC")
+    .replace(/[ًٌٍَُِّْـٰ]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function readStoredJson(key, fallback) {
+  try {
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function isValidGuess(item) {
+  return item &&
+    typeof item.word === "string" &&
+    Number.isInteger(item.rank) &&
+    item.rank > 0 &&
+    Number.isFinite(item.score) &&
+    item.score >= 0 &&
+    item.score <= 100;
+}
+
+const today = getRiyadhDate();
+const oldDay = localStorage.getItem("ctx-ar-day");
+let game = readStoredJson(storageKey, null);
+if (!game && oldDay === today) {
+  game = {
+    date: today,
+    guesses: readStoredJson("ctx-ar-history", []).filter(isValidGuess),
+    won: false
+  };
+}
+if (game?.date === today && Array.isArray(game.guesses)) {
+  game.guesses = game.guesses.filter(isValidGuess);
+} else {
+  game = { date: today, guesses: [], won: false };
+}
+game.won = game.won === true;
+
+const storedStreak = readStoredJson(streakKey, {});
+const streakData = {
+  count: Number.isInteger(storedStreak?.count) && storedStreak.count > 0 ? storedStreak.count : 0,
+  lastDate: typeof storedStreak?.lastDate === "string" ? storedStreak.lastDate : ""
+};
+const visibleStreak = [today, previousDate(today)].includes(streakData.lastDate) ? streakData.count : 0;
+const displayDate = new Intl.DateTimeFormat("ar-SA", {
+  dateStyle: "full",
+  timeZone: "Asia/Riyadh"
+}).format(new Date());
+$("#date").textContent = displayDate;
+
+const dayNumber = Math.floor((Date.parse(`${today}T00:00:00Z`) - Date.parse("2024-01-01T00:00:00Z")) / 86400000) + 1;
+$("#puzzle-number").textContent = `لغز رقم ${new Intl.NumberFormat("ar-SA").format(dayNumber)}`;
+
+function attemptLabel(count) {
+  if (count === 0) return "٠ محاولة";
+  if (count === 1) return "محاولة واحدة";
+  if (count === 2) return "محاولتان";
+  if (count >= 3 && count <= 10) return `${new Intl.NumberFormat("ar-SA").format(count)} محاولات`;
+  return `${new Intl.NumberFormat("ar-SA").format(count)} محاولة`;
+}
+
+function rankLabel(rank) {
+  return `#${new Intl.NumberFormat("en").format(rank)}`;
+}
+
+function rankClass(rank) {
+  if (rank <= 10) return "rank-hot";
+  if (rank <= 100) return "rank-warm";
+  return "rank-cold";
+}
+
+function saveGame() {
+  localStorage.setItem(storageKey, JSON.stringify(game));
+  localStorage.setItem("ctx-ar-history", JSON.stringify(game.guesses));
+  localStorage.setItem("ctx-ar-day", today);
+}
+
+function render() {
+  results.replaceChildren();
+  const sortedGuesses = [...game.guesses].sort((a, b) => a.rank - b.rank);
+
+  for (const item of sortedGuesses) {
+    const row = document.createElement("tr");
+    const wordCell = document.createElement("td");
+    wordCell.className = "guess-word";
+    wordCell.textContent = item.word;
+
+    const proximityCell = document.createElement("td");
+    proximityCell.className = "proximity-cell";
+    const score = document.createElement("span");
+    score.className = "score";
+    score.textContent = `${new Intl.NumberFormat("ar-SA").format(item.score)}٪`;
+    const meter = document.createElement("span");
+    meter.className = "meter";
+    meter.setAttribute("role", "img");
+    meter.setAttribute("aria-label", `القرب ${item.score} بالمئة`);
+    const fill = document.createElement("span");
+    fill.className = "meter-fill";
+    fill.style.width = `${Math.max(0, Math.min(100, item.score))}%`;
+    meter.append(fill);
+    proximityCell.append(score, meter);
+
+    const rankCell = document.createElement("td");
+    rankCell.className = "rank-cell";
+    const rank = document.createElement("span");
+    rank.className = `rank-pill ${rankClass(item.rank)}`;
+    rank.textContent = rankLabel(item.rank);
+    rankCell.append(rank);
+    row.append(wordCell, proximityCell, rankCell);
+    results.append(row);
+  }
+
+  const count = game.guesses.length;
+  $("#count").textContent = new Intl.NumberFormat("ar-SA").format(count);
+  $("#guess-total").textContent = attemptLabel(count);
+  $("#best-rank").textContent = count ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
+  $("#streak").firstChild.textContent = new Intl.NumberFormat("ar-SA").format(visibleStreak) + " ";
+  $("#empty-state").hidden = count > 0;
+  submit.disabled = game.won;
+  input.disabled = game.won;
+  if (game.won) message.textContent = "🎉 كفو! اكتشفت كلمة اليوم. ارجع بكرة للغز جديد.";
+}
+
 render();
-form.addEventListener("submit",async e=>{
-  e.preventDefault(); const word=input.value.trim().replace(/\s+/g," ");
-  if(!word)return;
-  if(history.some(x=>x.word===word)){message.textContent="جرّبت هالكلمة من قبل.";return}
-  submit.disabled=true; message.textContent="جاري حساب قرب الكلمة...";
-  try{
-    const res=await fetch("/api/guess",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({word})});
-    const data=await res.json(); if(!res.ok)throw new Error(data.error||"تعذر تنفيذ التخمين");
-    history.push({word,score:data.score,rank:data.rank});
-    history.sort((a,b)=>a.rank-b.rank);
-    localStorage.setItem("ctx-ar-history",JSON.stringify(history));
-    render(); input.value="";
-    message.textContent=data.won?"🎉 صح! اكتشفت كلمة اليوم.":"تم تسجيل تخمينك.";
-    if(data.won)submit.disabled=true;
-  }catch(err){message.textContent=err.message}
-  finally{if(!history.some(x=>x.rank===1))submit.disabled=false}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const word = input.value.trim().replace(/\s+/g, " ");
+  const normalized = normalizeWord(word);
+  if (!normalized || game.won) return;
+
+  if (game.guesses.some(guess => normalizeWord(guess.word) === normalized)) {
+    message.textContent = "سبق وجرّبت هالكلمة. جرّب كلمة ثانية!";
+    input.focus();
+    return;
+  }
+
+  submit.disabled = true;
+  input.disabled = true;
+  message.textContent = "نبحث عن موقع كلمتك بين المعاني...";
+  try {
+    const response = await fetch("/api/guess", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ word })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "ما قدرنا نحسب التخمين. حاول مرة ثانية.");
+
+    game.guesses.push({ word, score: data.score, rank: data.rank });
+    game.won = Boolean(data.won);
+    if (game.won) {
+      const lastDate = streakData.lastDate;
+      streakData.count = lastDate === previousDate(today) ? (streakData.count || 0) + 1 : 1;
+      streakData.lastDate = today;
+      localStorage.setItem(streakKey, JSON.stringify(streakData));
+    }
+    saveGame();
+    input.value = "";
+    render();
+    if (!game.won) message.textContent = "انضاف تخمينك! جرّب كلمة قريبة منها.";
+  } catch (error) {
+    message.textContent = error.message || "حدث خطأ أثناء التخمين. حاول مرة ثانية.";
+  } finally {
+    if (!game.won) {
+      submit.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
+  }
 });
-$("#share").addEventListener("click",async()=>{
-  const text=`كونتيكستو عربي ${today}\nعدد المحاولات: ${history.length}\nأفضل ترتيب: ${history.length?Math.min(...history.map(x=>x.rank)):"—"}\nجرّب حظك!`;
-  if(navigator.share){try{await navigator.share({text})}catch{}}
-  else{await navigator.clipboard.writeText(text);message.textContent="نسخت النتيجة."}
+
+$("#share").addEventListener("click", async () => {
+  const best = game.guesses.length ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
+  const outcome = game.won ? "✅ حلّيت اللغز!" : "🔎 ألعب لغز اليوم";
+  const text = `كونتيكستو عربي · ${today}\n${outcome}\nعدد المحاولات: ${new Intl.NumberFormat("ar-SA").format(game.guesses.length)}\nأفضل ترتيب: ${best}\nجرّب حظك!`;
+  try {
+    if (navigator.share) {
+      await navigator.share({ text });
+    } else {
+      await navigator.clipboard.writeText(text);
+      message.textContent = "نسخنا النتيجة، شاركها مع أصحابك!";
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") message.textContent = "تعذّرت مشاركة النتيجة. حاول مرة ثانية.";
+  }
 });
