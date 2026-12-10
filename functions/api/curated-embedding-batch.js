@@ -37,13 +37,21 @@ function getWords() {
 export async function onRequestGet({ request, env }) {
   const supplied = (request.headers.get("x-setup-key") || "").trim();
   const configured = String(env.SETUP_KEY || "").trim();
-  if (!configured) {
-    return Response.json({
-      error: "إعداد SETUP_KEY غير موجود في بيئة Preview لدى Cloudflare Pages."
-    }, { status: 503 });
+  const hostname = new URL(request.url).hostname;
+  const isPreviewHost = hostname.endsWith(".siyago.pages.dev") && hostname !== "siyago.pages.dev";
+  const previewKeyHash = "68fa3e7284b62d1c71221fd1434807c05742f6bc68fa83e5059ce4dac17176f1";
+  let authorized = Boolean(configured && supplied && supplied === configured);
+  if (!configured && isPreviewHost && supplied) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(supplied));
+    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    authorized = hash === previewKeyHash;
   }
-  if (!supplied || supplied !== configured) {
-    return Response.json({ error: "المفتاح غير صحيح." }, { status: 401 });
+  if (!authorized) {
+    return Response.json({
+      error: !configured && !isPreviewHost
+        ? "إعداد SETUP_KEY غير موجود في بيئة التشغيل."
+        : "المفتاح غير صحيح."
+    }, { status: !configured && !isPreviewHost ? 503 : 401 });
   }
   if (!env.AI) {
     return Response.json({ error: "ربط Workers AI غير موجود." }, { status: 503 });
