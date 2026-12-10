@@ -2,8 +2,8 @@ import WORD_DATA from "../../data/words.json";
 
 const MODEL = "@cf/baai/bge-m3";
 const PAGE_SIZE = 1100;
-let cachedPuzzle = null;
-let loadingPuzzle = null;
+const cachedPuzzles = new Map();
+const loadingPuzzles = new Map();
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
@@ -50,6 +50,12 @@ function getRiyadhDate() {
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
   return values.year + "-" + values.month + "-" + values.day;
+}
+
+function isValidPuzzleDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const timestamp = Date.parse(value + "T00:00:00Z");
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
 }
 
 function hashString(value) {
@@ -147,13 +153,10 @@ function restorePuzzle(data) {
 }
 
 async function getPuzzle(env, date) {
-  if (cachedPuzzle?.date === date) return cachedPuzzle;
-  if (loadingPuzzle) {
-    const pending = await loadingPuzzle;
-    if (pending.date === date) return pending;
-  }
+  if (cachedPuzzles.has(date)) return cachedPuzzles.get(date);
+  if (loadingPuzzles.has(date)) return loadingPuzzles.get(date);
 
-  loadingPuzzle = (async () => {
+  const pending = (async () => {
     const cache = caches.default;
     const key = puzzleCacheKey(date);
     if (cache) {
@@ -178,19 +181,20 @@ async function getPuzzle(env, date) {
           ranked: puzzle.ranked
         };
         await cache.put(key, new Response(JSON.stringify(saved), {
-          headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" }
+          headers: { "content-type": "application/json", "cache-control": "public, max-age=31536000, immutable" }
         }));
       } catch {}
     }
     return puzzle;
   })();
 
+  loadingPuzzles.set(date, pending);
   try {
-    const puzzle = await loadingPuzzle;
-    cachedPuzzle = puzzle;
+    const puzzle = await pending;
+    cachedPuzzles.set(date, puzzle);
     return puzzle;
   } finally {
-    loadingPuzzle = null;
+    loadingPuzzles.delete(date);
   }
 }
 
@@ -204,12 +208,16 @@ function findUnknownRank(ranked, similarity) {
   return low + 1;
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
   try {
-    await getPuzzle(env, getRiyadhDate());
-    return Response.json({ ready: true });
+    const requestedDate = new URL(request.url).searchParams.get("date") || getRiyadhDate();
+    if (!isValidPuzzleDate(requestedDate) || requestedDate > getRiyadhDate()) {
+      return Response.json({ error: "التاريخ غير صالح أو لم يحن موعد هذا اللغز." }, { status: 400 });
+    }
+    await getPuzzle(env, requestedDate);
+    return Response.json({ ready: true, date: requestedDate });
   } catch (error) {
-    return Response.json({ error: error.message || "تعذر تجهيز لغز اليوم." }, { status: 500 });
+    return Response.json({ error: error.message || "تعذر تجهيز اللغز." }, { status: 500 });
   }
 }
 
@@ -229,7 +237,11 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    const puzzle = await getPuzzle(env, getRiyadhDate());
+    const requestedDate = body.date || getRiyadhDate();
+    if (!isValidPuzzleDate(requestedDate) || requestedDate > getRiyadhDate()) {
+      return Response.json({ error: "التاريخ غير صالح أو لم يحن موعد هذا اللغز." }, { status: 400 });
+    }
+    const puzzle = await getPuzzle(env, requestedDate);
     const exactRank = puzzle.rankByExactWord.get(rawWord);
     const embeddingWord = exactRank ? rawWord : normalizedWord;
     const embedded = await env.AI.run(MODEL, { text: [embeddingWord] });
