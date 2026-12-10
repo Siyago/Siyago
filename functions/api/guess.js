@@ -258,7 +258,7 @@ export async function onRequestPost({ request, env }) {
     if (!vector) throw new Error("لم نتمكن من تحليل الكلمة.");
 
     const similarity = cosine(vector, puzzle.targetVector);
-    const won = rawWord === puzzle.targetWord || normalizeAlif(rawWord) === normalizeAlif(puzzle.targetWord) || (!exactRank && normalizedWord === normalize(puzzle.targetWord));
+    const won = rawWord === puzzle.targetWord || normalizedWord === normalize(puzzle.targetWord);
     // Rank and proximity come from the same similarity against this date's target.
     const rank = won ? 1 : findUnknownRank(puzzle.ranked, similarity);
     const score = won ? 100 : Math.max(0, Math.min(100, Math.round((similarity + 1) * 500000) / 10000));
