@@ -23,7 +23,13 @@ function encodeVector(vector) {
   return "q:" + max.toPrecision(7) + ":" + btoa(binary);
 }
 
-const WORDS = [...new Set((WORD_DATA.words || []).map(normalize).filter(word => word.length >= 2))];
+function canonicalWord(value) {
+  return String(value || "").normalize("NFKC")
+    .replace(/[ًٌٍَُِّْـٰ]/g, "")
+    .replace(/\s+/g, " ").trim();
+}
+
+const WORDS = [...new Set((WORD_DATA.words || []).map(canonicalWord).filter(word => word.length >= 2))];
 
 export async function onRequestPost({ request, env }) {
   const secret = request.headers.get("x-setup-key");
@@ -45,6 +51,7 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare(
       "CREATE TABLE IF NOT EXISTS words (word TEXT PRIMARY KEY, vector TEXT NOT NULL)"
     ).run();
+    if (offset === 0) await env.DB.prepare("DELETE FROM words").run();
 
     const selected = WORDS.slice(offset, offset + limit);
     let processed = 0;
