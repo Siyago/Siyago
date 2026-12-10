@@ -2,74 +2,70 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111313">
-  <meta name="description" content="لعبة تخمين عربية يومية. اكتشف الكلمة السرية بالاعتماد على قرب المعنى.">
-  <title>كونتيكستو عربي — لغز اليوم</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f7">
+  <meta name="description" content="سياقو: لعبة تخمين الكلمات اليومية. اكتشف الكلمة السرية من خلال قرب المعنى.">
+  <title>سياقو — لعبة تخمين الكلمات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="shell">
+  <main class="page">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="كونتيكستو عربي - الرئيسية">
-        <span class="brand-mark" aria-hidden="true">ك</span>
-        <span>كونتيكستو <b>عربي</b></span>
+      <a class="brand" href="/" aria-label="سياقو - الصفحة الرئيسية">
+        <span class="brand-symbol" aria-hidden="true">س</span>
+        <span>سياقو</span>
       </a>
-      <div class="daily-badge"><span class="live-dot" aria-hidden="true"></span> لغز يومي</div>
+      <div class="daily-label"><span class="daily-dot"></span> لغز اليوم</div>
     </header>
 
-    <section class="intro" aria-labelledby="game-title">
-      <div class="eyebrow"><span id="puzzle-number">لغز اليوم</span><span class="eyebrow-divider">·</span><time id="date"></time></div>
-      <h1 id="game-title">وش الكلمة؟</h1>
-      <p>اكتب أي كلمة واكتشف مدى قربها من الكلمة السرية.<br class="desktop-break"> كلما اقترب المعنى، صار ترتيبك أقرب إلى <strong>١</strong>.</p>
+    <section class="intro">
+      <div class="eyebrow"><span id="puzzle-number">لغز اليوم</span><span class="dot-separator">•</span><time id="date"></time></div>
+      <h1 id="game-title">اكتشف كلمة اليوم</h1>
+      <p>خمّن أي كلمة. الكلمة السرية مخفية، لكن ترتيب تخمينك يوضح مدى قربك منها.<br class="desktop-only"> كلما كان الرقم أصغر، كنت أقرب إلى الحل.</p>
     </section>
 
-    <section class="game-panel" aria-label="لعبة التخمين">
+    <section class="play-area" aria-label="منطقة التخمين">
       <form id="guess-form" autocomplete="off">
-        <label class="sr-only" for="guess">اكتب تخمينك</label>
-        <span class="search-icon" aria-hidden="true"></span>
-        <input id="guess" maxlength="40" placeholder="اكتب كلمة هنا..." aria-label="اكتب تخمينك" required spellcheck="false">
-        <button id="submit" type="submit"><span>خمّن</span><span class="button-arrow" aria-hidden="true">←</span></button>
+        <label class="sr-only" for="guess">اكتب كلمة</label>
+        <input id="guess" maxlength="40" placeholder="اكتب كلمة..." aria-label="اكتب كلمة" required spellcheck="false" autocapitalize="off">
+        <button id="submit" type="submit">تخمين</button>
       </form>
-      <div class="form-hint"><span>اضغط Enter للتخمين</span><span>٤٠ حرفًا كحد أقصى</span></div>
+      <div class="input-meta"><span>اضغط Enter للتخمين</span><span>لغز واحد للجميع</span></div>
       <p id="message" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="stats" aria-label="إحصائيات اليوم">
-      <div class="stat-card"><span class="stat-label">محاولاتك</span><strong id="count">٠</strong></div>
-      <div class="stat-card"><span class="stat-label">أفضل ترتيب</span><strong id="best-rank">—</strong></div>
-      <div class="stat-card"><span class="stat-label">أيام متتالية</span><strong id="streak">٠ <small>🔥</small></strong></div>
+    <section class="stats" aria-label="إحصائيات اللعب">
+      <div class="stat"><span>المحاولات</span><strong id="count">٠</strong></div>
+      <div class="stat"><span>أفضل ترتيب</span><strong id="best-rank">—</strong></div>
+      <div class="stat"><span>سلسلة الحل</span><strong id="streak">٠</strong></div>
     </section>
 
-    <section class="guesses-section" aria-labelledby="guesses-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="guesses-title">تخميناتك</h2>
-          <p>الكلمات الأقرب تظهر في أعلى القائمة</p>
-        </div>
-        <span class="guess-total" id="guess-total">٠ محاولة</span>
+    <section class="guesses" aria-labelledby="guesses-title">
+      <div class="list-heading">
+        <div><h2 id="guesses-title">تخميناتك</h2><p>مرتبة من الأقرب إلى الأبعد</p></div>
+        <span id="guess-total" class="guess-total">٠ محاولة</span>
       </div>
-      <div class="table-wrap">
+      <div class="table-card">
         <table>
-          <thead><tr><th scope="col">الكلمة</th><th scope="col">القرب</th><th scope="col">الترتيب</th></tr></thead>
+          <thead><tr><th scope="col">الكلمة</th><th scope="col">درجة القرب</th><th scope="col">الترتيب</th></tr></thead>
           <tbody id="results"></tbody>
         </table>
-        <div class="empty-state" id="empty-state">
-          <span class="empty-icon" aria-hidden="true">✳</span>
-          <strong>ما فيه تخمينات للحين</strong>
-          <span>أول كلمة منك ممكن تقرّبك من الحل!</span>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-symbol" aria-hidden="true">⌕</span>
+          <strong>ابدأ بأول تخمين</strong>
+          <span>ما فيه كلمات هنا للحين.</span>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <span class="footer-note"><span class="footer-spark" aria-hidden="true">✦</span> كلمة جديدة كل يوم، واللغز واحد للجميع</span>
-      <button id="share" class="share-button" type="button"><span aria-hidden="true">↗</span> مشاركة</button>
+      <span>كلمة جديدة كل يوم</span>
+      <button id="share" class="share-button" type="button"><span aria-hidden="true">↗</span> مشاركة النتيجة</button>
     </footer>
-    <p class="credit">صُنعت بحب لعشّاق الكلمات <span aria-hidden="true">♥</span></p>
+    <div class="footer-caption">سياقو · لعبة كلمات عربية</div>
   </main>
   <script src="/app.js"></script>
 </body>
