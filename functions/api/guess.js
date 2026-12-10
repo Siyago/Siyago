@@ -6,7 +6,7 @@ const EMBEDDING_DIMENSIONS = 512;
 const EXPECTED_WORD_COUNT = new Set((WORD_DATA.words || []).map(value => String(value || "").normalize("NFKC").replace(/[ًٌٍَُِّْـٰ]/g, "").replace(/\s+/g, " ").trim()).filter(word => word.length >= 2)).size;
 const PAGE_SIZE = 1100;
 const FIRST_PUZZLE_DATE = "2024-01-01";
-const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2-siyago-v2-1000/";
+const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2-siyago-v3-daily-overrides/";
 const cachedPuzzles = new Map();
 const CURATED_BY_ANCHOR = new Map((CONTEXT_DATA.anchors || []).map(anchor => [
   normalize(anchor.word),
@@ -88,6 +88,11 @@ function hashString(value) {
 // A deterministic permutation guarantees no answer repeats for 999 consecutive
 // puzzle dates; a new permutation starts only after the entire pool is exhausted.
 function selectDailyAnswer(words, date, secret) {
+  // Explicitly assigned historical/current daily answers take priority over
+  // the rotating 1,000-word pool without changing that pool or its schedule.
+  const override = WORD_DATA.dailyOverrides?.[date];
+  if (typeof override === "string" && override.trim()) return override.trim();
+
   const firstDay = Math.floor(Date.parse(FIRST_PUZZLE_DATE + "T00:00:00Z") / 86400000);
   const dayNumber = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000) - firstDay;
   const cycle = Math.floor(dayNumber / words.length);
@@ -223,8 +228,10 @@ async function buildPuzzle(env, date) {
   );
 
   const targetIndex = ranked.findIndex(item => normalize(item.word) === normalize(targetWord));
-  if (targetIndex < 0) throw new Error("كلمة اللغز غير موجودة في القاموس المجهز.");
 
+  // Some explicitly assigned answers are intentionally outside the existing
+  // R2 dictionary. Their target embedding is still generated above, and an
+  // exact guess wins; all dictionary guesses remain ranked against that vector.
   if (targetIndex > 0) {
     const [target] = ranked.splice(targetIndex, 1);
     ranked.unshift(target);
