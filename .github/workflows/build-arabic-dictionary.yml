@@ -31,5 +31,7 @@ jobs:
             echo "Dictionary is already up to date."
           else
             git commit -m "Expand Arabic dictionary from open lexical sources"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
