@@ -1,17 +1,81 @@
-const MODEL="@cf/baai/bge-m3";
-const WORDS=[ "بحر","محيط","شاطئ","موج","سفينة","سمك","قرش","حوت","غواص","رمل","سماء","سحاب","مطر","برق","رعد","شمس","قمر","نجوم","فضاء","كوكب","أرض","جبل","وادي","صحراء","غابة","شجرة","زهرة","عشب","نهر","بحيرة","ماء","نار","هواء","تراب","مدينة","قرية","شارع","طريق","سيارة","شاحنة","طائرة","قطار","دراجة","سفر","مطار","محطة","مدرسة","جامعة","طالب","معلم","كتاب","قلم","دفتر","مكتبة","مستشفى","طبيب","ممرض","مريض","دواء","علاج","عملية","أسنان","قلب","دم","عين","أذن","يد","قدم","رأس","وجه","شعر","أسرة","أب","أم","أخ","أخت","طفل","صديق","زواج","حب","فرح","حزن","خوف","غضب","ضحك","بكاء","عمل","وظيفة","راتب","مال","سوق","متجر","مطعم","مطبخ","طعام","خبز","أرز","لحم","دجاج","سمك مشوي","قهوة","شاي","حليب","عصير","فاكهة","تفاح","موز","برتقال","تمر","رياضة","كرة","ملعب","لاعب","فريق","سباحة","جري","موسيقى","أغنية","فيلم","مسلسل","كتاب","رواية","قصة","رسم","صورة","كاميرا","هاتف","حاسوب","إنترنت","برنامج","لعبة","ذكاء","لغة","كلمة","معنى","سؤال","جواب","وقت","ساعة","يوم","أسبوع","شهر","سنة","صباح","ليل","ليل","شتاء","صيف","ربيع","خريف","عيد","هدية","مال","ذهب","فضة","ساعة يد","ملابس","قميص","حذاء","باب","نافذة","بيت","غرفة","سرير","كرسي","طاولة","مصباح","مفتاح","قفل","حديقة","حيوان","قط","كلب","حصان","جمل","أسد","نمر","فيل","قرد","طائر","حمامة","نسر","دجاجة","نحلة","فراشة","ثعبان","سلحفاة","تمساح","أرنب","فأر","روبوت","مصنع","مهندس","عامل","شرطي","قاض","محكمة","قانون","حرب","سلام","تاريخ","مستقبل","علم","تجربة","مختبر","كيمياء","فيزياء","رياضيات","طاقة","كهرباء","بطارية","آلة","معدن","حديد","نحاس","بلاستيك","زجاج","ورق","خشب","قطن","صوف","جلد","لون","أحمر","أزرق","أخضر","أبيض","أسود","جميل","سريع","قوي","كبير","صغير","ثقيل","خفيف","بارد","حار","سعيد","حزين","ذكي","غبي","قديم","جديد","قريب","بعيد" ];
-export async function onRequestPost({request,env}){
-  const secret=request.headers.get("x-setup-key");
-  if(!env.SETUP_KEY || secret!==env.SETUP_KEY) return Response.json({error:"غير مصرح."},{status:401});
-  try{
-    await env.DB.prepare("CREATE TABLE IF NOT EXISTS words (word TEXT PRIMARY KEY, vector TEXT NOT NULL)").run();
-    const unique=[...new Set(WORDS)];
-    for(let i=0;i<unique.length;i+=32){
-      const batch=unique.slice(i,i+32);
-      const out=await env.AI.run(MODEL,{text:batch});
-      const stmts=batch.map((word,j)=>env.DB.prepare("INSERT OR REPLACE INTO words(word,vector) VALUES(?,?)").bind(word,JSON.stringify(out.data[j])));
-      await env.DB.batch(stmts);
+import WORD_DATA from "../../data/words.json";
+
+const MODEL = "@cf/baai/bge-m3";
+const BATCH_SIZE = 32;
+const DEFAULT_LIMIT = 128;
+
+function normalize(value) {
+  return String(value || "").normalize("NFKC")
+    .replace(/[ًٌٍَُِّْـٰ]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")
+    .replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function encodeVector(vector) {
+  const max = Math.max(...vector.map(value => Math.abs(value))) || 1;
+  const bytes = new Uint8Array(vector.length);
+  for (let i = 0; i < vector.length; i++) {
+    const signed = Math.max(-127, Math.min(127, Math.round(vector[i] / max * 127)));
+    bytes[i] = signed & 255;
+  }
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return "q:" + max.toPrecision(7) + ":" + btoa(binary);
+}
+
+const WORDS = [...new Set((WORD_DATA.words || []).map(normalize).filter(word => word.length >= 2))];
+
+export async function onRequestPost({ request, env }) {
+  const secret = request.headers.get("x-setup-key");
+  if (!env.SETUP_KEY || secret !== env.SETUP_KEY) {
+    return Response.json({ error: "غير مصرح." }, { status: 401 });
+  }
+
+  let body = {};
+  try { body = await request.json(); } catch {}
+  const offset = Number.isInteger(body.offset) && body.offset >= 0 ? body.offset : 0;
+  const requestedLimit = Number.isInteger(body.limit) ? body.limit : DEFAULT_LIMIT;
+  const limit = Math.max(32, Math.min(256, requestedLimit));
+
+  if (offset >= WORDS.length) {
+    return Response.json({ ok: true, processed: 0, total: WORDS.length, nextOffset: WORDS.length, done: true });
+  }
+
+  try {
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS words (word TEXT PRIMARY KEY, vector TEXT NOT NULL)"
+    ).run();
+
+    const selected = WORDS.slice(offset, offset + limit);
+    let processed = 0;
+
+    for (let i = 0; i < selected.length; i += BATCH_SIZE) {
+      const batch = selected.slice(i, i + BATCH_SIZE);
+      const output = await env.AI.run(MODEL, { text: batch });
+      if (!Array.isArray(output.data) || output.data.length !== batch.length) {
+        throw new Error("استجابة نموذج الكلمات غير مكتملة. أعد المحاولة من نفس موضع البداية.");
+      }
+      const statements = batch.map((word, index) =>
+        env.DB.prepare("INSERT OR REPLACE INTO words(word, vector) VALUES(?, ?)")
+          .bind(word, encodeVector(output.data[index]))
+      );
+      await env.DB.batch(statements);
+      processed += batch.length;
     }
-    return Response.json({ok:true,count:unique.length,message:"تم تجهيز الكلمات. هذه نسخة اختبارية بقاموس محدود."});
-  }catch(e){return Response.json({error:e.message||"فشل التجهيز."},{status:500})}
+
+    const nextOffset = offset + processed;
+    return Response.json({
+      ok: true,
+      processed,
+      total: WORDS.length,
+      nextOffset,
+      remaining: Math.max(0, WORDS.length - nextOffset),
+      done: nextOffset >= WORDS.length,
+      message: nextOffset >= WORDS.length
+        ? "اكتمل تجهيز القاموس العربي."
+        : "تم تجهيز هذه الدفعة. أرسل nextOffset في الطلب التالي لإكمال القاموس."
+    });
+  } catch (error) {
+    return Response.json({ error: error.message || "فشل تجهيز القاموس." }, { status: 500 });
+  }
 }
