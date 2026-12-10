@@ -39,7 +39,6 @@ def strip_diacritics(value: str) -> str:
 def normalize(value: str) -> str:
     value = strip_diacritics(value).lower()
     value = re.sub(r"[أإآ]", "ا", value)
-    value = re.sub(r"[ؤئ]", "ء", value)
     return value.replace("ة", "ه")
 
 def legacy_normalize(value: str) -> str:
