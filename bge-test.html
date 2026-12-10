@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار محرك سياقو</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101114;color:#f4f4f5;font-family:system-ui,-apple-system,sans-serif;padding:24px 16px}.wrap{max-width:720px;margin:auto}h1{font-size:24px;margin:8px 0}p{color:#b9bbc2;line-height:1.8}.panel{background:#1b1d22;border:1px solid #343740;border-radius:14px;padding:16px;margin:18px 0}input,button{width:100%;padding:13px;border-radius:9px;font:inherit}input{background:#101114;border:1px solid #484b55;color:white;margin:8px 0 12px}button{background:#f2f2f2;color:#151515;border:0;font-weight:700}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;color:#ddd}.muted{font-size:13px;color:#9da0a9}
+</style>
+</head>
+<body><main class="wrap">
+<h1>اختبار محرك سياقو</h1>
+<p>يقارن هذا الاختبار BGE-M3 بالمحرك الحالي على 20 كلمة عربية مترابطة. لا يعيد تجهيز القاموس ولا يقرأ أو يكتب في R2.</p>
+<section class="panel">
+<label for="key">مفتاح SETUP_KEY</label>
+<input id="key" type="password" autocomplete="off" placeholder="أدخل المفتاح من إعدادات Cloudflare">
+<button id="run">ابدأ الاختبار</button>
+<p class="muted">المفتاح يُستخدم لإرسال طلب الاختبار فقط ولا يُحفظ في الصفحة.</p>
+</section>
+<section class="panel" id="results" hidden><h2>النتائج</h2><pre id="output"></pre></section>
+<script>
+const button=document.getElementById("run");
+button.addEventListener("click",async()=>{
+ const key=document.getElementById("key").value.trim();
+ if(!key){alert("أدخل مفتاح التهيئة أولًا.");return}
+ button.disabled=true;button.textContent="جارٍ اختبار النموذجين…";
+ const out=document.getElementById("output"), box=document.getElementById("results");
+ box.hidden=false;out.textContent="يتم الآن إرسال عينة صغيرة إلى Workers AI…";
+ try{
+  const response=await fetch("/api/bge-test",{headers:{"x-setup-key":key}});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"فشل الاختبار");
+  const lines=[];
+  for(const [model,result] of Object.entries(data.models)){
+   lines.push(model==="bgeM3"?"\n=== BGE-M3 ===":"\n=== المحرك الحالي ===");
+   lines.push("الأبعاد: "+result.dimensions);
+   for(const [anchor,items] of Object.entries(result.rankings)){
+    lines.push("\nالكلمات الأقرب إلى «"+anchor+"»:");
+    items.forEach((item,i)=>lines.push((i+1)+". "+item.word+" — "+item.similarity));
+   }
+  }
+  out.textContent=lines.join("\n");
+ }catch(error){out.textContent="تعذر الاختبار: "+error.message}
+ finally{button.disabled=false;button.textContent="إعادة الاختبار"}
+});
+</script></main></body></html>
