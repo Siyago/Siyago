@@ -127,11 +127,13 @@ const visibleStreak = [today, previousDate(today)].includes(streakData.lastDate)
 function warmPuzzle(date) {
   return fetch("/api/guess?date=" + encodeURIComponent(date), { method: "GET", cache: "no-store" })
     .then(async response => {
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "تعذر تجهيز هذا اللغز.");
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "تعذر تجهيز هذا اللغز.");
+      if (date === activeDate) {
+        const indicator = $("#puzzle-id");
+        if (indicator) indicator.textContent = "بصمة اللغز: " + (data.puzzleId || "غير متاحة");
       }
-      return true;
+      return data;
     });
 }
 
@@ -166,6 +168,8 @@ function rankClass(rank) {
 
 function updatePuzzleHeading() {
   $("#date").textContent = formatDate(activeDate);
+  const puzzleIndicator = $("#puzzle-id");
+  if (puzzleIndicator) puzzleIndicator.textContent = "جارٍ التحقق من اللغز...";
   $("#puzzle-number").textContent = "لغز رقم " + new Intl.NumberFormat("ar-SA").format(dateNumber(activeDate));
   $("#game-title").textContent = activeDate === today ? "اكتشف كلمة اليوم" : "اكتشف كلمة هذا التاريخ";
   $("#archive-date").value = activeDate;
