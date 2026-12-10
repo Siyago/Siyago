@@ -2,7 +2,7 @@ const keyInput = document.querySelector("#setup-key");
 const button = document.querySelector("#start-setup");
 const status = document.querySelector("#setup-status");
 const fill = document.querySelector("#progress-fill");
-const PROGRESS_KEY = "siyago_dictionary_setup_offset_embeddinggemma2";
+const PROGRESS_KEY = "siyago_dictionary_setup_offset_embeddinggemma2_shards_v1";
 let currentOffset = Number.parseInt(localStorage.getItem(PROGRESS_KEY) || "0", 10);
 if (!Number.isFinite(currentOffset) || currentOffset < 0) currentOffset = 0;
 
@@ -23,7 +23,7 @@ button.addEventListener("click", async () => {
         response = await fetch("/api/setup", {
           method: "POST",
           headers: { "content-type": "application/json", "x-setup-key": key },
-          body: JSON.stringify({ offset: currentOffset, limit: 32 }),
+          body: JSON.stringify({ offset: currentOffset, limit: 256 }),
           signal: controller.signal
         });
       } catch (error) {
