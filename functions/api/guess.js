@@ -1,4 +1,5 @@
 import WORD_DATA from "../../data/words.json";
+import DAILY_ANSWERS from "../../data/daily-answers-2026.json";
 import CONTEXT_DATA from "../../data/contextual-relations-v1.json";
 
 const MODEL = "@cf/google/embeddinggemma-2";
@@ -8,6 +9,7 @@ const PAGE_SIZE = 1100;
 const FIRST_PUZZLE_DATE = "2024-01-01";
 const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2-siyago-v3-daily-overrides/";
 const cachedPuzzles = new Map();
+const DAILY_OVERRIDES = new Map((DAILY_ANSWERS.answers || []).map(item => [item.date, item.word]));
 const CURATED_BY_ANCHOR = new Map((CONTEXT_DATA.anchors || []).map(anchor => [
   normalize(anchor.word),
   (anchor.related || []).map(item => normalize(item.word)).filter(Boolean)
@@ -90,7 +92,7 @@ function hashString(value) {
 function selectDailyAnswer(words, date, secret) {
   // Explicitly assigned historical/current daily answers take priority over
   // the rotating 1,000-word pool without changing that pool or its schedule.
-  const override = WORD_DATA.dailyOverrides?.[date];
+  const override = DAILY_OVERRIDES.get(date);
   if (typeof override === "string" && override.trim()) return override.trim();
 
   const firstDay = Math.floor(Date.parse(FIRST_PUZZLE_DATE + "T00:00:00Z") / 86400000);
