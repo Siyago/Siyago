@@ -207,7 +207,7 @@ form.addEventListener("submit", async event => {
 $("#share").addEventListener("click", async () => {
   const best = game.guesses.length ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
   const outcome = game.won ? "✅ حلّيت اللغز!" : "🔎 ألعب لغز اليوم";
-  const text = `كونتيكستو عربي · ${today}\n${outcome}\nعدد المحاولات: ${new Intl.NumberFormat("ar-SA").format(game.guesses.length)}\nأفضل ترتيب: ${best}\nجرّب حظك!`;
+  const text = `سياقو · ${today}\n${outcome}\nعدد المحاولات: ${new Intl.NumberFormat("ar-SA").format(game.guesses.length)}\nأفضل ترتيب: ${best}\nجرّب حظك!`;
   try {
     if (navigator.share) {
       await navigator.share({ text });
