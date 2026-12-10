@@ -198,7 +198,7 @@ def main() -> None:
             shiberu_added += 1
 
     starter_count = int(current.get("starterWordCount", min(4675, len(current.get("words", [])))))
-    starter_daily_count = int(current.get("starterDailyCount", min(370, len(current.get("dailyWords", [])))))
+    starter_daily_count = int(current.get("starterDailyCount", min(2000, len(current.get("dailyWords", [])))))
     starter_keys = {normalize(word) for word in current.get("words", [])[:starter_count]}
 
     # Restore the existing daily pool to the original spelling where possible.
@@ -217,38 +217,18 @@ def main() -> None:
             daily.append(canonical)
             daily_seen.add(key)
 
-    if used_shiberu:
-        # Shiberu's list is already ranked by frequency and contains dictionary forms.
-        daily_candidates = shiberu_rows
-    else:
-        # Fallback: prioritize WordNet entries with multiple senses.
-        daily_candidates = [
-            raw for raw, pos_set in sorted(
-                pos_by_word.items(),
-                key=lambda item: (-sense_count_by_word.get(item[0], 0), len(item[0]), item[0])
-            )
-            if pos_set & {"n", "v", "a", "s"}
-        ]
-
-    for raw in daily_candidates:
-        key = normalize(raw)
-        if key in daily_seen or key in starter_keys or key in STOPWORDS or key in PROPER_KEYS or len(raw) < 3 or len(raw) > 12:
-            continue
-        canonical = canonical_by_key.get(key)
-        if canonical:
-            daily.append(canonical)
-            daily_seen.add(key)
-            if len(daily) >= 5000:
-                break
-
-    if len(daily) < len(current.get("dailyWords", [])):
-        raise RuntimeError("The rebuilt daily pool unexpectedly lost existing entries.")
+    # The daily answer pool is editorially curated in words.json.
+    # Never expand it automatically from raw frequency lists or lexical databases.
+    if len(daily) != starter_daily_count:
+        raise RuntimeError(
+            f"Curated daily pool expected {starter_daily_count} words, found {len(daily)}."
+        )
 
     current.update({
         "source": "Project starter vocabulary, Arabic WordNet 4.1, Wikidata Arabic Lexemes, Leipzig source attribution, and the Shiberu Arabic MSA frequency list when available.",
         "attribution": "Arabic WordNet by Salah Abdo, derived from Open English WordNet and Princeton WordNet, CC BY 4.0; Wikidata Arabic Lexemes via Luraty language-packs, CC0 1.0; original starter frequency data from Leipzig Corpora Collection via Luraty language-packs, CC BY 4.0; Shiberu Arabic Word Frequency List 2026 by Shiberu, CC BY-SA 4.0 when downloaded successfully.",
         "license": "CC BY-SA 4.0" if used_shiberu else "CC BY 4.0",
-        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Added Wikidata MSA lemmas only when supported by at least two distinct inflected forms. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. When available, the daily pool uses Shiberu dictionary forms ranked by frequency, excluding the original newswire seed; otherwise it falls back to WordNet lexical entries.",
+        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Added Wikidata MSA lemmas only when supported by at least two distinct inflected forms. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. Daily answers use a separately curated 2,000-word pool and are never expanded automatically from raw source lists.",
         "sourceUrl": "https://github.com/Salah-Sal/arabic-wordnet-v4",
         "corpusUrl": "https://github.com/Luraty/language-packs",
         "wikidataLexemesUrl": "https://github.com/Luraty/language-packs/blob/main/languages/ar/SOURCES.md",
@@ -261,6 +241,7 @@ def main() -> None:
         "shiberuAttribution": "Shiberu Arabic Word Frequency List 2026 by Shiberu, licensed under CC BY-SA 4.0." if used_shiberu else None,
         "starterWordCount": starter_count,
         "starterDailyCount": starter_daily_count,
+        "dailyPoolPolicy": "Curated 2,000-word daily answer pool; the 50,000-word words array remains the full guessing vocabulary. Review and edit dailyWords manually; dictionary rebuilds must not expand it automatically.",
         "words": words,
         "dailyWords": daily,
     })
