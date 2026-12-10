@@ -6,7 +6,6 @@ const EXPECTED_WORD_COUNT = new Set((WORD_DATA.words || []).map(value => String(
 const PAGE_SIZE = 1100;
 const PUZZLE_CACHE_PREFIX = "https://siyago-puzzle-cache.invalid/daily-embeddinggemma2/";
 const cachedPuzzles = new Map();
-const loadingPuzzles = new Map();
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
@@ -224,67 +223,63 @@ async function buildPuzzle(env, date) {
 }
 
 async function getPuzzle(env, date) {
+  // Cache only fully resolved puzzle data between requests.
+  // Never share an in-flight Promise across Cloudflare Worker requests.
   if (cachedPuzzles.has(date)) return cachedPuzzles.get(date);
-  if (loadingPuzzles.has(date)) return loadingPuzzles.get(date);
 
-  const pending = (async () => {
-    const cache = caches.default;
-    const key = makePuzzleCacheKey(date);
+  const cache = caches.default;
+  const key = makePuzzleCacheKey(date);
 
-    if (cache) {
-      try {
-        const response = await cache.match(key);
-        if (response) {
-          const saved = await response.json();
-          if (
-            saved?.date === date &&
-            Array.isArray(saved.ranked) &&
-            saved.targetVector &&
-            typeof saved.targetWord === "string"
-          ) {
-            return restorePuzzle(saved);
+  if (cache) {
+    try {
+      const response = await cache.match(key);
+      if (response) {
+        const saved = await response.json();
+        if (
+          saved?.date === date &&
+          Array.isArray(saved.ranked) &&
+          saved.targetVector &&
+          typeof saved.targetWord === "string"
+        ) {
+          const puzzle = restorePuzzle(saved);
+          cachedPuzzles.set(date, puzzle);
+          while (cachedPuzzles.size > 2) {
+            cachedPuzzles.delete(cachedPuzzles.keys().next().value);
           }
+          return puzzle;
         }
-      } catch {
-        // A corrupt cache entry is ignored and rebuilt from D1.
       }
+    } catch {
+      // A corrupt cache entry is ignored and rebuilt from R2.
     }
-
-    const puzzle = await buildPuzzle(env, date);
-
-    if (cache) {
-      try {
-        const saved = {
-          date: puzzle.date,
-          targetWord: puzzle.targetWord,
-          targetVector: puzzle.targetVector,
-          ranked: puzzle.ranked
-        };
-        await cache.put(key, new Response(JSON.stringify(saved), {
-          headers: {
-            "content-type": "application/json",
-            "cache-control": "public, max-age=31536000, immutable"
-          }
-        }));
-      } catch {
-        // Cache failure must not invalidate a successfully built puzzle.
-      }
-    }
-
-    return puzzle;
-  })();
-
-  loadingPuzzles.set(date, pending);
-  try {
-    const puzzle = await pending;
-    cachedPuzzles.set(date, puzzle);
-    while (cachedPuzzles.size > 2) {
-      cachedPuzzles.delete(cachedPuzzles.keys().next().value);
-    }
-    return puzzle;
-  } finally {
-    loadingPuzzles.delete(date);
   }
+
+  const puzzle = await buildPuzzle(env, date);
+
+  if (cache) {
+    try {
+      const saved = {
+        date: puzzle.date,
+        targetWord: puzzle.targetWord,
+        targetVector: puzzle.targetVector,
+        ranked: puzzle.ranked
+      };
+      await cache.put(key, new Response(JSON.stringify(saved), {
+        headers: {
+          "content-type": "application/json",
+          "cache-control": "public, max-age=31536000, immutable"
+        }
+      }));
+    } catch {
+      // Cache failure must not invalidate a successfully built puzzle.
+    }
+  }
+
+  cachedPuzzles.set(date, puzzle);
+  while (cachedPuzzles.size > 2) {
+    cachedPuzzles.delete(cachedPuzzles.keys().next().value);
+  }
+  return puzzle;
 }
 
 function rankForGuess(puzzle, normalizedWord, similarity) {
