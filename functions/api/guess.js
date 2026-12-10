@@ -241,7 +241,7 @@ async function buildPuzzle(env, date) {
 
   return {
     date,
-    targetWord: ranked[0].word,
+    targetWord,
     targetVector,
     ranked,
     ...makeRankIndexes(ranked),
