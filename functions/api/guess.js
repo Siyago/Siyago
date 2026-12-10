@@ -8,7 +8,7 @@ let loadingPuzzle = null;
 function normalize(value) {
   return String(value || "").normalize("NFKC")
     .replace(/[ًٌٍَُِّْـٰ]/g, "")
-    .replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "").replace(/[ة]/g, "ه").replace(/ى/g, "ي")
+    .replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/[ة]/g, "ه").replace(/ى/g, "ي")
     .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
@@ -76,7 +76,7 @@ async function buildPuzzle(env, date) {
   const total = Number(countResult?.total || 0);
   if (!total) throw new Error("قاموس اللعبة غير مجهز. جهّز الكلمات أولاً.");
 
-  const dailyWords = WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words;
+  const dailyWords = [...new Set((WORD_DATA.dailyWords?.length ? WORD_DATA.dailyWords : WORD_DATA.words).map(normalize).filter(Boolean))];
   if (!env.SETUP_KEY) throw new Error("مفتاح SETUP_KEY غير مضبوط في إعدادات المشروع.");
   const targetWord = shuffledDailyWord(dailyWords, date, env.SETUP_KEY);
   const targetRow = await env.DB.prepare(
