@@ -1,0 +1,41 @@
+name: Run Arabic FastText candidate build
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/run-arabic-fasttext-candidate.yml"
+permissions:
+  contents: write
+jobs:
+  build-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout isolated evaluation branch
+        uses: actions/checkout@v4
+        with:
+          ref: arabic-fasttext-evaluation
+          persist-credentials: true
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fasttext-wheel numpy
+      - name: Download official Arabic Wikipedia FastText model
+        run: |
+          curl --fail --location --retry 3 --output /tmp/wiki.ar.zip https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.ar.zip
+          unzip -o /tmp/wiki.ar.zip -d /tmp/fasttext-model
+          find /tmp/fasttext-model -type f -name "*.bin" -print -quit > /tmp/model-path.txt
+          test -s /tmp/model-path.txt
+      - name: Extract Siyago vocabulary and evaluate associations
+        run: |
+          MODEL="$(cat /tmp/model-path.txt)"
+          python scripts/extract_fasttext_vectors.py --model "$MODEL"
+          python scripts/evaluate_fasttext.py
+      - name: Commit candidate data to evaluation branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fasttext-vectors.json reports/fasttext-evaluation.json
+          git commit -m "Build Arabic FastText candidate and evaluation report"
+          git push origin HEAD:arabic-fasttext-evaluation
