@@ -1,6 +1,7 @@
 import WORD_DATA from "../../data/words.json";
 
-const MODEL = "@cf/baai/bge-m3";
+const MODEL = "@cf/google/embeddinggemma-2";
+const EMBEDDING_DIMENSIONS = 512;
 const BATCH_SIZE = 32;
 const DEFAULT_LIMIT = 128;
 
@@ -57,13 +58,17 @@ export async function onRequestPost({ request, env }) {
 
     for (let i = 0; i < selected.length; i += BATCH_SIZE) {
       const batch = selected.slice(i, i + BATCH_SIZE);
-      const output = await env.AI.run(MODEL, { text: batch });
-      if (!Array.isArray(output.data) || output.data.length !== batch.length) {
+      const output = await env.AI.run(MODEL, {
+        input: batch.map(word => "task: clustering | query: " + normalize(word)),
+        dimensions: EMBEDDING_DIMENSIONS
+      });
+      if (!Array.isArray(output.data) || output.data.length !== batch.length ||
+          output.data.some(item => !Array.isArray(item?.embedding) || item.embedding.length !== EMBEDDING_DIMENSIONS)) {
         throw new Error("استجابة نموذج الكلمات غير مكتملة. أعد المحاولة من نفس موضع البداية.");
       }
       const statements = batch.map((word, index) =>
         env.DB.prepare("INSERT OR REPLACE INTO words(word, vector) VALUES(?, ?)")
-          .bind(word, encodeVector(output.data[index]))
+          .bind(word, encodeVector(output.data[index].embedding))
       );
       await env.DB.batch(statements);
       processed += batch.length;
