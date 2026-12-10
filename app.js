@@ -144,6 +144,11 @@ function render() {
 
 render();
 
+// جهّز لغز اليوم أثناء قراءة اللاعب للتعليمات بدل انتظار أول تخمين.
+const puzzleWarmup = fetch("/api/guess", { method: "GET", cache: "no-store" })
+  .then(response => response.ok)
+  .catch(() => false);
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const word = input.value.trim().replace(/\s+/g, " ");
@@ -160,6 +165,7 @@ form.addEventListener("submit", async event => {
   input.disabled = true;
   message.textContent = "نحسب قرب الكلمة...";
   try {
+    await puzzleWarmup;
     const response = await fetch("/api/guess", {
       method: "POST",
       headers: { "content-type": "application/json" },
