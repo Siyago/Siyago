@@ -4,6 +4,7 @@ const MODEL = "@cf/google/embeddinggemma-2";
 const EMBEDDING_DIMENSIONS = 512;
 const BATCH_SIZE = 32;
 const SHARD_SIZE = 256;
+const REQUEST_SIZE = 64;
 const R2_PREFIX = "embeddings/";
 
 function normalize(value) {
@@ -46,12 +47,12 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch {}
   const offset = Number.isInteger(body.offset) && body.offset >= 0 ? body.offset : 0;
   const requestedLimit = Number.isInteger(body.limit) ? body.limit : SHARD_SIZE;
-  const limit = Math.max(SHARD_SIZE, Math.min(SHARD_SIZE, requestedLimit));
+  const limit = Math.max(1, Math.min(REQUEST_SIZE, requestedLimit));
 
   if (offset >= WORDS.length) {
     return Response.json({ ok: true, processed: 0, total: WORDS.length, nextOffset: WORDS.length, done: true });
   }
-  if (offset % SHARD_SIZE !== 0) {
+  if (offset % REQUEST_SIZE !== 0) {
     return Response.json({ error: "موضع الاستئناف غير متوافق مع حجم الدفعة. ابدأ من آخر تقدم محفوظ." }, { status: 400 });
   }
 
@@ -73,7 +74,18 @@ export async function onRequestPost({ request, env }) {
 
     const shardId = Math.floor(offset / SHARD_SIZE);
     const key = R2_PREFIX + String(shardId).padStart(6, "0") + ".json";
-    await env.DICTIONARY.put(key, JSON.stringify(packed), {
+    // Each request processes 64 words, but R2 keeps the existing 256-word shard format.
+    // Replace this segment in-place so retries never duplicate entries or erase earlier segments.
+    const shardOffset = offset % SHARD_SIZE;
+    let merged = [];
+    if (shardOffset > 0) {
+      const previousObject = await env.DICTIONARY.get(key);
+      if (!previousObject) throw new Error("جزء القاموس السابق غير موجود في R2؛ أعد المحاولة من نفس الموضع.");
+      merged = await previousObject.json();
+      if (!Array.isArray(merged)) throw new Error("بيانات جزء القاموس السابق غير صالحة.");
+    }
+    for (let i = 0; i < packed.length; i++) merged[shardOffset + i] = packed[i];
+    await env.DICTIONARY.put(key, JSON.stringify(merged), {
       httpMetadata: { contentType: "application/json" }
     });
 
