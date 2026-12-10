@@ -14,7 +14,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "words.json"
 WORDNET_URL = "https://raw.githubusercontent.com/Salah-Sal/arabic-wordnet-v4/main/output/awn4.xml.gz"
-FREQUENCY_URL = "https://raw.githubusercontent.com/Luraty/language-packs/main/languages/ar/out/frequency.txt"
 
 STOPWORDS = set("""
 في من على أن إن ان إلى الى عن مع ما لا لم لن قد كل كما أو او و ثم بل هل هو هي هم هن هذا هذه ذلك تلك
@@ -67,12 +66,11 @@ def main() -> None:
         current = json.load(handle)
 
     temp_xml = ROOT / "awn4.xml.gz"
-    temp_frequency = ROOT / "arabic-frequency.txt"
     download(WORDNET_URL, temp_xml)
-    download(FREQUENCY_URL, temp_frequency)
 
     wordnet_words: dict[str, set[str]] = {}
     pos_by_word: dict[str, set[str]] = {}
+    sense_count_by_word: dict[str, int] = {}
     with gzip.open(temp_xml, "rb") as source:
         for _, element in ET.iterparse(source, events=("end",)):
             if element.tag == "LexicalEntry":
@@ -80,10 +78,12 @@ def main() -> None:
                 if lemma is not None:
                     raw = strip_diacritics(lemma.attrib.get("writtenForm", ""))
                     pos = lemma.attrib.get("partOfSpeech", "")
+                    sense_count = len(element.findall("Sense"))
                     key = normalize(raw)
                     if is_single_arabic_word(raw) and key and key not in STOPWORDS and key not in PROPER_KEYS:
                         wordnet_words.setdefault(raw, set()).add(key)
                         pos_by_word.setdefault(raw, set()).add(pos)
+                        sense_count_by_word[raw] = max(sense_count_by_word.get(raw, 0), sense_count)
                 element.clear()
 
     # Preserve distinct dictionary spellings in storage. Normalization is for guesses only.
@@ -123,18 +123,24 @@ def main() -> None:
             daily.append(canonical)
             daily_seen.add(key)
 
-    # Add frequent, single-word entries that are also present in the lexical database.
-    with temp_frequency.open(encoding="utf-8") as handle:
-        for line in handle:
-            candidate = strip_diacritics(line.strip())
-            if not is_single_arabic_word(candidate) or len(candidate) < 3:
-                continue
-            key = normalize(candidate)
-            if key not in canonical_by_key or key in daily_seen or key in STOPWORDS or key in PROPER_KEYS:
-                continue
-            if not (pos_by_word.get(candidate, set()) & {"n", "v", "a", "s", "r"}):
-                continue
-            daily.append(canonical_by_key[key])
+    # Build the rest of the daily pool from single-word WordNet entries with
+    # multiple senses first. This avoids turning a newswire frequency list into
+    # the game's daily answer source.
+    daily_candidates = []
+    for raw, pos_set in pos_by_word.items():
+        key = normalize(raw)
+        if key in daily_seen or key in STOPWORDS or key in PROPER_KEYS or len(raw) < 3 or len(raw) > 12:
+            continue
+        if not (pos_set & {"n", "v", "a", "s"}):
+            continue
+        daily_candidates.append((sense_count_by_word.get(raw, 0), raw))
+
+    daily_candidates.sort(key=lambda item: (-item[0], len(item[1]), item[1]))
+    for _, raw in daily_candidates:
+        key = normalize(raw)
+        canonical = canonical_by_key.get(key)
+        if canonical and key not in daily_seen:
+            daily.append(canonical)
             daily_seen.add(key)
             if len(daily) >= 5000:
                 break
@@ -144,9 +150,9 @@ def main() -> None:
 
     current.update({
         "source": "Project starter vocabulary plus Arabic WordNet 4.1 and Leipzig Arabic frequency data.",
-        "attribution": "Arabic WordNet 4.1 by Salah Abdo, derived from Open English WordNet and Princeton WordNet, CC BY 4.0; Leipzig Corpora Collection Arabic newswire via Luraty language-packs, CC BY 4.0.",
+        "attribution": "Arabic WordNet 4.1 by Salah Abdo, derived from Open English WordNet and Princeton WordNet, CC BY 4.0; the original starter frequency data is from Leipzig Corpora Collection via Luraty language-packs, CC BY 4.0.",
         "license": "CC BY 4.0",
-        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. The daily pool combines the existing starter set with frequent dictionary-backed words.",
+        "changes": "Filtered to single-word Arabic lexical entries; removed diacritics, multiword entries, non-Arabic forms, selected function words and named entities. Distinct spellings remain separate in storage; spelling normalization is applied only when comparing guesses. The daily pool combines the starter set with single-word WordNet entries, prioritizing lexemes with multiple senses rather than newswire terms.",
         "sourceUrl": "https://github.com/Salah-Sal/arabic-wordnet-v4",
         "corpusUrl": "https://github.com/Luraty/language-packs",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -159,10 +165,9 @@ def main() -> None:
 
     DATA_FILE.write_text(json.dumps(current, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     temp_xml.unlink(missing_ok=True)
-    temp_frequency.unlink(missing_ok=True)
     print(f"Dictionary words: {len(words)} (added {added})")
     print(f"Daily candidates: {len(daily)}")
-    print("Distinct canonical spellings are retained; normalization is used only for matching guesses.")
+    print("Distinct canonical spellings are retained; the daily pool is selected from WordNet, not newswire frequency.")
 
 if __name__ == "__main__":
     main()
