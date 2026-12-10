@@ -192,8 +192,11 @@ function render() {
     const fill = document.createElement("span");
     fill.className = "meter-fill " + rankClass(item.rank);
     fill.style.width = Math.max(0, Math.min(100, item.score)) + "%";
+    const scoreLabel = document.createElement("span");
+    scoreLabel.className = "score-label";
+    scoreLabel.textContent = Number(item.score).toFixed(4) + "%";
     meter.append(fill);
-    rankCell.append(rank, meter);
+    rankCell.append(rank, meter, scoreLabel);
 
     row.append(wordCell, rankCell);
     results.append(row);
