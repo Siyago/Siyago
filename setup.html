@@ -3,171 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111313">
+  <meta name="theme-color" content="#f7f8f7">
   <meta name="robots" content="noindex,nofollow">
-  <title>تهيئة قاعدة الكلمات — كونتيكستو عربي</title>
+  <title>تهيئة قاموس سياقو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
-    .setup-panel {
-      width: min(100% - 36px, 560px);
-      margin: 72px auto;
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--surface);
-    }
-
-    .setup-panel h1 {
-      margin: 0 0 8px;
-      font-size: clamp(28px, 7vw, 36px);
-    }
-
-    .setup-panel p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .setup-form {
-      display: grid;
-      gap: 12px;
-    }
-
-    .setup-form label {
-      font-weight: 700;
-    }
-
-    .setup-form input {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      background: var(--bg);
-      color: var(--text);
-      direction: ltr;
-      text-align: left;
-    }
-
-    .setup-form input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(196, 238, 105, .15);
-    }
-
-    .setup-form button {
-      min-height: 48px;
-      border: 0;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #171a13;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .setup-form button:disabled {
-      cursor: wait;
-      opacity: .65;
-    }
-
-    .setup-response {
-      margin-top: 20px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-    }
-
-    .setup-response[hidden] {
-      display: none;
-    }
-
-    .setup-response h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-    }
-
-    .setup-response pre {
-      margin: 0;
-      color: var(--text);
-      direction: ltr;
-      text-align: left;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      font: 14px/1.6 ui-monospace, monospace;
-    }
-
-    @media (max-width: 480px) {
-      .setup-panel {
-        margin-top: 36px;
-        padding: 20px;
-      }
-    }
+    .setup-card{margin:42px auto 0;padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .setup-card h1{margin:0 0 8px;font-size:23px}
+    .setup-card p{color:var(--muted);font-size:13px;line-height:1.9}
+    .setup-card label{display:block;margin:18px 0 7px;font-size:13px;font-weight:700}
+    .setup-card input{width:100%;height:48px;border:1px solid #d9ded9;border-radius:8px;padding:0 12px;direction:ltr}
+    .setup-card button{width:100%;height:47px;margin-top:12px;border:0;border-radius:8px;background:var(--green);color:white;font-weight:700}
+    .setup-card button:disabled{opacity:.55}
+    .progress{height:8px;margin-top:20px;overflow:hidden;border-radius:8px;background:#edf0ed}
+    .progress span{display:block;width:0;height:100%;background:var(--green);transition:width .2s}
+    #setup-status{min-height:28px;margin-top:12px;color:#5f6b62;font-size:13px}
+    .warning{padding:10px;border-radius:8px;background:#f7f8f7}
   </style>
 </head>
 <body>
-  <main class="setup-panel">
-    <h1>تهيئة قاعدة الكلمات</h1>
-    <p>أدخل مفتاح التهيئة لإرسال طلب تجهيز قاعدة الكلمات.</p>
-    <form class="setup-form" id="setup-form" autocomplete="off">
-      <label for="setup-key">مفتاح التهيئة</label>
-      <input id="setup-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-      <button id="setup-submit" type="submit">تهيئة قاعدة الكلمات</button>
-    </form>
-    <section class="setup-response" id="setup-response" aria-live="polite" aria-atomic="true" hidden>
-      <h2 id="response-heading"></h2>
-      <pre id="response-body"></pre>
+  <main class="page">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-symbol">س</span><span>سياقو</span></a><span class="daily-label">تهيئة القاموس</span></header>
+    <section class="setup-card">
+      <h1>تجهيز كلمات اللعبة</h1>
+      <p>أدخل مفتاح التهيئة الذي أعددته في Cloudflare. ستُرسل الكلمات على دفعات تلقائيًا حتى يكتمل تجهيز القاموس.</p>
+      <p class="warning">المفتاح يُستخدم داخل هذه الصفحة فقط ولا يتم حفظه في المتصفح.</p>
+      <label for="setup-key">مفتاح التهيئة (SETUP_KEY)</label>
+      <input id="setup-key" type="password" autocomplete="off" placeholder="أدخل المفتاح">
+      <button id="start-setup" type="button">بدء تجهيز القاموس</button>
+      <div class="progress"><span id="progress-fill"></span></div>
+      <p id="setup-status" role="status" aria-live="polite">القاموس يحتوي على ٤٦٧٥ كلمة عربية.</p>
     </section>
   </main>
-  <script>
-    const form = document.getElementById("setup-form");
-    const keyInput = document.getElementById("setup-key");
-    const submitButton = document.getElementById("setup-submit");
-    const responsePanel = document.getElementById("setup-response");
-    const responseHeading = document.getElementById("response-heading");
-    const responseBody = document.getElementById("response-body");
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!keyInput.value) {
-        keyInput.reportValidity();
-        return;
-      }
-
-      let setupKey = keyInput.value;
-      keyInput.value = "";
-      submitButton.disabled = true;
-      responsePanel.hidden = false;
-      responseHeading.textContent = "جارٍ إرسال الطلب...";
-      responseBody.textContent = "";
-
-      try {
-        const response = await fetch("/api/setup", {
-          method: "POST",
-          headers: { "x-setup-key": setupKey }
-        });
-        const responseText = await response.text();
-        let displayText = responseText || "(لا يوجد محتوى في الاستجابة)";
-
-        try {
-          displayText = JSON.stringify(JSON.parse(responseText), null, 2);
-        } catch {
-          // Keep non-JSON API responses readable as plain text.
-        }
-
-        responseHeading.textContent = `استجابة الخادم — HTTP ${response.status} ${response.statusText}`.trim();
-        responseBody.textContent = displayText.split(setupKey).join("[مخفي]");
-      } catch {
-        responseHeading.textContent = "تعذّر إكمال الطلب";
-        responseBody.textContent = "تعذّر الاتصال بالخادم. تحقّق من الاتصال ثم حاول مرة أخرى.";
-      } finally {
-        setupKey = "";
-        submitButton.disabled = false;
-      }
-    });
-  </script>
+  <script src="/setup-client.js"></script>
 </body>
 </html>
