@@ -253,16 +253,15 @@ export async function onRequestPost({ request, env }) {
       return Response.json({ error: "التاريخ غير صالح أو لم يحن موعد هذا اللغز." }, { status: 400 });
     }
     const puzzle = await getPuzzle(env, requestedDate);
-    const exactRank = puzzle.rankByExactWord.get(rawWord);
-    const embeddingWord = exactRank ? rawWord : normalizedWord;
-    const embedded = await env.AI.run(MODEL, { text: [embeddingWord] });
+    const embedded = await env.AI.run(MODEL, { text: [normalizedWord] });
     const vector = embedded.data?.[0];
     if (!vector) throw new Error("لم نتمكن من تحليل الكلمة.");
 
     const similarity = cosine(vector, puzzle.targetVector);
     const won = rawWord === puzzle.targetWord || normalizeAlif(rawWord) === normalizeAlif(puzzle.targetWord) || (!exactRank && normalizedWord === normalize(puzzle.targetWord));
-    const rank = won ? 1 : (exactRank || puzzle.rankByWord.get(normalizedWord) || findUnknownRank(puzzle.ranked, similarity));
-    const score = won ? 100 : Math.max(0, Math.min(100, Math.round(((similarity + 1) * 50) * 100) / 100));
+    // Rank and proximity come from the same similarity against this date's target.
+    const rank = won ? 1 : findUnknownRank(puzzle.ranked, similarity);
+    const score = won ? 100 : Math.max(0, Math.min(100, Math.round((similarity + 1) * 500000) / 10000));
     return Response.json({ word: rawWord, rank, score, won });
   } catch (error) {
     return Response.json({ error: error.message || "حدث خطأ أثناء حساب التخمين." }, { status: 500 });
