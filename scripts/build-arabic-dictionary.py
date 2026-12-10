@@ -63,6 +63,9 @@ def download(url: str, destination: Path) -> None:
                 break
             output.write(chunk)
 
+PROPER_KEYS = {normalize(word) for word in PROPER_NAMES_AND_PLACES}
+
+
 def main() -> None:
     with DATA_FILE.open(encoding="utf-8") as handle:
         current = json.load(handle)
@@ -83,7 +86,7 @@ def main() -> None:
                     pos = lemma.attrib.get("partOfSpeech", "")
                     if is_single_arabic_word(raw):
                         key = normalize(raw)
-                        if key and key not in STOPWORDS and key not in {normalize(x) for x in PROPER_NAMES_AND_PLACES}:
+                        if key and key not in STOPWORDS and key not in PROPER_KEYS:
                             previous = wordnet_by_key.get(key)
                             # Prefer standard Arabic spellings with hamza and ta marbuta.
                             score = sum(raw.count(ch) for ch in "أإآؤئءة")
@@ -141,7 +144,7 @@ def main() -> None:
             key = normalize(candidate)
             if key not in seen or key in daily_seen or key in STOPWORDS:
                 continue
-            if key in {normalize(x) for x in PROPER_NAMES_AND_PLACES}:
+            if key in PROPER_KEYS:
                 continue
             if not (pos_by_key.get(key, set()) & {"n", "v", "a", "s", "r"}):
                 continue
