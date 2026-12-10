@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build a filtered Arabic game dictionary from openly licensed lexical data."""
+"""Build a filtered Arabic game dictionary from openly licensed lexical data.
+The rebuild keeps one canonical entry per spelling-equivalence key."""
 from __future__ import annotations
 
 import gzip
