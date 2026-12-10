@@ -116,7 +116,7 @@ def main() -> None:
     try:
         download(SHIBERU_URL, temp_shiberu)
         with temp_shiberu.open(encoding="utf-8-sig", newline="") as source:
-            reader = csv.DictReader(source, delimiter="\\t")
+            reader = csv.DictReader(source, delimiter="\t")
             for row in reader:
                 raw = strip_diacritics(row.get("lemma", ""))
                 key = normalize(raw)
