@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07132d">
+  <meta name="robots" content="noindex,nofollow">
+  <title>إدارة سياقو — كلمة اللغز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=6">
+  <style>
+    .admin-card{max-width:520px;margin:38px auto 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+    .admin-card h1{margin:0 0 8px;font-size:24px}
+    .admin-card p{color:var(--muted);font-size:13px;line-height:1.9}
+    .admin-card label{display:block;margin:18px 0 7px;font-size:13px;font-weight:700}
+    .admin-card input{box-sizing:border-box;width:100%;height:48px;border:1px solid var(--line);border-radius:9px;padding:0 12px;background:var(--paper);color:var(--ink);font:inherit}
+    .admin-card button{width:100%;height:48px;margin-top:14px;border:0;border-radius:9px;background:var(--green);color:white;font:inherit;font-weight:700}
+    .admin-card button:disabled{opacity:.6}
+    #answer-result{margin-top:20px;text-align:center;min-height:30px}
+    .answer-word{display:block;margin-top:8px;font-family:Amiri,serif;font-size:38px;font-weight:700;color:var(--ink)}
+    #admin-status{min-height:24px}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-symbol">س</span><span>سياقو</span></a><span class="daily-label">صفحة الإدارة</span></header>
+    <section class="admin-card">
+      <h1>كشف كلمة اللغز</h1>
+      <p>أدخل مفتاح SETUP_KEY لعرض كلمة الحل للتاريخ المحدد. المفتاح لا يُحفظ في المتصفح.</p>
+      <form id="answer-form">
+        <label for="admin-key">مفتاح الإدارة</label>
+        <input id="admin-key" type="password" autocomplete="off" required placeholder="أدخل SETUP_KEY">
+        <label for="answer-date">تاريخ اللغز</label>
+        <input id="answer-date" type="date" required>
+        <button id="reveal-answer" type="submit">اعرض كلمة الحل</button>
+      </form>
+      <div id="answer-result" aria-live="polite">
+        <p id="admin-status">كلمة الحل لا تظهر إلا بعد إدخال المفتاح الصحيح.</p>
+      </div>
+    </section>
+  </main>
+  <script src="/admin-answer.js?v=1" defer></script>
+</body>
+</html>
