@@ -353,3 +353,34 @@ td { border-top-color: rgba(151,180,222,.17); }
   .brand-word { font-size: 76px; }
   .brand-orbit { width: 178px; height: 73px; }
 }
+
+
+/* واجهة كحلية أعمق وأهدأ */
+:root {
+  --bg: #020615;
+  --paper: #080f23;
+  --paper-raised: #0d1830;
+  --line: rgba(132, 157, 202, .17);
+  --text: #f3f5fc;
+  --muted: #9eacc8;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(24, 48, 101, .16), transparent 38rem),
+    radial-gradient(ellipse at 100% 48%, rgba(17, 37, 82, .11), transparent 34rem),
+    radial-gradient(ellipse at 0% 88%, rgba(12, 28, 66, .10), transparent 32rem),
+    var(--bg);
+}
+.play-area {
+  border-color: rgba(112, 139, 190, .22);
+  background: linear-gradient(145deg, rgba(11, 23, 48, .98), rgba(5, 13, 31, .99));
+}
+#guess { background: #030a19; border-color: #394b70; }
+.table-card { background: rgba(5, 13, 31, .98); }
+thead { background: rgba(23, 39, 75, .78); }
+.puzzle-nav {
+  border-color: rgba(112, 139, 190, .19);
+  background: linear-gradient(135deg, rgba(11, 24, 51, .94), rgba(5, 13, 31, .98));
+}
+#archive-date { background: #030a19; }
+.share-button { background: rgba(12, 25, 51, .92); }
