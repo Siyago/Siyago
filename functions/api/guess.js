@@ -1,5 +1,5 @@
 import WORD_DATA from "../../data/words.json";
-import DAILY_ANSWERS from "../../data/daily-answers-2026.json";
+import DAILY_ANSWERS from "../_lib/daily-answers-2026.json";
 import CONTEXT_DATA from "../../data/contextual-relations-v1.json";
 
 const MODEL = "@cf/google/embeddinggemma-2";
