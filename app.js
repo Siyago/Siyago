@@ -142,10 +142,6 @@ function warmPuzzle(date) {
     .then(async response => {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "تعذر تجهيز هذا اللغز.");
-      if (date === activeDate) {
-        const indicator = $("#puzzle-id");
-        if (indicator) indicator.textContent = "بصمة اللغز: " + (data.puzzleId || "غير متاحة");
-      }
       return data;
     });
 }
@@ -181,10 +177,6 @@ function rankClass(rank) {
 
 function updatePuzzleHeading() {
   $("#date").textContent = formatDate(activeDate);
-  const puzzleIndicator = $("#puzzle-id");
-  if (puzzleIndicator) puzzleIndicator.textContent = "جارٍ التحقق من اللغز...";
-  $("#puzzle-number").textContent = "لغز رقم " + new Intl.NumberFormat("ar-SA").format(dateNumber(activeDate));
-  $("#game-title").textContent = activeDate === today ? "اكتشف كلمة اليوم" : "اكتشف كلمة هذا التاريخ";
   $("#archive-date").value = activeDate;
   $("#random-status").hidden = !randomMode;
 }
@@ -211,18 +203,8 @@ function render() {
     const fill = document.createElement("span");
     fill.className = "meter-fill " + rankClass(item.rank);
     fill.style.width = Math.max(0, Math.min(100, item.score)) + "%";
-    const scoreLabel = document.createElement("span");
-    scoreLabel.className = "score-label";
-    scoreLabel.textContent = Number(item.score).toFixed(4) + "%";
     meter.append(fill);
-    rankCell.append(rank, meter, scoreLabel);
-    if (Number.isFinite(item.similarity)) {
-      const exactSimilarity = document.createElement("span");
-      exactSimilarity.className = "score-label";
-      exactSimilarity.textContent = "التشابه الدقيق: " + item.similarity.toFixed(10);
-      exactSimilarity.style.display = "block";
-      rankCell.append(exactSimilarity);
-    }
+    rankCell.append(rank, meter);
 
     row.append(wordCell, rankCell);
     results.append(row);
@@ -365,7 +347,8 @@ form.addEventListener("submit", async event => {
     if (activeDate === submittedDate && game === submittedGame) {
       input.value = "";
       render();
-      if (!game.won) message.textContent = "تم تسجيل التخمين. جرّب كلمة أقرب!";
+      if (game.won) showWinModal(word);
+      else message.textContent = "تم تسجيل التخمين. جرّب كلمة أقرب!";
     }
   } catch (error) {
     if (activeDate === submittedDate) message.textContent = error.message || "حدث خطأ أثناء التخمين. حاول مرة ثانية.";
@@ -395,4 +378,24 @@ $("#share").addEventListener("click", async () => {
   } catch (error) {
     if (error.name !== "AbortError") message.textContent = "تعذّرت مشاركة النتيجة. حاول مرة ثانية.";
   }
+});
+
+
+function showWinModal(word) {
+  const modal = $("#win-modal");
+  $("#win-detail").textContent = "الكلمة الصحيحة: " + word + " — حلّيت اللغز في " + attemptLabel(game.guesses.length) + ".";
+  modal.hidden = false;
+  $("#win-close").focus();
+}
+
+function closeWinModal() {
+  $("#win-modal").hidden = true;
+}
+
+$("#win-close").addEventListener("click", closeWinModal);
+$("#win-modal").addEventListener("click", event => {
+  if (event.target.id === "win-modal") closeWinModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !$("#win-modal").hidden) closeWinModal();
 });
