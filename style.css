@@ -290,3 +290,66 @@ td { border-top-color: rgba(151,180,222,.17); }
 }
 @keyframes win-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion:reduce) { .win-card { animation: none; } }
+
+
+/* سياقو — ترويسة ملكية هادئة */
+.intro {
+  padding-top: 16px;
+  padding-bottom: 30px;
+}
+.brand-mark {
+  min-height: 124px;
+  margin: 0 auto;
+}
+.brand-word {
+  font-size: clamp(72px, 16vw, 92px);
+  letter-spacing: 2px;
+  background: linear-gradient(180deg,#fffdf4 5%,#f5e8c8 34%,#d8bd82 66%,#b89452 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: .45px rgba(255,245,218,.55);
+  filter: drop-shadow(0 2px 1px rgba(255,255,255,.12))
+          drop-shadow(0 8px 20px rgba(190,151,82,.24))
+          drop-shadow(0 0 38px rgba(190,151,82,.12));
+}
+.brand-orbit {
+  width: 204px;
+  height: 82px;
+  border-color: rgba(218,190,132,.32);
+  box-shadow: 0 0 42px rgba(190,151,82,.12), inset 0 0 25px rgba(190,151,82,.055);
+}
+.brand-orbit::before,.brand-orbit::after {
+  border-color: rgba(226,207,166,.18);
+}
+.brand-spark {
+  color: #f4dfae;
+  text-shadow: 0 0 9px rgba(255,226,166,.8), 0 0 24px rgba(190,151,82,.55);
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 112px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,transparent,rgba(218,190,132,.72),transparent);
+}
+.brand-mark::before {
+  content: "✧";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  color: #dfc38c;
+  font-size: 12px;
+  text-shadow: 0 0 12px rgba(218,190,132,.55);
+}
+@media (max-width:480px) {
+  .intro { padding-top: 12px; padding-bottom: 25px; }
+  .brand-mark { min-height: 112px; }
+  .brand-word { font-size: 76px; }
+  .brand-orbit { width: 178px; height: 73px; }
+}
