@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07132d">
   <meta name="robots" content="noindex,nofollow">
-  <title>إدارة سياقو — كلمة اللغز</title>
+  <title>إدارة سياقو — الإجابات اليومية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,24 +21,46 @@
     #answer-result{margin-top:20px;text-align:center;min-height:30px}
     .answer-word{display:block;margin-top:8px;font-family:Amiri,serif;font-size:38px;font-weight:700;color:var(--ink)}
     #admin-status{min-height:24px}
+    .answers-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+    .answers-count{font-size:13px;color:var(--muted)}
+    .answers-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+    .answers-table{width:100%;border-collapse:collapse;min-width:280px}
+    .answers-table th,.answers-table td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}
+    .answers-table th{background:var(--soft);font-weight:800}
+    .answers-table tr:last-child td{border-bottom:0}
+    .answers-table td:last-child{font-family:Amiri,serif;font-size:21px;font-weight:700}
+    .answers-table tr.today-row td{background:var(--soft)}
+    .answers-empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+    .admin-card .secondary-button{background:transparent;color:var(--ink);border:1px solid var(--line);width:auto;padding:0 16px;margin:0}
+    @media(max-width:520px){.admin-card{margin:18px auto 0;padding:18px}.answers-table th,.answers-table td{padding:10px;font-size:13px}}
   </style>
 </head>
 <body>
   <main class="page">
     <header class="topbar"><a class="brand" href="/"><span class="brand-symbol">س</span><span>سياقو</span></a><span class="daily-label">صفحة الإدارة</span></header>
     <section class="admin-card">
-      <h1>كشف كلمة اللغز</h1>
-      <p>أدخل مفتاح SETUP_KEY لعرض كلمة الحل للتاريخ المحدد. المفتاح لا يُحفظ في المتصفح.</p>
+      <h1>إجابات سياقو اليومية</h1>
+      <p>أدخل مفتاح الإدارة لعرض جميع الإجابات مع تواريخها. القائمة خاصة بالإدارة، ولا تظهر الإجابات قبل التحقق من المفتاح.</p>
       <form id="answer-form">
-        <label for="admin-key">مفتاح الإدارة</label>
-        <input id="admin-key" type="password" autocomplete="off" required placeholder="أدخل SETUP_KEY">
-        <label for="answer-date">تاريخ اللغز</label>
-        <input id="answer-date" type="date" required>
-        <button id="reveal-answer" type="submit">اعرض كلمة الحل</button>
+        <label for="admin-key">مفتاح الإدارة (SETUP_KEY)</label>
+        <input id="admin-key" type="password" autocomplete="off" required placeholder="أدخل مفتاح الإدارة">
+        <button id="reveal-answer" type="submit">عرض جدول الإجابات</button>
       </form>
       <div id="answer-result" aria-live="polite">
-        <p id="admin-status">كلمة الحل لا تظهر إلا بعد إدخال المفتاح الصحيح.</p>
+        <p id="admin-status">أدخل المفتاح لعرض جدول الإجابات.</p>
       </div>
+      <section id="answers-section" hidden>
+        <div class="answers-toolbar">
+          <strong>التاريخ — الإجابة</strong>
+          <span id="answers-count" class="answers-count"></span>
+        </div>
+        <div class="answers-table-wrap">
+          <table class="answers-table">
+            <thead><tr><th scope="col">التاريخ</th><th scope="col">الكلمة</th></tr></thead>
+            <tbody id="answers-list"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
   </main>
   <script src="/admin-answer.js?v=1" defer></script>
