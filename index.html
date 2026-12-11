@@ -9,14 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=6">
+  <link rel="stylesheet" href="/style.css?v=7">
 </head>
 <body>
   <main class="page">
-    <header class="topbar">
-      <div class="daily-label"><span class="daily-dot"></span> تحدّي الكلمات اليومي</div>
-    </header>
-
     <section class="intro">
       <a class="brand-mark" href="/" aria-label="سياقو - الصفحة الرئيسية">
         <span class="brand-orbit" aria-hidden="true"></span>
@@ -24,10 +20,7 @@
         <span class="brand-spark spark-one" aria-hidden="true">✦</span>
         <span class="brand-spark spark-two" aria-hidden="true">✧</span>
       </a>
-      <div class="eyebrow"><span id="puzzle-number">لغز اليوم</span><span class="dot-separator">•</span><time id="date"></time></div>
-      <div id="puzzle-id" class="puzzle-id" aria-live="polite">جارٍ التحقق من اللغز...</div>
-      <h1 id="game-title">اكتشف كلمة اليوم</h1>
-      <p>خمّن كلمة، واكتشف مدى قرب معناها من الكلمة السرية.<br class="desktop-only"> كلما اقترب ترتيبك من الصفر، اقتربت من الحل.</p>
+      <div class="eyebrow"><time id="date"></time></div>
     </section>
 
     <section class="puzzle-nav" aria-label="أرشيف الألغاز">
@@ -68,7 +61,7 @@
       </div>
       <div class="table-card">
         <table>
-          <thead><tr><th scope="col">الكلمة</th><th scope="col">الترتيب ودرجة القرب</th></tr></thead>
+          <thead><tr><th scope="col">الكلمة</th><th scope="col">الترتيب</th></tr></thead>
           <tbody id="results"></tbody>
         </table>
         <div id="empty-state" class="empty-state">
@@ -79,12 +72,20 @@
       </div>
     </section>
 
+    <div id="win-modal" class="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="win-card">
+        <span class="win-icon" aria-hidden="true">✓</span>
+        <h2 id="win-title">إجابتك صحيحة!</h2>
+        <p id="win-detail">مبروك، اكتشفت الكلمة السرية.</p>
+        <button id="win-close" type="button">رائع!</button>
+      </div>
+    </div>
     <footer class="footer">
       <span>كلمة جديدة كل يوم</span>
       <button id="share" class="share-button" type="button"><span aria-hidden="true">↗</span> مشاركة النتيجة</button>
     </footer>
     <div class="footer-caption">سياقو · لعبة كلمات عربية</div>
   </main>
-  <script src="/app.js?v=16" defer></script>
+  <script src="/app.js?v=17" defer></script>
 </body>
 </html>
