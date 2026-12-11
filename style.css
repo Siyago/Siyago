@@ -386,14 +386,41 @@ thead { background: rgba(23, 39, 75, .78); }
 .share-button { background: rgba(12, 25, 51, .92); }
 
 
-/* العبارة أسفل شعار سياقو */
-.brand-subtitle {
-  margin: -2px 0 0;
-  color: #e32636;
-  font-family: "Noto Sans Arabic", Tahoma, sans-serif;
-  font-size: 17px;
-  line-height: 1.7;
-  font-weight: 800;
-  text-align: center;
-  text-shadow: 0 2px 12px rgba(227, 38, 54, .22);
+/* صور وأسماء صُنّاع سياقو */
+.creator-credit {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  margin:4px auto 0;
+  direction:rtl;
+}
+.creator-portraits {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-shrink:0;
+}
+.creator-portraits img {
+  display:block;
+  width:58px;
+  height:58px;
+  border:2px solid rgba(227,38,54,.75);
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 0 16px rgba(227,38,54,.18);
+}
+.creator-credit-text {
+  color:#e32636;
+  font-size:clamp(17px,4.3vw,22px);
+  line-height:1.6;
+  font-weight:900;
+  text-align:right;
+  text-shadow:0 2px 12px rgba(227,38,54,.22);
+}
+@media (max-width:480px) {
+  .creator-credit { gap:9px; }
+  .creator-portraits { gap:5px; }
+  .creator-portraits img { width:48px; height:48px; }
+  .creator-credit-text { font-size:16px; }
 }
