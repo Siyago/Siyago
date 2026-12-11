@@ -1,4 +1,5 @@
 import WORD_DATA from "../../data/words.json";
+import DAILY_ANSWERS from "../../data/daily-answers-2026.json";
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
@@ -81,6 +82,15 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); }
   catch { return Response.json({ error: "بيانات الطلب غير صالحة." }, { status: 400 }); }
 
+  if (body?.action === "list") {
+    return Response.json({
+      from: DAILY_ANSWERS.from,
+      to: DAILY_ANSWERS.to,
+      count: DAILY_ANSWERS.count,
+      answers: DAILY_ANSWERS.answers
+    }, { headers: { "cache-control": "no-store, private" } });
+  }
+
   const date = body?.date || todayInRiyadh();
   if (!validDate(date) || date < FIRST_PUZZLE_DATE || date > todayInRiyadh()) {
     return Response.json({ error: "التاريخ غير صالح أو لم يحن موعده." }, { status: 400 });
@@ -89,6 +99,7 @@ export async function onRequestPost({ request, env }) {
   const words = getDailyWords();
   if (!words.length) return Response.json({ error: "قائمة كلمات الألغاز فارغة." }, { status: 500 });
 
-  const answer = selectDailyAnswer(words, date, env.SETUP_KEY);
-  return Response.json({ date, answer });
+  const override = (DAILY_ANSWERS.answers || []).find(item => item.date === date)?.word;
+  const answer = override || selectDailyAnswer(words, date, env.SETUP_KEY);
+  return Response.json({ date, answer }, { headers: { "cache-control": "no-store, private" } });
 }
