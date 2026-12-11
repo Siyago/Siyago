@@ -1,5 +1,5 @@
 import WORD_DATA from "../../data/words.json";
-import DAILY_ANSWERS from "../../data/daily-answers-2026.json";
+import DAILY_ANSWERS from "../_lib/daily-answers-2026.json";
 
 function normalize(value) {
   return String(value || "").normalize("NFKC")
