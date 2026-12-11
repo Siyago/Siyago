@@ -6,7 +6,6 @@ const results = $("#results");
 const message = $("#message");
 const storageKey = "ctx-ar-games-v2";
 const legacyGameKey = "ctx-ar-game";
-const streakKey = "ctx-ar-streak";
 const firstPuzzleDate = "2024-01-01";
 
 const storage = {
@@ -130,13 +129,6 @@ let game = loadGame(activeDate);
 let randomMode = false;
 let puzzleWarmup = warmPuzzle(activeDate);
 
-const storedStreak = readStoredJson(streakKey, {});
-const streakData = {
-  count: Number.isInteger(storedStreak?.count) && storedStreak.count > 0 ? storedStreak.count : 0,
-  lastDate: typeof storedStreak?.lastDate === "string" ? storedStreak.lastDate : ""
-};
-const visibleStreak = [today, previousDate(today)].includes(streakData.lastDate) ? streakData.count : 0;
-
 function warmPuzzle(date) {
   return fetch("/api/guess?date=" + encodeURIComponent(date), { method: "GET", cache: "no-store" })
     .then(async response => {
@@ -210,10 +202,7 @@ function render() {
   }
 
   const count = game.guesses.length;
-  $("#count").textContent = new Intl.NumberFormat("ar-SA").format(count);
   $("#guess-total").textContent = attemptLabel(count);
-  $("#best-rank").textContent = count ? rankLabel(Math.min(...game.guesses.map(item => item.rank))) : "—";
-  $("#streak").textContent = new Intl.NumberFormat("ar-SA").format(visibleStreak);
   $("#empty-state").hidden = count > 0;
   $("#reset").hidden = count === 0;
   submit.disabled = game.won;
@@ -331,11 +320,6 @@ form.addEventListener("submit", async event => {
     });
     submittedGame.won = Boolean(data.won);
     games[submittedDate] = submittedGame;
-    if (submittedGame.won && submittedDate === today && streakData.lastDate !== today) {
-      streakData.count = streakData.lastDate === previousDate(today) ? streakData.count + 1 : 1;
-      streakData.lastDate = today;
-      storage.set(streakKey, JSON.stringify(streakData));
-    }
     storage.set(dateGameKey(submittedDate), JSON.stringify(submittedGame));
     storage.set(storageKey, JSON.stringify(games));
     if (submittedDate === today) {
