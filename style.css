@@ -257,3 +257,36 @@ td { border-top-color: rgba(151,180,222,.17); }
 .share-button { background: rgba(25,43,78,.9); color: #edf2ff; }
 
 .puzzle-id { margin:5px 0 0; color:#7f9bb5; font-size:10px; letter-spacing:.7px; text-align:center; direction:ltr; }
+
+
+/* Simplified title and mobile input behavior */
+.intro { padding-top: 8px; padding-bottom: 20px; }
+.eyebrow { margin-top: 2px; font-size: 13px; color: #c0cce2; }
+#guess { font-size: 16px; }
+@media (max-width:480px) {
+  .page { padding-top: 8px; }
+  .intro { padding-top: 4px; padding-bottom: 17px; }
+  #guess { font-size: 16px; }
+}
+.win-modal {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 22px; background: rgba(2,8,22,.78); backdrop-filter: blur(7px);
+}
+.win-modal[hidden] { display: none; }
+.win-card {
+  width: min(100%, 360px); padding: 28px 22px 22px; border: 1px solid rgba(86,224,188,.4);
+  border-radius: 20px; background: linear-gradient(150deg,#1a3157,#0b1a36);
+  box-shadow: 0 24px 80px rgba(0,0,0,.48); text-align: center; animation: win-pop .22s ease-out;
+}
+.win-icon {
+  display: grid; width: 58px; height: 58px; place-items: center; margin: 0 auto 13px;
+  border-radius: 50%; background: rgba(53,214,173,.16); color: #62e8c4; font-size: 32px; font-weight: 800;
+}
+.win-card h2 { margin: 0 0 8px; color: #f4fffb; font-size: 24px; }
+.win-card p { margin: 0 0 20px; color: #bdcce0; font-size: 13px; line-height: 1.9; }
+#win-close {
+  min-width: 125px; height: 44px; border: 0; border-radius: 10px; background: linear-gradient(135deg,#3bdcb2,#1eb38d);
+  color: #05251e; font-weight: 800; cursor: pointer;
+}
+@keyframes win-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion:reduce) { .win-card { animation: none; } }
