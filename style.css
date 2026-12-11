@@ -384,3 +384,16 @@ thead { background: rgba(23, 39, 75, .78); }
 }
 #archive-date { background: #030a19; }
 .share-button { background: rgba(12, 25, 51, .92); }
+
+
+/* العبارة أسفل شعار سياقو */
+.brand-subtitle {
+  margin: -2px 0 0;
+  color: #e32636;
+  font-family: "Noto Sans Arabic", Tahoma, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(227, 38, 54, .22);
+}
