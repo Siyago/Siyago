@@ -403,12 +403,12 @@ thead { background: rgba(23, 39, 75, .78); }
 }
 .creator-portraits img {
   display:block;
-  width:58px;
-  height:58px;
-  border:2px solid rgba(227,38,54,.75);
+  width:112px;
+  height:112px;
+  border:3px solid rgba(227,38,54,.82);
   border-radius:50%;
   object-fit:cover;
-  box-shadow:0 0 16px rgba(227,38,54,.18);
+  box-shadow:0 0 22px rgba(227,38,54,.24);
 }
 .creator-credit-text {
   color:#e32636;
@@ -419,8 +419,8 @@ thead { background: rgba(23, 39, 75, .78); }
   text-shadow:0 2px 12px rgba(227,38,54,.22);
 }
 @media (max-width:480px) {
-  .creator-credit { gap:9px; }
-  .creator-portraits { gap:5px; }
-  .creator-portraits img { width:48px; height:48px; }
-  .creator-credit-text { font-size:16px; }
+  .creator-credit { gap:10px; flex-wrap:wrap; }
+  .creator-portraits { gap:8px; }
+  .creator-portraits img { width:88px; height:88px; }
+  .creator-credit-text { font-size:17px; text-align:center; }
 }
