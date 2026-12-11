@@ -176,7 +176,6 @@ function rankClass(rank) {
 }
 
 function updatePuzzleHeading() {
-  $("#date").textContent = formatDate(activeDate);
   $("#archive-date").value = activeDate;
   $("#random-status").hidden = !randomMode;
 }
